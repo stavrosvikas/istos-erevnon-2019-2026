@@ -425,9 +425,17 @@ let iso = null, isoSet = null, isoEvents = null;
 const visible = n => (iso ? isoSet.has(n) : (n.t <= cutoff && !(n.type==='person' && hiddenGroups.has(n.group)) && !(n.type==='case' && hiddenCats.has(n.cat))
   && (!query || n===hub || n._match)));
 let isoK = 0, lastPW = -1;
+// The empty area between the top controls (toolbar + focus bar) and the bottom ones (time strip, or the focus bar on phones)
+function freeArea(){
+  const H0 = innerHeight; let top = 0, bot = H0;
+  const els = [...document.getElementById('top').children, document.getElementById('focus'), document.getElementById('time')];
+  for (const el of els) { if (!el) continue; const r = el.getBoundingClientRect(); if (!r.height) continue;
+    if (r.top + r.height/2 < H0/2) top = Math.max(top, r.bottom); else bot = Math.min(bot, r.top); }
+  return {top: top + 8, bot: bot - 8};
+}
 let isoFitP = null;
 function fitIso(){ if (!iso || !isoFitP) return; const {outer, R1, n1, two} = isoFitP, mob = innerWidth <= 700;
-  const availW = innerWidth - panelW() - (mob ? 90 : 260), availH = innerHeight - (mob ? 250 : 290);  // 260 = room for side labels
+  const fa = freeArea(); const availW = innerWidth - panelW() - (mob ? 90 : 260), availH = (fa.bot - fa.top) - (mob ? 50 : 60);  // side room for labels, vertical room for top/bottom labels
   goal.dist = Math.max(200, outer * cam.F / (Math.max(300, Math.min(availW, availH))/2));
   const sc = cam.F/goal.dist; isoNodeR = Math.max(7, Math.min(22, (2*Math.PI*R1/Math.max(1,n1))*(two?2:1)*sc*.3)); }
 const posOf = n => (iso && n.ix!=null && isoSet?.has(n)) ? [n.ix, n.iy, n.iz] : [n.x, n.y, n.z];
@@ -444,7 +452,7 @@ const focusSet = () => { const f = hoverN || selN; if (!f) return null; const s 
 function draw(){
   for (const k of ['yaw','pitch','dist','tx','ty','tz']) cam[k] += (goal[k]-cam[k])*0.12;
   isoK += ((iso?1:0) - isoK) * 0.1;
-  const pw = panelW(); if (pw !== lastPW) { lastPW = pw; fitIso(); document.body.style.setProperty('--pw', pw+'px'); document.body.classList.toggle('po', pw > 0 && innerWidth < 1200); } CX += ((W - pw)/2 - CX) * 0.15; CY = H/2 + (iso ? (innerWidth<=700 ? -40 : 25) : 0);
+  const pw = panelW(); if (pw !== lastPW) { lastPW = pw; fitIso(); document.body.style.setProperty('--pw', pw+'px'); document.body.classList.toggle('po', pw > 0 && innerWidth < 1200); } CX += ((W - pw)/2 - CX) * 0.15; if (iso) { const fa = freeArea(); CY += ((fa.top + fa.bot)/2 - CY) * 0.2; } else CY += (H/2 - CY) * 0.2;
   if (spin && !dragging && !iso) goal.yaw += 0.0008;
   g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
   nodes.forEach(project);
@@ -476,8 +484,9 @@ function draw(){
   const labs = [];
   for (const n of N) {
     const on = !F || F.has(n);
-    const isoR = n===iso ? 46 : isoNodeR;          // fixed on-screen sizes in the flat view
-    const r = iso ? isoR * Math.min(1.6, Math.max(.55, n.ss / (cam.F/cam.dist))) : Math.max(1.5, n.size*n.ss);
+    const ringPx = isoFitP ? isoFitP.R1 * cam.F / cam.dist : 200;
+    const isoR = n===iso ? Math.min(46, Math.max(18, ringPx*.3)) : isoNodeR;          // on-screen sizes in the flat view; centre shrinks with the ring
+    const r = iso ? (n===iso ? isoR : isoR * Math.min(1.6, Math.max(.55, n.ss / (cam.F/cam.dist)))) : Math.max(1.5, n.size*n.ss);
     n.sr = r;
     const col = n.type==='case' ? CATS[n.cat].col : GROUPS[n.group].col;
     g.globalAlpha = on ? (iso ? 1 : Math.min(1, .35 + 1300/n.sz*.5)) : .14;
@@ -523,8 +532,11 @@ function draw(){
     g.font = `${n.type==='person'?600:700} ${L.fs}px system-ui,Segoe UI,sans-serif`;
     let w = g.measureText(L.lab).width; const rf = `500 ${L.fs-2.5}px system-ui,Segoe UI,sans-serif`;
     if (L.role) { g.font = rf; w = Math.max(w, g.measureText(L.role).width); g.font = `${n.type==='person'?600:700} ${L.fs}px system-ui,Segoe UI,sans-serif`; }
-    let x0 = L.align==='left' ? L.lx : L.align==='right' ? L.lx - w : L.lx - w/2; const y0 = L.ty - L.fs, y1 = L.ty + (L.role ? L.fs : 0) + 4;
-    const xmax = W - (innerWidth > 700 ? panelW() : 0) - 6, sh = x0 < 6 ? 6 - x0 : x0 + w > xmax ? xmax - (x0 + w) : 0;   // keep labels on screen
+    let x0 = L.align==='left' ? L.lx : L.align==='right' ? L.lx - w : L.lx - w/2, y0 = L.ty - L.fs, y1 = L.ty + (L.role ? L.fs : 0) + 4;
+    const xmax = W - (innerWidth > 700 ? panelW() : 0) - 6;
+    if (L.align!=='center' && (x0 < 6 || x0 + w > xmax)) {   // no room beside the node: put the label above it instead
+      L.align = 'center'; L.lx = n.sx; L.ty = n.sy - (n.sr||8) - 6 - (L.role ? L.fs : 0); x0 = L.lx - w/2; y0 = L.ty - L.fs; y1 = L.ty + (L.role ? L.fs : 0) + 4; }
+    const sh = x0 < 6 ? 6 - x0 : x0 + w > xmax ? xmax - (x0 + w) : 0;   // keep labels on screen
     if (sh) { x0 += sh; L.lx += sh; }
     if (L.pri < 8e5 && hit(x0-3, y0, x0+w+3, y1)) continue;
     placed.push([x0-3, y0, x0+w+3, y1]);
@@ -934,7 +946,7 @@ renderFocus();
 // keep the focus bar below the toolbar, however many rows the toolbar wraps into
 (function(){ const top = document.getElementById('top'), f = document.getElementById('focus');
   const place = () => { if (innerWidth > 700) { const b = [...top.children].filter(c=>c.offsetParent).reduce((m,c)=>Math.max(m, c.getBoundingClientRect().bottom), 0); f.style.top = Math.round(b + 8) + 'px'; legend.style.top = Math.round(b + 8) + 'px'; } else { f.style.top = ''; legend.style.top = ''; } };
-  new ResizeObserver(place).observe(top); addEventListener('resize', place); place(); })();
+  const ro = new ResizeObserver(() => { place(); fitIso(); }); ro.observe(top); ro.observe(f); addEventListener('resize', () => { place(); fitIso(); }); place(); })();
 window.__web = {nodes, edges, cases, isolate, unisolate};
 requestAnimationFrame(draw);
 })();
