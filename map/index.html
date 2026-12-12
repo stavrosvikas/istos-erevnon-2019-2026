@@ -47,6 +47,8 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 .src{font-size:12px}
 .row{padding:8px 0;border-bottom:1px solid #1a2130}
 .click{cursor:pointer} .click:hover{background:#ffffff08}
+.gtag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:99px;border:1px solid #5a6578;color:#aeb7c6;white-space:nowrap;font-weight:600}
+.gtag.old{border-color:#e0b34a;color:#f0c75e;background:rgba(224,179,74,.12)}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;color:#000;white-space:nowrap}
 .T1{background:var(--t1)}.T2{background:var(--t2)}.L1{background:var(--l1)}.L2{background:var(--l2)}.L3{background:var(--l3)}.L4{background:var(--l4)}
 .contra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
@@ -238,6 +240,29 @@ const parseDate = s => { const m = String(s||'').match(/(\d{4})(?:-(\d{1,2}))?(?
   return Date.UTC(+m[1], m[2]? m[2]-1 : 0, m[3]? +m[3] : (m[2]? 15 : 182)); };
 const fmt = s => { const m = String(s||'').match(/(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/); if(!m) return esc(s||'');
   return [m[3],m[2],m[1]].filter(Boolean).map(x=>x.length==1?'0'+x:x).join('/'); };
+// Κυβερνήσεις από τη Μεταπολίτευση (ημερομηνία ορκωμοσίας)
+const GOVS = [
+ ['1974-07-24','Κ. Καραμανλή','ΝΔ'],['1980-05-10','Ράλλη','ΝΔ'],['1981-10-21','Α. Παπανδρέου','ΠΑΣΟΚ'],
+ ['1989-07-02','Τζαννετάκη','ΝΔ–ΣΥΝ'],['1989-10-12','Γρίβα','υπηρεσιακή'],['1989-11-23','Ζολώτα','οικουμενική'],
+ ['1990-04-11','Κ. Μητσοτάκη','ΝΔ'],['1993-10-13','Α. Παπανδρέου','ΠΑΣΟΚ'],['1996-01-22','Σημίτη','ΠΑΣΟΚ'],
+ ['2004-03-10','Κ. Καραμανλή','ΝΔ'],['2009-10-06','Γ. Παπανδρέου','ΠΑΣΟΚ'],['2011-11-11','Παπαδήμου','ΠΑΣΟΚ–ΝΔ–ΛΑΟΣ'],
+ ['2012-05-17','Πικραμμένου','υπηρεσιακή'],['2012-06-20','Σαμαρά','ΝΔ–ΠΑΣΟΚ'],['2015-01-26','Τσίπρα','ΣΥΡΙΖΑ–ΑΝΕΛ'],
+ ['2015-08-27','Θάνου','υπηρεσιακή'],['2015-09-21','Τσίπρα','ΣΥΡΙΖΑ–ΑΝΕΛ'],['2019-01-16','Τσίπρα','ΣΥΡΙΖΑ'],
+ ['2019-07-08','Κυρ. Μητσοτάκη','ΝΔ'],['2023-05-25','Σαρμά','υπηρεσιακή'],['2023-06-26','Κυρ. Μητσοτάκη','ΝΔ']];
+const govIdx = d => { let i=-1; for(let k=0;k<GOVS.length;k++) if(GOVS[k][0]<=d) i=k; return i; };
+const govName = i => i<0 ? '' : `Κυβ. ${GOVS[i][1]} (${GOVS[i][2]})`;
+function govOf(s){
+  const m = String(s||'').match(/(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/); if(!m) return null;
+  const y=m[1], mo=m[2]?m[2].padStart(2,'0'):null, d=m[3]?m[3].padStart(2,'0'):null;
+  const a = d ? `${y}-${mo}-${d}` : mo ? `${y}-${mo}-01` : `${y}-01-01`;
+  const b = d ? a : mo ? `${y}-${mo}-31` : `${y}-12-31`;
+  const ia=govIdx(a), ib=govIdx(b); if(ia<0) return null;
+  const names=[]; for(let k=ia;k<=ib;k++){ const n=govName(k); if(!names.includes(n)) names.push(n); }
+  const cur = GOVS[ib][1]==='Κυρ. Μητσοτάκη' && GOVS[ia][1]==='Κυρ. Μητσοτάκη';
+  const caretaker = names.length===1 && GOVS[ia][2]==='υπηρεσιακή';
+  return {label: names.length>1 ? names.join(' ή ') : names[0], cur, caretaker};
+}
+const govTag = s => { const g=govOf(s); if(!g) return ''; return ` <span class="gtag${g.cur?'':' old'}" title="Ποια κυβέρνηση ήταν τότε στην εξουσία">${esc(g.label)}</span>`; };
 const MONTHS = ['Ιαν','Φεβ','Μάρ','Απρ','Μάι','Ιούν','Ιούλ','Αύγ','Σεπ','Οκτ','Νοέ','Δεκ'];
 const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : null;
 const link = u => { const s = safeUrl(u); return s ? `<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${esc(s.replace(/^https?:\/\/(www\.)?/,'').slice(0,72))}</a>` : esc(u); };
@@ -621,7 +646,7 @@ let stripDrag = false;
 const setCut = x => { const r = strip.getBoundingClientRect(); cutoff = T_MIN + Math.max(0,Math.min(1,(x-r.left)/r.width))*(T_MAX-T_MIN); if (cutoff > T_MAX - 864e5*20) cutoff = T_MAX; };
 strip.addEventListener('pointerdown', e => { if (iso) { const i = nearestIsoEv(e.clientX); if (i>=0) open(eventHTML(events.indexOf(isoEvents[i]))); return; } stripDrag = true; playing = false; bPlay.textContent='▶ Αναπαραγωγή'; strip.setPointerCapture(e.pointerId); setCut(e.clientX); });
 strip.addEventListener('pointermove', e => { if (iso) { stripHover = nearestIsoEv(e.clientX);
-    if (stripHover>=0 && e.pointerType!=='touch') { const ev = isoEvents[stripHover]; tip.innerHTML = `<span class="tag ${ev._tier}">${esc(TIERS[ev._tier].n)}</span> <b>${fmt(ev.date)}</b><br>${esc(ev.title)}<div class="muted" style="font-size:11px">κλικ για λεπτομέρειες</div>`;
+    if (stripHover>=0 && e.pointerType!=='touch') { const ev = isoEvents[stripHover]; tip.innerHTML = `<span class="tag ${ev._tier}">${esc(TIERS[ev._tier].n)}</span> <b>${fmt(ev.date)}</b>${govTag(ev.date)}<br>${esc(ev.title)}<div class="muted" style="font-size:11px">κλικ για λεπτομέρειες</div>`;
       tip.style.display='block'; tip.style.left = Math.min(e.clientX+12, innerWidth-320)+'px'; tip.style.top = (e.clientY-90)+'px'; } else tip.style.display='none'; return; }
   stripDrag && setCut(e.clientX); });
 strip.addEventListener('pointerleave', () => { stripHover = -1; if (iso) tip.style.display='none'; });
@@ -634,7 +659,7 @@ function step(){ if (!playing) return; cutoff += (T_MAX-T_MIN)/(30*60); if (cuto
 const panel = document.getElementById('panel');
 const open = h => { panel.innerHTML = `<button class="x" id="px">Κλείσιμο ✕</button>` + h; panel.classList.add('open'); panel.scrollTop = 0; };
 function closePanel(){ panel.classList.remove('open'); }
-const evRow = e => `<div class="row click" data-ev="${events.indexOf(e)}"><span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> <b>${fmt(e.date)}</b> ${esc(e.title)}</div>`;
+const evRow = e => `<div class="row click" data-ev="${events.indexOf(e)}"><span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> <b>${fmt(e.date)}</b>${govTag(e.date)} ${esc(e.title)}</div>`;
 function select(n, forceOpen){
   selN = n; const mobile = innerWidth <= 700;
   let isolated = false;
@@ -674,7 +699,7 @@ function caseHTML(ci){
   ${sec('Συμπεράσματα: ένα και ένα κάνουν δύο', L(c.inferences), (c.inferences||[]).map(i=>`<div class="row"><b>${esc(i.statement)}</b> <span style="font-size:11px;font-weight:700;color:${i.strength==='ισχυρό'?'var(--t1)':i.strength==='μέτριο'?'var(--l1)':'var(--l4)'}">[${esc(i.strength)}]</span>
     <ol>${(i.reasoning_steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="muted">Τι θα το επιβεβαίωνε: ${esc(i.what_would_confirm)}</div></div>`).join(''))}
   ${sec('Χρονολόγιο', ev.length, ev.map(evRow).join(''))}
-  ${sec('Αλυσίδα υπογραφών', L(c.signature_chain), (c.signature_chain||[]).map(s=>`<div class="row"><b>${fmt(s.date)}</b> · ${esc(s.document)}<br>Υπογραφή: ${esc(s.signed_by)} (${esc(s.office)}) · Αρμόδιος υπουργός: ${esc(s.superior_minister)}<div class="src">${link(s.source)}</div></div>`).join(''))}
+  ${sec('Αλυσίδα υπογραφών', L(c.signature_chain), (c.signature_chain||[]).map(s=>`<div class="row"><b>${fmt(s.date)}</b>${govTag(s.date)} · ${esc(s.document)}<br>Υπογραφή: ${esc(s.signed_by)} (${esc(s.office)}) · Αρμόδιος υπουργός: ${esc(s.superior_minister)}<div class="src">${link(s.source)}</div></div>`).join(''))}
   ${sec('Τι απαντούν οι εμπλεκόμενοι', L(c.responses), (c.responses||[]).map(r=>`<div class="row"><b>${esc(r.by)}</b> <span class="muted">${fmt(r.date)}</span><br>${esc(r.text)}<div class="src">${link(r.source)}</div></div>`).join(''))}
   ${sec('Φωτογραφίες', L((c.images||[]).filter(i=>safeUrl(i.url))), (c.images||[]).filter(i=>safeUrl(i.url)).length?`<div class="gal">${c.images.filter(i=>safeUrl(i.url)).map(i=>`<figure><img src="${esc(imgSrc(i.url))}" alt="" onerror="this.closest('figure').remove()"><figcaption>${esc(i.caption)} · ${esc(i.license)}</figcaption></figure>`).join('')}</div>`:'')}
   ${sec('Μέσα ενημέρωσης: ιδιοκτήτες και κρατικό χρήμα', L(c.outlets), (c.outlets||[]).map(o=>{ const pn = byKey.get(personKey(o.owner||''));
@@ -697,7 +722,7 @@ function personHTML(p){
 function eventHTML(k){
   const e = events[k], c = cases[e._c];
   return `<div class="muted click" data-node="c${e._c}">${esc(c.title)} →</div><h2>${esc(e.title)}</h2>
-  <div><span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> · <b>${fmt(e.date)}</b></div>
+  <div><span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> · <b>${fmt(e.date)}</b>${govTag(e.date)}</div>
   <p class="muted" style="font-size:12px">${esc(TIERS[e._tier].d)}</p><div>${esc(e.detail)}</div>
   ${e.amount_eur?`<h3>Ποσό</h3><div style="font-size:22px;font-weight:800">€ ${Number(e.amount_eur).toLocaleString('el-GR')}</div>`:''}
   ${(e.persons||[]).length?`<h3>Πρόσωπα</h3>${e.persons.map(n=>{const pn=byKey.get(personKey(n)); return `<span class="chip" data-node="${pn?.id||''}">${esc(n)}</span>`}).join('')}`:''}
