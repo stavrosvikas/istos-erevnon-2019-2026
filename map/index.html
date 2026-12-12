@@ -56,7 +56,7 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 #help{font-size:12px;color:#c5ccd6;line-height:1.5}
 #help b{color:#fff}
 #hover{position:fixed;pointer-events:none;z-index:7;max-width:300px;font-size:12.5px;display:none}
-#time{position:fixed;left:14px;right:14px;bottom:12px;z-index:5;display:flex;gap:10px;align-items:center}
+#time{position:fixed;left:14px;right:14px;bottom:12px;z-index:5;display:flex;gap:10px;align-items:center;user-select:none;-webkit-user-select:none;touch-action:none}
 #time .box{flex:1;padding:6px 10px;position:relative}
 #strip{width:100%;height:46px;display:block;cursor:pointer}
 #now{font-weight:800;font-size:18px;min-width:118px;text-align:center}
@@ -833,7 +833,9 @@ function drawStrip(){
   const d = new Date(cutoff); nowEl.firstChild.nodeValue = cutoff >= T_MAX ? 'Σήμερα' : `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 let stripDrag = false;
-const setCut = x => { const r = strip.getBoundingClientRect(); cutoff = T_MIN + Math.max(0,Math.min(1,(x-r.left)/r.width))*(T_MAX-T_MIN); if (cutoff > T_MAX - 864e5*20) cutoff = T_MAX; };
+const setCut = x => { const r = strip.getBoundingClientRect(); cutoff = T_MIN + Math.max(0,Math.min(1,(x-r.left)/r.width))*(T_MAX-T_MIN); if (cutoff > T_MAX - 864e5*20) cutoff = T_MAX;
+  // the play button now carries on from the date picked on the strip
+  tourI = cutoff >= T_MAX ? 0 : Math.max(0, tourEv.findIndex(st => st.lead._t >= cutoff)); if (tourI < 0) tourI = 0; tourCase = -1; tourSeen.clear(); tourCap.classList.remove('show'); setPlayBtn(); };
 strip.addEventListener('pointerdown', e => { if (iso) { const i = nearestIsoEv(e.clientX); if (i>=0) open(eventHTML(events.indexOf(isoEvents[i]))); return; } stripDrag = true; pauseTour(); strip.setPointerCapture(e.pointerId); setCut(e.clientX); });
 strip.addEventListener('pointermove', e => { if (iso) { stripHover = nearestIsoEv(e.clientX);
     if (stripHover>=0 && e.pointerType!=='touch') { const ev = isoEvents[stripHover]; tip.innerHTML = `<span class="tag ${ev._tier}">${esc(TIERS[ev._tier].n)}</span> <b>${fmt(ev.date)}</b>${govTag(ev.date)}<br>${esc(ev.title)}<div class="muted" style="font-size:11px">κλικ για λεπτομέρειες</div>`;
@@ -924,7 +926,7 @@ tourCap.onclick = () => { pauseTour(); open(eventHTML(+tourCap.dataset.ev)); };
 bSpeed.onclick = () => { tourSpeed = tourSpeed===1 ? 2 : tourSpeed===2 ? 4 : 1; bSpeed.textContent = tourSpeed+'×'; };
 bPlay.onclick = () => {
   if (playing) { pauseTour(); return; }
-  if (tourI===0 || tourI>=tourEv.length) { tourI = 0; tourCase = -1; tourSeen.clear(); cutoff = cutGoal = T_MIN; Object.assign(goal, {pitch:-.25}); }
+  if (tourI>=tourEv.length || (tourI===0 && cutoff>=T_MAX)) { tourI = 0; tourCase = -1; tourSeen.clear(); cutoff = cutGoal = T_MIN; } else cutGoal = cutoff; Object.assign(goal, {pitch:-.25});
   playing = true; tourNext = 0; setPlayBtn(); requestAnimationFrame(step);
 };
 function step(ts){ if (!playing) return;
