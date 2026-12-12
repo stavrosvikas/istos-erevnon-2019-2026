@@ -442,7 +442,7 @@ function freeArea(){
     if (r.top + r.height/2 < H0/2) top = Math.max(top, r.bottom); else bot = Math.min(bot, r.top); }
   return {top: top + 8, bot: bot - 8};
 }
-let isoFitP = null;
+let isoFitP = null, labelHits = [];
 function fitIso(){ if (!iso || !isoFitP) return; const {outer, R1, n1, two} = isoFitP, mob = innerWidth <= 700;
   const fa = freeArea(); const availW = innerWidth - panelW() - (mob ? 90 : 260), availH = (fa.bot - fa.top) - (mob ? 50 : 60);  // side room for labels, vertical room for top/bottom labels
   goal.dist = Math.max(200, outer * cam.F / (Math.max(300, Math.min(availW, availH))/2));
@@ -533,6 +533,7 @@ function draw(){
     }
   }
   // labels last, most important first; a label that would overlap one already drawn is skipped (hover shows it)
+  labelHits = [];
   labs.forEach(L => { if (L.n._lshow) L.pri += 5e4; }); labs.sort((a,b)=>b.pri-a.pri); const placed = []; const drawn = new Set();
   const hit = (x0,y0,x1,y1) => placed.some(q => x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1]);
   g.lineWidth = 4; g.strokeStyle = '#06080c'; g.lineJoin='round';
@@ -551,7 +552,7 @@ function draw(){
     const blocked = L.pri < 8e5 && hit(x0-3, y0, x0+w+3, y1);
     n._lshow = !blocked; n._la = (n._la ?? 0) + ((blocked ? 0 : 1) - (n._la ?? 0)) * 0.18;   // fade in/out instead of blinking
     if (n._la < 0.04) continue;
-    if (!blocked) placed.push([x0-3, y0, x0+w+3, y1]);
+    if (!blocked) { placed.push([x0-3, y0, x0+w+3, y1]); labelHits.push([n, x0-4, y0-3, x0+w+4, y1+2]); }   // the text is clickable too
     drawn.add(n); g.textAlign = L.align; g.globalAlpha = L.alpha * n._la;
     g.strokeText(L.lab, L.lx, L.ty); g.fillStyle = n.type==='case' ? CATS[n.cat].col : '#f1f4f8'; g.fillText(L.lab, L.lx, L.ty);
     if (L.role) { g.font = rf; g.globalAlpha = (L.on ? .85 : .15) * n._la; g.strokeText(L.role, L.lx, L.ty+L.fs+1); g.fillStyle = L.roleCol; g.fillText(L.role, L.lx, L.ty+L.fs+1); }
@@ -563,7 +564,7 @@ function draw(){
 // ================= interaction =================
 let dragging = false, dragBtn = 0, lx=0, ly=0, moved = 0, touchPick = 6, lastTap = 0;
 const pts = new Map(); let pinchD = 0;
-const pick = (x,y) => { let best=null, bd=1e9; for (const n of nodes) { if (!visible(n)) continue; const r = Math.max(touchPick, (n.sr||n.size*n.ss)*1.25); const d = Math.hypot(n.sx-x, n.sy-y);
+const pick = (x,y) => { const lh = labelHits.find(h => x>=h[1] && x<=h[3] && y>=h[2] && y<=h[4] && visible(h[0])); if (lh) return lh[0]; let best=null, bd=1e9; for (const n of nodes) { if (!visible(n)) continue; const r = Math.max(touchPick, (n.sr||n.size*n.ss)*1.25); const d = Math.hypot(n.sx-x, n.sy-y);
   if (d < r && n.sz < bd) { best = n; bd = n.sz; } } return best; };
 cv.addEventListener('contextmenu', e=>e.preventDefault());
 cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); touchPick = e.pointerType==='touch' ? 18 : 6;
