@@ -14,7 +14,11 @@ canvas#g.drag{cursor:grabbing}
 .box{background:var(--panel);backdrop-filter:blur(10px);border:1px solid #222b3a;border-radius:12px;padding:10px 12px}
 #top{position:fixed;left:14px;top:12px;right:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;pointer-events:none;z-index:5}
 #top>*{pointer-events:auto}
-#title{font-weight:800;font-size:18px;letter-spacing:-.2px}
+#title{font-weight:800;font-size:16px;letter-spacing:-.2px;padding:8px 12px;white-space:nowrap}#title span{font-weight:500;font-size:12px;color:var(--mute)}
+#nav{display:flex;align-items:center;gap:2px;background:#10151ecc;border:1px solid #232c3b;border-radius:10px;padding:3px;backdrop-filter:blur(6px)}
+#nav button{background:none;border:0;border-radius:7px;padding:7px 10px}#nav button:hover,#nav button.on{background:#1f2837}
+#nav .sep{width:1px;align-self:stretch;margin:4px 3px;background:#2a3446}
+#bMenu{display:none}#top{align-items:center}
 #title small{display:block;font-weight:500;font-size:11.5px;color:var(--mute)}
 #search{background:#0b0f16;border:1px solid #2a3446;color:var(--ink);border-radius:8px;padding:8px 10px;width:220px;font:inherit;font-size:13px}
 button{background:#18202d;color:var(--ink);border:1px solid #2a3446;border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
@@ -31,6 +35,10 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 #sugg .s .ic.d{border-radius:6px;transform:rotate(45deg) scale(.72)}
 #sugg .s b{display:block;font-size:13.5px}#sugg .s small{color:var(--mute);font-size:12px}
 #sugg .none{padding:10px;color:var(--mute);font-size:13px}
+#tourCap{position:fixed;z-index:6;display:none;left:50%;transform:translateX(-50%);max-width:min(560px,calc(100vw - 28px));padding:10px 14px;font-size:13.5px;cursor:pointer;box-shadow:0 10px 30px #000c;animation:tc .5s ease}
+#tourCap.show{display:block}#tourCap .cs{color:var(--mute);font-size:12px;margin-top:3px}#tourCap .hint{color:var(--mute);font-size:11px;margin-top:4px}
+@keyframes tc{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1}}
+@media (max-width:700px){@keyframes tc{from{opacity:0}to{opacity:1}}}
 #legend h4{margin:10px 0 6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 #legend h4:first-child{margin-top:0}
 .li{display:flex;align-items:center;gap:8px;padding:3px 4px;border-radius:6px;cursor:pointer;user-select:none}
@@ -123,16 +131,16 @@ details.sec summary::-webkit-details-marker{display:none}
 .prow{display:flex;gap:10px;align-items:flex-start}
 .prow img,.pav{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
 .pav{display:grid;place-items:center;font-weight:800;color:#000}
-@media (max-width:1100px){#title small{display:none}#title{font-size:15px;padding:8px 10px}#top button{padding:6px 8px;font-size:11.5px}}
-@media (max-width:900px){#legend.open{width:auto;right:14px}#search{width:130px}}
+@media (max-width:1180px){#bMenu{display:block}#nav{display:none;position:absolute;top:calc(100% + 6px);right:0;flex-direction:column;align-items:stretch;min-width:210px;padding:6px;box-shadow:0 14px 40px #000d}#nav.open{display:flex}#nav button{text-align:left;padding:10px 12px;font-size:14px}#nav .sep{width:auto;height:1px;margin:4px 6px}}
+@media (max-width:900px){#legend.open{width:auto;right:14px}#search{width:180px}}
 @media (max-width:700px){
-  #top{left:8px;right:8px;top:8px;gap:6px}#title{display:none}#search{flex:1 1 100%;width:auto;font-size:16px;order:-1}#top .spacer{display:none}#top>button,#top>.btn{flex:1 1 auto}
-  #top button{padding:8px 9px;font-size:12px}#bPothen,#bSpin{display:none}
+  #top{left:8px;right:8px;top:8px;gap:6px;flex-wrap:nowrap}#title{padding:8px 9px;font-size:14px}#title span{display:none}#search{flex:1 1 auto;min-width:0;width:auto;font-size:16px}#top .spacer{display:none}#bMenu{padding:9px 11px}
+  
   #focus{top:auto;bottom:86px;left:8px;right:8px;transform:none;max-width:none;padding:8px 10px}
   #focus .fh{display:none}#focus b{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #focus .fm{display:none}#focus button{padding:9px 12px}
   body.iso #now{display:none}
-  #time{left:8px;right:8px;bottom:8px;gap:6px}#now{min-width:0;font-size:13px;padding:6px 8px}#now small{display:none}#bPlay{padding:8px}
+  #time{left:8px;right:8px;bottom:8px;gap:6px}#now{min-width:0;font-size:13px;padding:6px 8px}#now small{display:none}#bPlay{padding:6px 10px;font-size:13px}#bPlay .pl{display:none}#bSpeed{padding:6px 8px;font-size:12px}#tourCap{left:8px;right:8px;max-width:none;transform:none}
   #panel{top:auto;left:0;width:100%;height:72vh;border-left:0;border-top:1px solid #2a3446;border-radius:16px 16px 0 0;transform:translateY(105%);padding:12px 16px 60px}
   #panel.open{transform:none}
   #legend.open{top:96px;left:8px;right:8px;max-height:calc(100% - 200px)}
@@ -144,26 +152,32 @@ details.sec summary::-webkit-details-marker{display:none}
 <canvas id="g"></canvas>
 
 <div id="top">
-  <div class="box" id="title">Ο ιστός<small>Κυβέρνηση στο κέντρο · πρόσωπα · υποθέσεις · 2019–2026</small></div>
-  <input id="search" placeholder="Βρες πρόσωπο ή υπόθεση…" autocomplete="off">
+  <div class="box" id="title" title="Υποθέσεις διακυβέρνησης 2019–2026">Ο ιστός <span>2019–2026</span></div>
+  <nav id="nav">
+    <button id="bCases">Υποθέσεις</button>
+    <button id="bStats">Στατιστικά</button>
+    <button id="bPothen">Πόθεν έσχες</button>
+    <button onclick="location.href='timeline.html'">Χρονολόγιο</button>
+    <button id="bHelp">Οδηγός</button>
+    <i class="sep"></i>
+    <button id="bLegend">Υπόμνημα</button>
+    <button id="bReset" title="Επιστροφή στην αρχική όψη">Επαναφορά</button>
+    <button id="bSpin" title="Αυτόματη αργή περιστροφή">⟳ Περιστροφή</button>
+  </nav>
   <div class="spacer"></div>
-  <button id="bLegend">Υπόμνημα</button>
-  <button id="bSpin" title="Αυτόματη αργή περιστροφή (κλειστή από προεπιλογή)">⟳ Περιστροφή</button>
-  <button id="bReset">Επαναφορά</button>
-  <button id="bCases">Όλες οι υποθέσεις</button>
-  <button id="bStats">Στατιστικά</button>
-  <button id="bPothen">Πόθεν έσχες</button>
-  <button onclick="location.href='timeline.html'">Χρονολόγιο</button>
-  <button id="bHelp">Οδηγός</button>
+  <input id="search" placeholder="Βρες πρόσωπο ή υπόθεση…" autocomplete="off">
+  <button id="bMenu" aria-label="Μενού">☰ Μενού</button>
 </div>
 
 <div class="box" id="legend"></div>
 <div id="sugg" role="listbox"></div>
 <div class="box" id="focus"></div>
 <div class="box" id="hover"></div>
+<div class="box" id="tourCap"></div>
 
 <div id="time">
-  <button id="bPlay" title="Δες πώς χτίστηκε ο ιστός μέσα στον χρόνο">▶ Αναπαραγωγή</button>
+  <button id="bPlay" title="Ταξίδι: δες πώς χτίστηκε ο ιστός, γεγονός προς γεγονός"><span class="pi">▶</span><span class="pl"> Αναπαραγωγή</span></button>
+  <button id="bSpeed" title="Ταχύτητα αναπαραγωγής" style="display:none">1×</button>
   <div class="box"><canvas id="strip"></canvas></div>
   <div class="box" id="now">—<small>έως αυτή τη στιγμή</small></div>
 </div>
@@ -434,7 +448,7 @@ const hiddenGroups = new Set(), hiddenCats = new Set();
 function resize(){ DPR = devicePixelRatio||1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W*DPR; cv.height = H*DPR; }
 addEventListener('resize', resize); resize();
 let iso = null, isoSet = null, isoEvents = null;
-const visible = n => (iso ? isoSet.has(n) : (n.t <= cutoff && !(n.type==='person' && hiddenGroups.has(n.group)) && !(n.type==='case' && hiddenCats.has(n.cat))
+const visible = n => (iso ? isoSet.has(n) : ((n.t <= cutoff || (playing && n.type==='case' && n.ci===tourCase)) && !(n.type==='person' && hiddenGroups.has(n.group)) && !(n.type==='case' && hiddenCats.has(n.cat))
   && (!query || n===hub || n._match)));
 let isoK = 0, lastPW = -1;
 // The empty area between the top controls (toolbar + focus bar) and the bottom ones (time strip, or the focus bar on phones)
@@ -462,7 +476,7 @@ function project(n){
 }
 const focusSet = () => { const f = hoverN || selN; if (!f) return null; const s = new Set([f, ...adj.get(f)]); return s; };
 function draw(){
-  for (const k of ['yaw','pitch','dist','tx','ty','tz']) cam[k] += (goal[k]-cam[k])*0.12;
+  for (const k of ['yaw','pitch','dist','tx','ty','tz']) cam[k] += (goal[k]-cam[k])*(playing ? 0.035 : 0.12);
   isoK += ((iso?1:0) - isoK) * 0.1;
   const pw = panelW(); if (pw !== lastPW) { lastPW = pw; fitIso(); document.body.style.setProperty('--pw', pw+'px'); document.body.classList.toggle('po', pw > 0 && innerWidth < 1200); } CX += ((W - pw)/2 - CX) * 0.15; if (iso) { const fa = freeArea(); CY += ((fa.top + fa.bot)/2 - CY) * 0.2; } else CY += (H/2 - CY) * 0.2;
   if (spin && !dragging && !iso) goal.yaw += 0.0008;
@@ -631,6 +645,10 @@ function hoverTip(n, x, y){
   tip.innerHTML = h + `<div class="muted" style="margin-top:4px;font-size:11px">κλικ για λεπτομέρειες · διπλό κλικ για να πας κοντά</div>`;
   tip.style.display='block'; tip.style.left = Math.min(x+16, innerWidth-320)+'px'; tip.style.top = Math.min(y+16, innerHeight-160)+'px';
 }
+{ const nav = document.getElementById('nav'), bm = document.getElementById('bMenu');
+  bm.onclick = e => { e.stopPropagation(); nav.classList.toggle('open'); bm.classList.toggle('on', nav.classList.contains('open')); };
+  nav.addEventListener('click', e => { if (e.target.closest('button') && innerWidth <= 1180) { nav.classList.remove('open'); bm.classList.remove('on'); } });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest?.('#nav,#bMenu')) { nav.classList.remove('open'); bm.classList.remove('on'); } }); }
 document.getElementById('bSpin').onclick = e => { spin = !spin; e.currentTarget.classList.toggle('on', spin); };
 document.getElementById('bReset').onclick = () => { unisolate(); };
 // ================= isolation (click a case → only it and its web) =================
@@ -655,7 +673,7 @@ function isolate(n){
   const kids = new Map(); ring2.forEach(m => { const p = parent.get(m); (kids.get(p) || kids.set(p,[]).get(p)).push(m); });
   for (const [p, ks] of kids) { const base = ang.has(p) ? ang.get(p) : Math.PI/2; const step = Math.min(.16, 1.2/ks.length);
     ks.forEach((m,i) => { const a = base + (i-(ks.length-1)/2)*step; const r = R2 + (i%2)*110; m.ia = a; m.ix = n.x + Math.cos(a)*r; m.iy = n.y + Math.sin(a)*r; m.iz = n.z; }); }
-  iso = n; isoSet = s; cutoff = T_MAX; playing = false; isoK = 0;
+  iso = n; isoSet = s; cutoff = T_MAX; playing = false; isoK = 0; tourCap.classList.remove('show'); setPlayBtn();
   isoEvents = (n.type==='case' ? events.filter(e=>e._c===n.ci) : events.filter(e => (e.persons||[]).some(p=>personKey(p)===personKey(n.full)))).sort((a,b)=>a._t-b._t);
   const outer = (ring2.length ? R2 + 110 : R1b) + 60;
   const mob = innerWidth <= 700;
@@ -793,16 +811,48 @@ function drawStrip(){
 }
 let stripDrag = false;
 const setCut = x => { const r = strip.getBoundingClientRect(); cutoff = T_MIN + Math.max(0,Math.min(1,(x-r.left)/r.width))*(T_MAX-T_MIN); if (cutoff > T_MAX - 864e5*20) cutoff = T_MAX; };
-strip.addEventListener('pointerdown', e => { if (iso) { const i = nearestIsoEv(e.clientX); if (i>=0) open(eventHTML(events.indexOf(isoEvents[i]))); return; } stripDrag = true; playing = false; bPlay.textContent='▶ Αναπαραγωγή'; strip.setPointerCapture(e.pointerId); setCut(e.clientX); });
+strip.addEventListener('pointerdown', e => { if (iso) { const i = nearestIsoEv(e.clientX); if (i>=0) open(eventHTML(events.indexOf(isoEvents[i]))); return; } stripDrag = true; pauseTour(); strip.setPointerCapture(e.pointerId); setCut(e.clientX); });
 strip.addEventListener('pointermove', e => { if (iso) { stripHover = nearestIsoEv(e.clientX);
     if (stripHover>=0 && e.pointerType!=='touch') { const ev = isoEvents[stripHover]; tip.innerHTML = `<span class="tag ${ev._tier}">${esc(TIERS[ev._tier].n)}</span> <b>${fmt(ev.date)}</b>${govTag(ev.date)}<br>${esc(ev.title)}<div class="muted" style="font-size:11px">κλικ για λεπτομέρειες</div>`;
       tip.style.display='block'; tip.style.left = Math.min(e.clientX+12, innerWidth-320)+'px'; tip.style.top = (e.clientY-90)+'px'; } else tip.style.display='none'; return; }
   stripDrag && setCut(e.clientX); });
 strip.addEventListener('pointerleave', () => { stripHover = -1; if (iso) tip.style.display='none'; });
 strip.addEventListener('pointerup', () => stripDrag = false);
-let playing = false; const bPlay = document.getElementById('bPlay');
-bPlay.onclick = () => { playing = !playing; bPlay.textContent = playing ? '❚❚ Παύση' : '▶ Αναπαραγωγή'; if (playing && cutoff >= T_MAX) cutoff = T_MIN; if (playing) step(); };
-function step(){ if (!playing) return; cutoff += (T_MAX-T_MIN)/(30*60); if (cutoff >= T_MAX) { cutoff = T_MAX; playing=false; bPlay.textContent='▶ Αναπαραγωγή'; return; } requestAnimationFrame(step); }
+// Playback as a tour: step through the events in date order; the camera eases to the case of each one and a small card says what happened.
+// Pause at any time (button, tap on the web, open something) and press play again to carry on from the same event.
+let playing = false; const bPlay = document.getElementById('bPlay'), bSpeed = document.getElementById('bSpeed'), tourCap = document.getElementById('tourCap');
+const tourEv = events.filter(e => isFinite(e._t) && e._c!=null).sort((a,b)=>a._t-b._t);
+let tourI = 0, tourNext = 0, cutGoal = T_MIN, tourSpeed = 1, tourCase = -1;
+const TOUR_MS = () => (innerWidth <= 700 ? 3200 : 3000) / tourSpeed;
+function setPlayBtn(){ bPlay.querySelector('.pi').textContent = playing ? '❚❚' : '▶'; bPlay.querySelector('.pl').textContent = playing ? ' Παύση' : (tourI>0 && tourI<tourEv.length ? ' Συνέχεια' : ' Αναπαραγωγή'); bSpeed.style.display = (playing || (tourI>0 && tourI<tourEv.length)) ? '' : 'none'; }
+function placeCap(){ const t = document.getElementById('time').getBoundingClientRect(); tourCap.style.bottom = (innerHeight - t.top + 8) + 'px';
+  if (innerWidth > 700) { const pw = panelW(); tourCap.style.left = ((innerWidth - pw)/2) + 'px'; } }
+function pauseTour(){ if (!playing) return; playing = false; setPlayBtn(); }
+function stopTour(){ playing = false; tourI = 0; tourCase = -1; tourCap.classList.remove('show'); cutoff = T_MAX; setPlayBtn(); }
+function tourStop(e){
+  cutGoal = e._t; const cn = caseNodes.find(x => x.ci===e._c);
+  if (cn) { const newCase = e._c !== tourCase; tourCase = e._c;
+    if (newCase) { goal.dist = Math.max(goal.dist, 1500); setTimeout(() => { if (playing && tourCase===e._c) { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist = innerWidth<=700 ? 1100 : 850; } }, 700/tourSpeed); }
+    else { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; } }
+  const ei = events.indexOf(e);
+  tourCap.innerHTML = `<span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> <b>${fmt(e.date)}</b>${govTag(e.date)}<div style="margin-top:4px">${esc(e.title)}</div><div class="cs">◆ ${esc(shortTitle(cases[e._c].title))}</div><div class="hint">πάτα την κάρτα για λεπτομέρειες · ${tourI+1}/${tourEv.length}</div>`;
+  tourCap.dataset.ev = ei; tourCap.classList.remove('show'); void tourCap.offsetWidth; placeCap(); tourCap.classList.add('show');
+}
+tourCap.onclick = () => { pauseTour(); open(eventHTML(+tourCap.dataset.ev)); };
+bSpeed.onclick = () => { tourSpeed = tourSpeed===1 ? 2 : tourSpeed===2 ? 4 : 1; bSpeed.textContent = tourSpeed+'×'; };
+bPlay.onclick = () => {
+  if (playing) { pauseTour(); return; }
+  if (tourI===0 || tourI>=tourEv.length) { tourI = 0; tourCase = -1; cutoff = cutGoal = T_MIN; Object.assign(goal, {pitch:-.25}); }
+  playing = true; tourNext = 0; setPlayBtn(); requestAnimationFrame(step);
+};
+function step(ts){ if (!playing) return;
+  cutoff += (cutGoal - cutoff) * 0.06;
+  if (ts >= tourNext) {
+    if (tourI >= tourEv.length) { playing = false; cutoff = T_MAX; tourCap.classList.remove('show'); Object.assign(goal, {tx:0,ty:0,tz:0,dist:D0()}); tourI = 0; setPlayBtn(); return; }
+    tourStop(tourEv[tourI++]); tourNext = ts + TOUR_MS(); }
+  requestAnimationFrame(step); }
+cv.addEventListener('pointerdown', () => pauseTour());
+setPlayBtn();
 
 // ================= side panel =================
 const panel = document.getElementById('panel');
