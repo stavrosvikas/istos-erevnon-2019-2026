@@ -864,9 +864,14 @@ const tourEv = (() => { const out = []; const W = cases.map((c,ci) => caseWeight
   const big = sorted[Math.min(9, sorted.length-1)], mid = sorted[Math.min(24, sorted.length-1)];
   cases.forEach((c, ci) => { const ev = events.filter(e => +e._c===ci && isFinite(e._t) && e._t >= T_MIN).sort((a,b)=>a._t-b._t); if (!ev.length) return;
     const w = W[ci], rank = w >= big ? 2 : w >= mid ? 1 : 0;
-    const start = ev.find(e => TW[e._tier] >= 3) || ev[0];
+    // incidents dated in the title (Τέμπη 28 Φεβρουαρίου 2023, Πύλος Ιούνιος 2023…) start the story then, not with older background
+    const MON = ['ιανουαρ','φεβρουαρ','μαρτ','απριλ','μαι','ιουν','ιουλ','αυγουστ','σεπτεμβρ','οκτωβρ','νοεμβρ','δεκεμβρ'];
+    const m = c.title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/(?:(\d{1,2})\s+)?(ιανουαρ|φεβρουαρ|μαρτ|απριλ|μαι|ιουν|ιουλ|αυγουστ|σεπτεμβρ|οκτωβρ|νοεμβρ|δεκεμβρ)\S*\s+(20\d\d)/);
+    const inc = m ? Date.UTC(+m[3], MON.indexOf(m[2]), +(m[1]||1)) : 0;
+    const ev2 = ev.filter(e => e._t >= inc); const pool = ev2.length ? ev2 : ev;
+    const start = (inc >= T_MIN && pool[0]._t - inc < 31*864e5) ? pool[0] : (pool.find(e => TW[e._tier] >= 3) || pool[0]);   // the incident itself, if it is in the data
     out.push({c:ci, evs:[start], lead:start, intro:true, rank, w});
-    const rest = ev.filter(e => e !== start && e._t > start._t + 30*864e5).sort((a,b)=>evScore(b)-evScore(a));
+    const rest = pool.filter(e => e !== start && e._t > start._t + 30*864e5).sort((a,b)=>evScore(b)-evScore(a));
     const picks = []; for (const e of rest) { if (picks.length >= rank) break; if (picks.every(p => Math.abs(p._t - e._t) > 120*864e5)) picks.push(e); }
     picks.forEach(e => out.push({c:ci, evs:[e], lead:e, intro:false, rank, w})); });
   return out.sort((a,b)=>a.lead._t-b.lead._t); })();
@@ -906,9 +911,11 @@ function tourStop(st){
   // one short phrase only: people read ~3 words a second while the picture moves
   const big = st.rank===2 ? ' <span style="color:#ff6b6b">· μεγάλη υπόθεση</span>' : '';
   const head = `<div class="cs" style="margin:0 0 3px">${fmt(e.date)}${String(e.date).length > 4 ? govTag(e.date) : ''}</div>`;
-  const body = st.intro
-    ? `<div style="font-weight:800;font-size:15px;line-height:1.3">◆ ${esc(ttl(cn))}${big}</div><div class="ab">${esc(gist(c.summary, 95))}</div>`
-    : `<div class="cs">◆ ${esc(ttl(cn))}${big} · κρίσιμη στιγμή</div><div style="font-weight:700;font-size:14.5px;line-height:1.35;margin-top:2px">${esc(e.title)}</div>${lk ? `<div class="cs" style="color:#a0c4ff">🔗 ${esc(lk[0].label)} · και στην υπόθεση «${esc(ttl(lk[1]))}»</div>` : ''}`;
+  // the text always matches the date on the card: the case (its descriptive title) + what happened at that moment
+  const full = cases[ci].title.replace(/\s*\([^)]*\)\s*$/,'').trim(), caseLine = full.length > 95 ? full.slice(0,93).replace(/\s\S*$/,'')+'…' : full;
+  const body = `<div style="font-weight:800;font-size:14.5px;line-height:1.3">◆ ${esc(caseLine)}${big}</div>`
+    + `<div class="ab"><b>${st.intro ? 'Τότε:' : 'Κρίσιμη στιγμή:'}</b> ${esc(e.title)}</div>`
+    + (!st.intro && lk ? `<div class="cs" style="color:#a0c4ff">🔗 ${esc(lk[0].label)} · και στην υπόθεση «${esc(ttl(lk[1]))}»</div>` : '');
   tourCap.innerHTML = head + body + `<div class="hint">πάτα για λεπτομέρειες · ${tourI+1}/${tourEv.length}</div>`;
   tourDur = Math.max(4000, 1200 + tourCap.innerText.replace(/πάτα για λεπτομέρειες.*$/s,'').split(/\s+/).length * 330) * (st.rank===2 ? 1.35 : st.rank===1 ? 1.15 : 1);
   tourCap.dataset.ev = events.indexOf(e); tourCap.classList.remove('show'); void tourCap.offsetWidth; tourCap.classList.add('show'); tourCap._w = tourCap._h = 0; FA = null; placeCap();
