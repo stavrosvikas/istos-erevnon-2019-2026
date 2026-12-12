@@ -840,7 +840,7 @@ function drawStrip(){
 let stripDrag = false;
 const setCut = x => { const r = strip.getBoundingClientRect(); cutoff = T_MIN + Math.max(0,Math.min(1,(x-r.left)/r.width))*(T_MAX-T_MIN); if (cutoff > T_MAX - 864e5*20) cutoff = T_MAX;
   // the play button now carries on from the date picked on the strip
-  tourI = cutoff >= T_MAX ? 0 : Math.max(0, tourEv.findIndex(st => st.lead._t >= cutoff)); if (tourI < 0) tourI = 0; tourCase = -1; tourSeen.clear(); tourCap.classList.remove('show'); setPlayBtn(); };
+  tourI = cutoff >= T_MAX ? 0 : Math.max(0, tourEv.findIndex(st => st.lead._t >= cutoff)); if (tourI < 0) tourI = 0; tourCase = -1; tourSeen.clear(); travel = null; tourCap.classList.remove('show'); setPlayBtn(); };
 strip.addEventListener('pointerdown', e => { if (iso) { const i = nearestIsoEv(e.clientX); if (i>=0) open(eventHTML(events.indexOf(isoEvents[i]))); return; } stripDrag = true; pauseTour(); strip.setPointerCapture(e.pointerId); setCut(e.clientX); });
 strip.addEventListener('pointermove', e => { if (iso) { stripHover = nearestIsoEv(e.clientX);
     if (stripHover>=0 && e.pointerType!=='touch') { const ev = isoEvents[stripHover]; tip.innerHTML = `<span class="tag ${ev._tier}">${esc(TIERS[ev._tier].n)}</span> <b>${fmt(ev.date)}</b>${govTag(ev.date)}<br>${esc(ev.title)}<div class="muted" style="font-size:11px">κλικ για λεπτομέρειες</div>`;
@@ -896,8 +896,8 @@ function anchorCap(){
   const ln = document.getElementById('tourLine'); if (ln) { const ax = x > cn.sx ? x : x + w; ln.setAttribute('x1', cn.sx); ln.setAttribute('y1', cn.sy); ln.setAttribute('x2', ax); ln.setAttribute('y2', Math.max(y+14, Math.min(y+h-14, cn.sy))); }
 }
 function placeCap(){ if (innerWidth > 700) { anchorCap(); return; } let t = document.getElementById('time').getBoundingClientRect(); const f = document.getElementById('focus').getBoundingClientRect(); if (f.height && f.top > innerHeight/2) t = f; tourCap.style.top = 'auto'; tourCap.style.bottom = (innerHeight - t.top + 8) + 'px'; }
-function pauseTour(){ if (!playing) return; playing = false; setPlayBtn(); }
-function stopTour(){ playing = false; tourI = 0; tourCase = -1; tourSeen.clear(); tourCap.classList.remove('show'); cutoff = T_MAX; setPlayBtn(); }
+function pauseTour(){ if (!playing) return; playing = false; travel = null; setPlayBtn(); }
+function stopTour(){ playing = false; travel = null; tourI = 0; tourCase = -1; tourSeen.clear(); tourCap.classList.remove('show'); cutoff = T_MAX; setPlayBtn(); }
 // first sentence(s) of a text, cut to about n characters
 const gist = (t, n) => { t = String(t||'').replace(/\s+/g,' ').trim(); if (!t) return ''; let out = ''; for (const s of t.split(/(?<=[.;·!])\s+/)) { if ((out + ' ' + s).length > n && out) break; out += (out?' ':'') + s; } return out.length > n+10 ? out.slice(0, n).replace(/\s\S*$/,'')+'…' : out; };
 function tourStop(st){
@@ -934,11 +934,20 @@ bPlay.onclick = () => {
   if (tourI>=tourEv.length || (tourI===0 && cutoff>=T_MAX)) { tourI = 0; tourCase = -1; tourSeen.clear(); cutoff = cutGoal = T_MIN; } else cutGoal = cutoff; Object.assign(goal, {pitch:-.25});
   playing = true; tourNext = 0; setPlayBtn(); requestAnimationFrame(step);
 };
+// reading time is spent on the cards; empty stretches of the timeline are crossed quickly (≤1.4 s, whatever the gap)
+let travel = null;
 function step(ts){ if (!playing) return;
+  if (travel) {
+    const p = Math.min(1, (ts - travel.t0) / travel.d), k = p < .5 ? 2*p*p : 1 - (2-2*p)**2/2;
+    cutoff = travel.from + (travel.to - travel.from) * k;
+    if (p >= 1) { const st = travel.st; travel = null; tourI++; tourStop(st); tourNext = ts + TOUR_MS(); }
+    requestAnimationFrame(step); return; }
   cutoff += (cutGoal - cutoff) * 0.06;
   if (ts >= tourNext) {
     if (tourI >= tourEv.length) { playing = false; cutoff = T_MAX; tourCap.classList.remove('show'); Object.assign(goal, {tx:0,ty:0,tz:0,dist:D0()}); tourI = 0; setPlayBtn(); return; }
-    tourStop(tourEv[tourI++]); tourNext = ts + TOUR_MS(); }
+    const st = tourEv[tourI], gapDays = (st.lead._t - cutoff) / 864e5;
+    if (gapDays > 20) { tourCap.classList.remove('show'); travel = {st, from: cutoff, to: st.lead._t, t0: ts, d: Math.min(1400, 350 + gapDays * 2.5) / tourSpeed}; }
+    else { tourI++; tourStop(st); tourNext = ts + TOUR_MS(); } }
   requestAnimationFrame(step); }
 cv.addEventListener('pointerdown', () => pauseTour());
 setPlayBtn();
