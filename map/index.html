@@ -924,7 +924,7 @@ function tourStop(st){
     + `<div class="ab"><b>${st.intro ? 'Τότε:' : 'Κρίσιμη στιγμή:'}</b> ${esc(e.title)}</div>`
     + (!st.intro && lk ? `<div class="cs" style="color:#a0c4ff">🔗 ${esc(lk[0].label)} · και στην υπόθεση «${esc(ttl(lk[1]))}»</div>` : '');
   tourCap.innerHTML = head + body + `<div class="hint">πάτα για λεπτομέρειες · ${tourI+1}/${tourEv.length}</div>`;
-  tourDur = Math.max(4000, 1200 + tourCap.innerText.replace(/πάτα για λεπτομέρειες.*$/s,'').split(/\s+/).length * 330) * (st.rank===2 ? 1.35 : st.rank===1 ? 1.15 : 1);
+  tourDur = Math.max(2500, 600 + tourCap.innerText.replace(/πάτα για λεπτομέρειες.*$/s,'').split(/\s+/).length * 210) * (st.rank===2 ? 1.2 : st.rank===1 ? 1.1 : 1);   // ~5 words/s: a quick reader's pace
   tourCap.dataset.ev = events.indexOf(e); tourCap.classList.remove('show'); void tourCap.offsetWidth; tourCap.classList.add('show'); tourCap._w = tourCap._h = 0; FA = null; placeCap();
 }
 tourCap.onclick = () => { pauseTour(); open(eventHTML(+tourCap.dataset.ev)); };
