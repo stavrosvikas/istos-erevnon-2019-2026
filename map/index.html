@@ -498,7 +498,11 @@ function project(n){
 let tourF = null, tourP = [];
 const focusSet = () => { if (playing && tourF && !hoverN) return tourF; const f = hoverN || selN; if (!f) return null; const s = new Set([f, ...adj.get(f)]); return s; };
 function draw(){
-  for (const k of ['yaw','pitch','dist','tx','ty','tz']) cam[k] += (goal[k]-cam[k])*(playing ? 0.035 : 0.12);
+  // during playback the camera moves on a critically damped spring: it starts and stops gently, no jolts
+  { const now = performance.now(), dt = Math.min(.05, (now - (cam._t||now)) / 1000); cam._t = now; cam._v = cam._v || {};
+    for (const k of ['yaw','pitch','dist','tx','ty','tz']) {
+      if (playing) { const w = 2.4, v = cam._v[k] || 0, a = w*w*(goal[k]-cam[k]) - 2*w*v; cam._v[k] = v + a*dt; cam[k] += cam._v[k]*dt; }
+      else { cam._v[k] = 0; cam[k] += (goal[k]-cam[k])*0.12; } } }
   isoK += ((iso?1:0) - isoK) * 0.1;
   if (!(frameN = (frameN+1) % 15)) { placeCatbar(); FA = null; } if (typeof tourCap !== 'undefined') { anchorCap(); document.getElementById('tourSvg').classList.toggle('on', tourCap.classList.contains('show') && innerWidth > 700 && !iso); }
   const pw = panelW(); if (pw !== lastPW) { lastPW = pw; fitIso(); document.body.style.setProperty('--pw', pw+'px'); document.body.classList.toggle('po', pw > 0 && innerWidth < 1200); } CX += ((W - pw)/2 - CX) * 0.15; if (iso) { const fa = freeArea(); CY += ((fa.top + fa.bot)/2 - CY) * 0.2; } else CY += (H/2 - CY) * 0.2;
@@ -904,8 +908,8 @@ function tourStop(st){
   const e = st.lead, last = st.evs[st.evs.length-1], ci = st.c, c = cases[ci];
   cutGoal = last._t; const cn = caseNodes.find(x => x.ci===ci);
   if (cn) { const newCase = ci !== tourCase; tourCase = ci;
-    if (newCase) { goal.dist = Math.max(goal.dist, 1500); setTimeout(() => { if (playing && tourCase===ci) { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist = (innerWidth<=700 ? 1100 : 850) * (st.rank===2 ? .8 : 1); } }, 700/tourSpeed); }
-    else { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist *= 1.18; setTimeout(() => { if (playing) goal.dist /= 1.18; }, 900/tourSpeed); goal.yaw += 0.12; } }
+    // one continuous glide to the node (the spring gives it a soft start and landing), a slow drift around it
+    goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist = (innerWidth<=700 ? 1100 : 850) * (st.rank===2 ? .85 : 1); goal.yaw += newCase ? 0.18 : 0.08; }
   // light up who these events name, and any other case those people also appear in
   tourP = [...new Set(st.evs.flatMap(x => (x.persons||[]).map(n => byKey.get(personKey(n)))).filter(Boolean))];
   const links = []; tourP.forEach(p => p.cases.forEach((v, k) => { const kn = caseNodes.find(x => x.ci===+k); if (+k !== ci && kn && kn.t <= last._t) links.push([p, kn]); }));
