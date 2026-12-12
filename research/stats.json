@@ -1,0 +1,101 @@
+{
+"series":[
+{"id":"cpi","title_el":"Δείκτης Αντίληψης της Διαφθοράς (Transparency International)","unit_el":"βαθμοί 0-100 (100 = καθαρό)","higher_is_better":true,"source_name":"Transparency International CPI (σκορ 2012-2013 από TI blog· 2014-2016 από δευτερογενή πίνακα· 2017-2025 από TI/ελληνικά και διεθνή ΜΜΕ)","source_url":"https://www.transparency.org/en/countries/greece",
+"points":[
+{"year":2012,"value":36,"rank":94,"note":"Έναρξη κλίμακας 0-100 το 2012. Παλαιότερα έτη (κλίμακα 0-10) ΔΕΝ είναι συγκρίσιμα."},
+{"year":2013,"value":40,"rank":null,"note":"https://www.transparency.org/en/blog/cpi-2013-a-glimmer-of-hope-in-greece"},
+{"year":2014,"value":43,"rank":null,"note":"δευτερογενής πίνακας, όχι επαληθευμένο από TI"},
+{"year":2015,"value":46,"rank":null,"note":"δευτερογενής πίνακας, όχι επαληθευμένο από TI"},
+{"year":2016,"value":44,"rank":null,"note":"δευτερογενής πίνακας, όχι επαληθευμένο από TI"},
+{"year":2017,"value":48,"rank":59,"note":"από 180 χώρες"},
+{"year":2018,"value":45,"rank":67,"note":"https://en.protothema.gr/article/859810/greece-67th-in-corruption-perception-index-full-list/ (άλλο δημοσίευμα αναφέρει 87η θέση, πιθανό λάθος)"},
+{"year":2019,"value":48,"rank":60,"note":""},
+{"year":2020,"value":50,"rank":59,"note":""},
+{"year":2021,"value":49,"rank":null,"note":"σκορ από συγκεντρωτικό site (theglobaleconomy.com)· η θέση δεν επαληθεύτηκε"},
+{"year":2022,"value":52,"rank":null,"note":"η θέση σε διαφορετικές πηγές αναφέρεται 51η ή 56η· δεν επιλύθηκε"},
+{"year":2023,"value":49,"rank":59,"note":"από 180 χώρες"},
+{"year":2024,"value":49,"rank":59,"note":"από 180 χώρες"},
+{"year":2025,"value":50,"rank":56,"note":"από 182 χώρες (μία πηγή αναφέρει 180)· https://greekreporter.com/2026/02/11/greece-2025-corruption-index-ranking/"}
+]},
+{"id":"rsf","title_el":"Παγκόσμιος Δείκτης Ελευθερίας του Τύπου (RSF) - θέση της Ελλάδας","unit_el":"θέση (από 180 χώρες· χαμηλότερος αριθμός = καλύτερα)","higher_is_better":false,"source_name":"Δημοσιογράφοι Χωρίς Σύνορα (RSF) μέσω ΜΜΕ (δευτερογενείς πηγές)","source_url":"https://rsf.org/en/country/greece",
+"points":[
+{"year":2017,"value":null,"rank":88,"note":""},
+{"year":2018,"value":null,"rank":74,"note":"https://en.protothema.gr/2018/04/25/greece-74th-in-press-freedom-index-infographic/"},
+{"year":2019,"value":null,"rank":null,"note":"δεν βρέθηκε επαληθευμένη τιμή"},
+{"year":2020,"value":null,"rank":65,"note":"συμπέρασμα από δημοσίευμα του 2021 ('έπεσε 5 θέσεις'), όχι άμεση πηγή RSF"},
+{"year":2021,"value":null,"rank":70,"note":"https://greekreporter.com/2021/04/21/greece-drops-in-press-freedom-rankings/"},
+{"year":2022,"value":null,"rank":108,"note":"Αλλαγή μεθοδολογίας RSF το 2022 - οι θέσεις πριν/μετά δεν είναι πλήρως συγκρίσιμες. Τελευταία στην ΕΕ."},
+{"year":2023,"value":null,"rank":107,"note":"Τελευταία στην ΕΕ"},
+{"year":2024,"value":null,"rank":88,"note":"Τελευταία στην ΕΕ"},
+{"year":2025,"value":55.37,"rank":89,"note":"Τελευταία στην ΕΕ"},
+{"year":2026,"value":null,"rank":86,"note":"https://lab.imedd.org/en/rsf-index-2026-press-freedom-worldwide-hits-record-low/ · ακόμη τελευταία στην ΕΕ"}
+]},
+{"id":"democracy","title_el":"Δείκτης Δημοκρατίας (Economist Intelligence Unit)","unit_el":"βαθμοί 0-10 (10 = πλήρης δημοκρατία)","higher_is_better":true,"source_name":"EIU Democracy Index μέσω ΜΜΕ (δευτερογενείς πηγές· έτος = έκδοση δείκτη)","source_url":"https://en.protothema.gr/2020/01/22/greece-is-a-flawed-democracy-economist-eiu-report-says-fulll-list/",
+"points":[
+{"year":2006,"value":8.13,"rank":null,"note":"πρώτη έκδοση δείκτη"},
+{"year":2019,"value":7.29,"rank":39,"note":"από 167 χώρες· 'ελαττωματική δημοκρατία'"},
+{"year":2021,"value":7.56,"rank":34,"note":"'ελαττωματική δημοκρατία'"},
+{"year":2022,"value":7.97,"rank":25,"note":"κοινή θέση"},
+{"year":2023,"value":8.14,"rank":20,"note":"αναβάθμιση σε 'πλήρη δημοκρατία' για πρώτη φορά από το 2008"},
+{"year":2024,"value":8.07,"rank":25,"note":"https://greekcitytimes.com/2025/03/16/greece-slides-five-spots-in-economist-democracy-index-2024-amid-government-functioning-struggles/"}
+]},
+{"id":"eppo_cases","title_el":"Ενεργές έρευνες Ευρωπαίας Εισαγγελέα (EPPO) στην Ελλάδα","unit_el":"αριθμός ενεργών υποθέσεων/ερευνών στις 31/12","higher_is_better":false,"source_name":"EPPO Ετήσιες Εκθέσεις (σελίδες ανά κράτος μέλος)","source_url":"https://www.eppo.europa.eu/assets/annual-report-2025/pdfs/statistics-member-state/Greece_en.pdf",
+"points":[
+{"year":2021,"value":17,"rank":null,"note":"η Ελλάδα εντάχθηκε στην EPPO 1/6/2021· τιμή από εξαγωγή κειμένου PDF, να επαληθευτεί"},
+{"year":2022,"value":null,"rank":null,"note":"δεν βρέθηκε (το PDF της έκθεσης δεν ήταν προσβάσιμο)"},
+{"year":2023,"value":53,"rank":null,"note":"26 νέες έρευνες το 2023"},
+{"year":2024,"value":84,"rank":null,"note":"46 νέες έρευνες το 2024"},
+{"year":2025,"value":175,"rank":null,"note":"117 ανοίχτηκαν το 2025. Σύμφωνα με δημοσίευμα (tovima) η Ελλάδα είναι 7η σε εκτιμώμενη ζημία· η EPPO δεν δίνει ρητή κατάταξη στη σελίδα που διαβάστηκε"}
+]},
+{"id":"eppo_damage","title_el":"Εκτιμώμενη ζημία από ενεργές έρευνες EPPO στην Ελλάδα","unit_el":"εκατ. ευρώ (εκτίμηση, όχι δικαστική κρίση)","higher_is_better":false,"source_name":"EPPO Ετήσιες Εκθέσεις","source_url":"https://www.eppo.europa.eu/assets/annual-report-2024/pdfs/statistics-member-state/Greece.pdf",
+"points":[
+{"year":2021,"value":42.9,"rank":null,"note":"να επαληθευτεί"},
+{"year":2022,"value":null,"rank":null,"note":"δεν βρέθηκε"},
+{"year":2023,"value":708.7,"rank":null,"note":"εκ των οποίων 462,3 εκατ. από τις υποθέσεις που ανοίχτηκαν το 2023"},
+{"year":2024,"value":1710,"rank":null,"note":"1,71 δισ."},
+{"year":2025,"value":2680,"rank":null,"note":"2,68 δισ.· 1,34 δισ. σε απάτη δαπανών, 1,33 δισ. σε απάτη εσόδων (ΦΠΑ+τελωνεία), 1,02 δισ. σε υποθέσεις που ανοίχτηκαν το 2025"}
+]},
+{"id":"single_bidder","title_el":"Διαγωνισμοί με έναν μόνο προσφέροντα (Single Market Scoreboard)","unit_el":"% των διαγωνισμών","higher_is_better":false,"source_name":"Ευρωπαϊκή Επιτροπή - Single Market Scoreboard","source_url":"https://single-market-scoreboard.ec.europa.eu/countries/greece_en",
+"points":[
+{"year":2023,"value":49,"rank":null,"note":"μέσος όρος ΕΕ 38% (από αποτέλεσμα αναζήτησης της σελίδας)"},
+{"year":2024,"value":55,"rank":null,"note":"μέσος όρος ΕΕ 28% στη σελίδα της χώρας· οι μέσοι όροι ΕΕ διαφέρουν μεταξύ των εκδόσεων (πιθανή αλλαγή μεθοδολογίας)"}
+]},
+{"id":"no_calls","title_el":"Συμβάσεις χωρίς προκήρυξη διαγωνισμού (Single Market Scoreboard)","unit_el":"% των διαδικασιών","higher_is_better":false,"source_name":"Ευρωπαϊκή Επιτροπή - Single Market Scoreboard","source_url":"https://single-market-scoreboard.ec.europa.eu/countries/greece_en",
+"points":[
+{"year":2023,"value":1,"rank":null,"note":"μέσος όρος ΕΕ 6%"},
+{"year":2024,"value":1,"rank":null,"note":"μέσος όρος ΕΕ 5%. Το σκορ αφορά διαδικασίες που υπάγονται στις οδηγίες ΕΕ· δεν καλύπτει τις εθνικές 'απευθείας αναθέσεις' χαμηλής αξίας"}
+]},
+{"id":"direct_awards_count_share","title_el":"Απευθείας αναθέσεις ως ποσοστό των υπογεγραμμένων συμβάσεων (ΕΣΗΔΗΣ)","unit_el":"% του πλήθους συμβάσεων (όχι της αξίας)","higher_is_better":false,"source_name":"ΕΣΗΔΗΣ μέσω εγγράφου της Βουλής (184.757 από 252.799 συμβάσεις)","source_url":"https://www.hellenicparliament.gr/UserFiles/c0d5184d-7550-4265-8e0b-078e1bc7375a/12735823.pdf",
+"points":[
+{"year":2023,"value":73.1,"rank":null,"note":"υπολογισμός 184757/252799· η ΕΑΑΔΗΣΥ αναφέρει 257.990 συμβάσεις για το 2023, άρα το ποσοστό διαφέρει ελαφρά. Δεν βρέθηκε σειρά ανά έτος"}
+]}
+],
+"governments":[
+{"name_el":"ΠΑΣΟΚ","pm_el":"Ανδρέας Παπανδρέου","from":"1981","to":"1989","inquiry_committees":null,"preliminary_committees":null,"notes":"Δεν βρέθηκε αξιόπιστος κατάλογος με αριθμούς.","sources":[]},
+{"name_el":"Οικουμενική / ΝΔ","pm_el":"Τζ. Τζανετάκης / Κ. Μητσοτάκης","from":"1989","to":"1993","inquiry_committees":null,"preliminary_committees":null,"notes":"Δεν βρέθηκαν αριθμοί.","sources":[]},
+{"name_el":"ΠΑΣΟΚ","pm_el":"Α. Παπανδρέου / Κ. Σημίτης","from":"1993","to":"2004","inquiry_committees":null,"preliminary_committees":null,"notes":"Δεν βρέθηκαν αριθμοί.","sources":[]},
+{"name_el":"ΝΔ","pm_el":"Κώστας Καραμανλής","from":"2004","to":"2009","inquiry_committees":null,"preliminary_committees":null,"notes":"Το 2009 συστάθηκε εξεταστική για Siemens κατόπιν πρότασης ΠΑΣΟΚ (πρακτικά Βουλής)· πόρισμα Ιανουάριος 2011.","sources":["https://www.hellenicparliament.gr/UserFiles/a08fc2dd-61a9-4a83-b09a-09f4c564609d/es20110124.pdf"]},
+{"name_el":"ΠΑΣΟΚ","pm_el":"Γ. Παπανδρέου","from":"2009","to":"2011","inquiry_committees":null,"preliminary_committees":null,"notes":"Συζήτηση πορίσματος Siemens Μάιος 2011· ειδική προανακριτική για πρόσωπα σχετικά με Siemens το 2011.","sources":["https://www.hellenicparliament.gr/UserFiles/a08fc2dd-61a9-4a83-b09a-09f4c564609d/es20110513.pdf"]},
+{"name_el":"Κυβέρνηση συνεργασίας","pm_el":"Λ. Παπαδήμος / Α. Σαμαράς","from":"2011","to":"2015","inquiry_committees":null,"preliminary_committees":null,"notes":"Προανακριτική για τον Γ. Παπακωνσταντίνου (λίστα Λαγκάρντ), 2013.","sources":["https://www.in.gr/2013/01/23/greece/proedreio-ekselekse-i-proanakritiki-tis-boylis-gia-ti-lista-lagkarnt/"]},
+{"name_el":"ΣΥΡΙΖΑ-ΑΝΕΛ","pm_el":"Αλέξης Τσίπρας","from":"2015","to":"2019","inquiry_committees":null,"preliminary_committees":null,"notes":"Πρόταση άρθρου 86 για αμυντικές προμήθειες το 2017 (πρακτικά Βουλής). Δεν βρέθηκε πλήρης κατάλογος.","sources":["https://www.hellenicparliament.gr/UserFiles/a08fc2dd-61a9-4a83-b09a-09f4c564609d/es20170328.pdf"]},
+{"name_el":"ΝΔ","pm_el":"Κυριάκος Μητσοτάκης","from":"2019","to":"2026","inquiry_committees":null,"preliminary_committees":null,"notes":"Εξεταστική ΟΠΕΚΕΠΕ: ιδρύθηκε 29/7/2025, 49 συνεδριάσεις, 76 μάρτυρες, πόρισμα 27/2/2026, συζήτηση Ολομέλειας 10/3/2026. Προτάσεις άρθρου 86 για ΟΠΕΚΕΠΕ (Ιούλιος 2025, Μάιος 2026) υποβλήθηκαν από την αντιπολίτευση· το αποτέλεσμα δεν επαληθεύτηκε. Σύνολο αριθμών δεν βρέθηκε.","sources":["https://www.athensvoice.gr/epikairotita/politiki-oikonomia/923299/skandalo-opekepe-simera-i-proti-sunedriasi-tis-exetastikis-epitropis/","https://www.hellenicparliament.gr/UserFiles/a08fc2dd-61a9-4a83-b09a-09f4c564609d/20260521001975.docx"]}
+],
+"historic_scandals":[
+{"name_el":"Siemens (σύμβαση 8002 ΟΤΕ κ.ά.)","period":"1990s-2000s· δίκη 2019","government_el":"πολλαπλές","amount_eur":270000000,"amount_type_el":"συμβιβασμός Siemens-Ελληνικού Δημοσίου 2012 (παραίτηση από απαιτήσεις 80 εκατ. + έως 90 εκατ. για προγράμματα διαφάνειας/έρευνας)· δεν είναι δικαστική κρίση ζημίας","status_el":"Δεκέμβριος 2019: 22 από 54 κατηγορούμενους ένοχοι (ξέπλυμα, παραγραφή δωροδοκίας)· ποσό δωροδοκίας από δικαστήριο δεν βρέθηκε","source":"https://press.siemens.com/global/en/node/4789 ; https://www.amna.gr/print/409466"},
+{"name_el":"Εξοπλιστικά (Τσοχατζόπουλος - υποβρύχια, TOR-M1)","period":"1990s-2000s· τελεσίδικη απόφαση","government_el":"ΠΑΣΟΚ","amount_eur":10000000,"amount_type_el":"παράνομα χρήματα (μίζες) που προσδιόρισε το Εφετείο (έναντι 40 εκατ. πρωτόδικα)· επιπλέον αποζημίωση Δημοσίου 1,57 εκατ.","status_el":"Τελεσίδικη καταδίκη, κάθειρξη 19 ετών, δήμευση περιουσίας","source":"https://www.lifo.gr/node/390392"},
+{"name_el":"Βατοπέδι (ανταλλαγές γης)","period":"2008","government_el":"ΝΔ","amount_eur":null,"amount_type_el":"δεν βρέθηκε ποσό ζημίας","status_el":"Αθώωση όλων των κατηγορουμένων από το Εφετείο","source":"https://www.cnn.gr/ellada/story/72879/oloi-athooi-gia-tin-ypothesi-toy-vatopedioy"},
+{"name_el":"ΟΠΕΚΕΠΕ (αγροτικές επιδοτήσεις)","period":"2016-2025","government_el":"ΝΔ (κυρίως 2019-)","amount_eur":415000000,"amount_type_el":"δημοσιονομική διόρθωση Κομισιόν (εξαίρεση δαπανών από συγχρηματοδότηση 2016-2023)· διοικητική, όχι ποινική ζημία· διαφορετικές πηγές δίνουν διαφορετικά ποσά (π.χ. 283 εκατ. το 2024)","status_el":"Ποινικές έρευνες EPPO σε εξέλιξη (π.χ. 25 υποθέσεις για παράνομες επιδοτήσεις κατά δημοσίευμα Ιουλίου 2025)· εξεταστική Βουλής 2025-26","source":"https://www.thessaliatv.gr/news/189261/ano-ton-80-ekat-euro-i-pithani-zimia-apo-to-skandalo-opekepe---sta-415-ekat-to-prostimo-mexri-tora/"},
+{"name_el":"Κοσκωτάς / Τράπεζα Κρήτης","period":"1988-1989","government_el":"ΠΑΣΟΚ","amount_eur":null,"amount_type_el":"δεν βρέθηκε επιβεβαιωμένο ποσό","status_el":"δεν επαληθεύτηκε","source":""},
+{"name_el":"Novartis","period":"2017-2021","government_el":"ΣΥΡΙΖΑ/ΝΔ","amount_eur":null,"amount_type_el":"δεν βρέθηκε επιβεβαιωμένο ποσό","status_el":"δεν επαληθεύτηκε","source":""}
+],
+"caveats_el":[
+"CPI: από το 2012 η κλίμακα είναι 0-100· πριν από το 2012 (0-10) οι τιμές δεν είναι συγκρίσιμες. Οι βαθμοί 2014-2016 προέρχονται από δευτερογενή πίνακα και οι θέσεις 2021-2022 δεν επαληθεύτηκαν.",
+"RSF: αλλάγη μεθοδολογίας το 2022· οι θέσεις εξαρτώνται και από τον αριθμό των χωρών (180). Οι τιμές είναι από ΜΜΕ, όχι άμεσα από το rsf.org. Λείπουν 2019 και πριν το 2017 (και η τιμή 2020 είναι συμπέρασμα).",
+"EIU: έτος = έκδοση δείκτη· λείπουν 2020, 2025 και παλαιότερα έτη (πλην 2006). Τιμές από ΜΜΕ.",
+"EPPO: η Ελλάδα συμμετέχει από 1/6/2021, οπότε δεν υπάρχουν παλαιότερα στοιχεία. Οι ζημίες είναι εκτιμήσεις υπό έρευνα, όχι δικαστικές κρίσεις. Η αύξηση 2023-2025 αντανακλά και τη σωρευτική ανάπτυξη της EPPO. Το 2022 λείπει· το 2021 να επαληθευτεί από το PDF.",
+"Single Market Scoreboard: βρέθηκαν μόνο 2023-2024· οι μέσοι όροι ΕΕ διαφέρουν μεταξύ εκδόσεων. Δεν περιλαμβάνει τις εθνικές συμβάσεις κάτω των ορίων. Μία πηγή αναφέρει ότι η αναλογία single bidder το 2023 ήταν η υψηλότερη στην ΕΕ των τελευταίων 10 ετών.",
+"Απευθείας αναθέσεις: δεν βρέθηκε σειρά ανά έτος 2019-2022 ούτε αξία σε ευρώ· υπάρχει μόνο το 2023 (πλήθος). Το Ευρωπαϊκό Ελεγκτικό Συνέδριο (Δεκ. 2023) ανέφερε ραγδαία αύξηση του ποσοστού απευθείας αναθέσεων χωρίς αριθμό στα αποσπάσματα. Βουλευτική ερώτηση Μαρτίου 2026 ζητά ετήσιο ποσοστό από το 2019.",
+"Εξεταστικές/προανακριτικές: δεν βρέθηκε αξιόπιστος πλήρης κατάλογος από το 1974· οι αριθμοί ανά κυβέρνηση είναι null. Πηγή για συμπλήρωση: αρχείο Βουλής ή ελληνική Βικιπαίδεια (δεν ήταν προσβάσιμη).",
+"Σκάνδαλα: κατανεμήθηκαν μόνο ποσά με πηγή· Κοσκωτάς, Novartis δεν επαληθεύτηκαν. Τα ποσά έχουν διαφορετική φύση (συμβιβασμός, μίζες που έκρινε δικαστήριο, δημοσιονομική διόρθωση) και δεν είναι αθροιζόμενα ή άμεσα συγκρίσιμα."
+]
+}

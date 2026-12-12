@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Πλέγμα υποθέσεων 2019–2026</title>
+<style>
+:root{
+  --bg:#07090d; --ink:#e8ecf1; --mute:#8a94a3; --line:#1c2330;
+  --t1:#3ddc97; --t2:#2bb3ff; --l1:#ffb020; --l2:#c792ea; --l3:#9aa4b2; --l4:#ff5d73;
+  --panel:#0e131bcc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#scroller{height:100%;overflow-y:scroll;position:relative}
+#spacer{width:1px}
+#stage{position:fixed;inset:0;perspective:900px;perspective-origin:50% 38%;overflow:hidden;pointer-events:none}
+#world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.floor{position:absolute;transform-style:preserve-3d}
+.lane{position:absolute;width:2px;background:linear-gradient(#1c2330,#1c233000);transform-origin:top}
+.year{position:absolute;font-weight:800;font-size:180px;color:#ffffff0c;letter-spacing:-4px;white-space:nowrap;transform-origin:center}
+.month{position:absolute;height:1px;background:#ffffff10}
+.lanehead{position:absolute;width:230px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.card{position:absolute;width:230px;padding:10px 12px;border-radius:10px;background:#111824;border:1px solid #263042;
+  pointer-events:auto;cursor:pointer;backface-visibility:hidden;transition:opacity .25s, box-shadow .25s, border-color .25s}
+.card .d{font-size:11px;color:var(--mute);display:flex;justify-content:space-between;gap:6px}
+.card .t{font-size:13px;font-weight:600;margin-top:3px}
+.card .m{font-size:11px;color:var(--mute);margin-top:4px}
+.card.T1,.card.T2{border-left:4px solid var(--t1)}
+.card.T2{border-left-color:var(--t2)}
+.card.L1{border-left:4px solid var(--l1)}
+.card.L2,.card.L3,.card.L4{background:#111824aa;border-style:dashed}
+.card.L2{border-left:4px solid var(--l2)} .card.L3{border-left:4px solid var(--l3)} .card.L4{border-left:4px solid var(--l4)}
+.card.money .t::after{content:" €";color:var(--l1)}
+.card:hover{border-color:#fff;box-shadow:0 0 30px #ffffff22}
+.card.dim{opacity:.07;pointer-events:none}
+.card.hit{box-shadow:0 0 0 2px #fff,0 0 40px #ffffff55}
+.pin{position:absolute;width:1px;background:linear-gradient(#ffffff30,#ffffff00)}
+.photo{position:absolute;width:300px;border-radius:10px;overflow:hidden;border:1px solid #263042;background:#0b0f16;pointer-events:auto}
+.photo img{width:100%;display:block;max-height:200px;object-fit:cover}
+.photo div{font-size:11px;color:var(--mute);padding:6px 8px}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;color:#000}
+.tag.T1{background:var(--t1)}.tag.T2{background:var(--t2)}.tag.L1{background:var(--l1)}.tag.L2{background:var(--l2)}.tag.L3{background:var(--l3)}.tag.L4{background:var(--l4)}
+
+/* HUD */
+#hud{position:fixed;left:16px;top:14px;right:16px;display:flex;gap:10px;align-items:flex-start;pointer-events:none;z-index:5}
+#hud>*{pointer-events:auto}
+.box{background:var(--panel);backdrop-filter:blur(10px);border:1px solid #222b3a;border-radius:12px;padding:10px 12px}
+#clock{font-size:28px;font-weight:800;letter-spacing:-.5px;min-width:170px}
+#clock small{display:block;font-size:11px;font-weight:500;color:var(--mute);letter-spacing:0}
+#legend{display:flex;flex-wrap:wrap;gap:4px;max-width:520px;padding:6px 8px}
+#legend .ln{font-size:11px;color:#c5ccd6}
+@media (max-width:1300px){#legend .ln{display:none}}
+#legend label{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;padding:2px 6px;border-radius:6px;user-select:none}
+#legend input{accent-color:#fff}
+#legend .hint{flex-basis:100%;font-size:11px;color:var(--mute)}
+#tools{margin-left:auto;display:flex;gap:6px}
+button{background:#18202d;color:var(--ink);border:1px solid #2a3446;border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
+button:hover{border-color:#fff}
+button.on{background:#fff;color:#000}
+#search{background:#0b0f16;border:1px solid #2a3446;color:var(--ink);border-radius:8px;padding:7px 10px;width:190px;font:inherit;font-size:12px}
+#timeline{position:fixed;left:16px;right:16px;bottom:12px;height:34px;z-index:5;cursor:pointer}
+#timeline canvas{width:100%;height:100%}
+
+/* side panel */
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#0b0f16f2;border-left:1px solid #222b3a;
+  transform:translateX(105%);transition:transform .3s;z-index:10;overflow-y:auto;padding:18px 20px 60px}
+#panel.open{transform:none}
+#panel h2{margin:4px 0 6px;font-size:20px;line-height:1.25}
+#panel h3{margin:20px 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#panel .x{position:sticky;top:0;float:right}
+#panel a{color:#7cc4ff;word-break:break-all}
+#panel .src{font-size:12px}
+.row{padding:8px 0;border-bottom:1px solid #1a2130}
+.contra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.contra>div{background:#121a26;border-radius:8px;padding:8px;font-size:12.5px}
+.contra .who{font-size:11px;color:var(--mute);margin-top:4px}
+.hard{background:#0f2219;border:1px solid #1f5a3d;border-radius:8px;padding:8px;font-size:12.5px}
+.hard b{color:var(--t1)}
+.inf ol{margin:6px 0;padding-left:20px}
+.str{font-size:11px;font-weight:700}
+.person{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:99px;background:#18202d;border:1px solid #2a3446;font-size:12px;cursor:pointer}
+.person:hover{border-color:#fff}
+.muted{color:var(--mute)}
+#people{position:fixed;left:16px;top:120px;bottom:60px;width:270px;z-index:6;overflow-y:auto;display:none}
+#people.open{display:block}
+#people .person{display:flex;justify-content:space-between;width:100%;border-radius:8px;margin:2px 0}
+#intro{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:#07090de8;transition:opacity .4s}
+#intro.hide{opacity:0;pointer-events:none}
+#intro .box{max-width:680px;padding:26px 28px}
+#intro h1{margin:0 0 8px;font-size:30px;letter-spacing:-.5px}
+#intro p{color:#c5ccd6}
+.tiers{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:14px 0;font-size:13px}
+@media (max-width:800px){#legend{display:none}#people{width:auto;right:16px}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"></div></div>
+<div id="scroller"><div id="spacer"></div></div>
+
+<div id="hud">
+  <div class="box" id="clock">—<small>κύλησε για να ταξιδέψεις στον χρόνο</small></div>
+  <div class="box" id="legend"></div>
+  <div id="tools">
+    <input id="search" placeholder="Αναζήτηση (π.χ. ΕΥΠ, 717, Ντίλιαν)">
+    <button id="bPeople">Πρόσωπα</button>
+    <button id="bCases">Υποθέσεις</button>
+    <button id="bPothen">Πόθεν έσχες</button>
+    <button id="bAbout">?</button>
+  </div>
+</div>
+<div class="box" id="people"></div>
+<div id="timeline"><canvas></canvas></div>
+<aside id="panel"></aside>
+
+<div id="intro"><div class="box">
+  <h1>Πλέγμα υποθέσεων 2019–2026</h1>
+  <p>Κάθε κάρτα είναι ένα γεγονός με πηγή. Η κύλιση σε μεταφέρει στον χρόνο, από τον Ιούλιο 2019 μέχρι σήμερα. Κάθε λωρίδα είναι μια ομάδα υποθέσεων.</p>
+  <p><b>Ένα και ένα κάνουν δύο.</b> Δεν έχουν όλα τα στοιχεία το ίδιο βάρος. Χαμηλά, συμπαγή, βρίσκεται το <b>θεμέλιο</b> (έγγραφα, αποφάσεις). Ψηλότερα και ημιδιάφανα αιωρούνται τα <b>λόγια</b> (δηλώσεις, καταθέσεις, ρεπορτάζ). Μια δήλωση είναι ισχυρισμός μέχρι να τη στηρίξει έγγραφο.</p>
+  <div class="tiers" id="tierExplain"></div>
+  <p class="muted" style="font-size:12px">Το ότι κάποιος αναφέρεται ή κατείχε την εποπτεύουσα θέση δεν σημαίνει ενοχή· τα συμπεράσματα υπάρχουν χωριστά, με τα βήματα του συλλογισμού και το πόσο ισχυρά είναι. Κάθε στοιχείο έχει σύνδεσμο προς την πηγή του.</p>
+  <button id="go" class="on" style="font-size:14px;padding:10px 16px">Μπες στο πλέγμα</button>
+</div></div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const TIERS = {
+  T1:{n:'Έγγραφο / δημόσιο αρχείο', d:'ΦΕΚ, νόμος, απόφαση Διαύγειας, σύμβαση, επίσημο μητρώο, φυσικό τεκμήριο', y:0},
+  T2:{n:'Δικαστική απόφαση', d:'Απόφαση δικαστηρίου (ακόμη και πρωτόδικη, με επιφύλαξη έφεσης)', y:0},
+  L1:{n:'Επίσημη κατηγορία / έρευνα', d:'Δίωξη, έρευνα εισαγγελίας ή Ευρωπαϊκής Εισαγγελίας, πόρισμα αρχής', y:1},
+  L2:{n:'Δήλωση / κατάθεση', d:'Τι λέει ένα ενδιαφερόμενο μέρος: κυβέρνηση, κατηγορούμενος, αντιπολίτευση. Ισχυρισμός, όχι γεγονός', y:2},
+  L3:{n:'Δημοσιογραφικό ρεπορτάζ', d:'Δημοσίευμα ΜΜΕ· τα ίδια τα ΜΜΕ έχουν ιδιοκτήτες και σχέσεις', y:2.6},
+  L4:{n:'Social / ανεπιβεβαίωτο', d:'Ίχνος προς έλεγχο, όχι στοιχείο', y:3.2},
+};
+const LANES = [
+  {k:'surv', n:'Παρακολουθήσεις', re:/predator|υποκλοπ|ΕΥΠ|παρακολ|κένταυρ|υπερίων|αποδήμ|ασημακοπ/i},
+  {k:'tempi', n:'Τέμπη', re:/tempi|τέμπ|717|ΟΣΕ|hellenic train/i},
+  {k:'eu', n:'Ευρωπαϊκά κονδύλια', re:/opekepe|ΟΠΕΚΕΠΕ|ευρωπαϊκ|recycl|ανακύκλ|eppo|ταμείο ανάκαμψης|eu_funds|LNG|υδρομετρ/i},
+  {k:'tax', n:'Φορολογικά / αθλητικά', re:/tax|basket|pizza|χωριάτ|φορολογ|μπάσκετ|ΦΠΑ/i},
+  {k:'mig', n:'Μεταναστευτικό / Λιμενικό', re:/pylos|πύλ|pushback|επαναπροωθ|έβρ|μεταναστ|λιμενικ/i},
+  {k:'press', n:'Τύπος / κράτος δικαίου', re:/πέτσα|ΜΜΕ|τύπου|RSF|καραϊβάζ|κράτους δικαίου|rule|GRECO|ΕΡΤ|αστυνομικ/i},
+  {k:'proc', n:'Συμβάσεις / διορισμοί', re:/συμβάσ|πανδημ|μετρό|λιγνάδ|διορισ/i},
+  {k:'pers', n:'Πρόσωπα / παραιτήσεις', re:/παραίτ|αυγενάκ|λαζαρίδ|τσαβδαρ|λιάκο|διαματάρ/i},
+];
+const LANE_W = 300, DAY = 3.2, T0 = Date.UTC(2019,5,1), TEND = Date.UTC(2027,0,15), TPRE = Date.UTC(2010,0,1), PRE = 900;
+const DEPTH = PRE + (TEND - T0)/864e5 * DAY;
+const zToT = z => z < PRE ? TPRE + z/PRE*(T0-TPRE) : T0 + (z-PRE)/DAY*864e5;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const parseDate = s => { const m = String(s||'').match(/(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/); if(!m) return null;
+  return Date.UTC(+m[1], m[2]? m[2]-1 : 0, m[3]? +m[3] : (m[2]? 15 : 182)); };
+const fmt = s => { const m = String(s||'').match(/(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/); if(!m) return s||'';
+  return [m[3],m[2],m[1]].filter(Boolean).map(x=>x.length==1?'0'+x:x).join('/'); };
+const MONTHS = ['Ιαν','Φεβ','Μαρ','Απρ','Μαΐ','Ιουν','Ιουλ','Αυγ','Σεπ','Οκτ','Νοε','Δεκ'];
+const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : null;
+const link = u => { const s = safeUrl(u); return s ? `<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${esc(s.replace(/^https?:\/\/(www\.)?/,'').slice(0,70))}</a>` : esc(u); };
+
+// ---------- data ----------
+const cases = (window.CASES||[]).filter(c => c && c.case_id);
+const laneOf = c => { const h = `${c.case_id} ${c.title} ${c.category}`; const i = LANES.findIndex(l => l.re.test(h)); return i < 0 ? LANES.length-1 : i; };
+const events = [], people = new Map();
+cases.forEach((c, ci) => {
+  c._lane = laneOf(c);
+  (c.persons||[]).forEach(p => { const k = p.name?.trim(); if(!k) return;
+    const e = people.get(k) || {name:k, cases:new Set(), roles:[], events:0}; e.cases.add(ci); if(p.role_at_time) e.roles.push(p.role_at_time); people.set(k, e); });
+  (c.events||[]).forEach((e, ei) => { const t = parseDate(e.date); if(t==null) return;
+    events.push({...e, _t:t, _c:ci, _i:ei, _tier: TIERS[e.tier] ? e.tier : 'L3'});
+    (e.persons||[]).forEach(n => { const p = people.get(n) || {name:n, cases:new Set(), roles:[], events:0}; p.cases.add(ci); p.events++; people.set(n,p); });
+  });
+});
+events.sort((a,b)=>a._t-b._t);
+
+// ---------- build world ----------
+const world = document.getElementById('world');
+const html = [];
+const nL = LANES.length, xOf = l => (l - (nL-1)/2) * LANE_W, zOf = t => t < T0 ? -(Math.max(0,(t-TPRE)/(T0-TPRE))*PRE) : -(PRE + (t - T0)/864e5 * DAY);
+const FLOOR_Y = 170, TIER_STEP = 95;
+LANES.forEach((l,i) => {
+  html.push(`<div class="lanehead" style="transform:translate3d(${xOf(i)-115}px,${FLOOR_Y+40}px,60px) rotateX(-8deg)">${esc(l.n)}</div>`);
+  html.push(`<div class="lane" style="height:${DEPTH}px;transform:translate3d(${xOf(i)}px,${FLOOR_Y+30}px,0) rotateX(90deg)"></div>`);
+});
+for (let y=2019; y<=2026; y++) for (let m=0; m<12; m++) {
+  const t = Date.UTC(y,m,1); if (t < T0 || t > TEND) continue; const z = zOf(t);
+  if (m===0) html.push(`<div class="year" style="transform:translate3d(-${nL*LANE_W/2+260}px,-60px,${z}px)">${y}</div>`);
+  html.push(`<div class="month" style="width:${nL*LANE_W}px;transform:translate3d(${-nL*LANE_W/2}px,${FLOOR_Y+30}px,${z}px) rotateX(90deg)"></div>`);
+}
+html.push(`<div class="year" style="font-size:110px;transform:translate3d(-${nL*LANE_W/2+260}px,-40px,${-200}px)">πριν το 2019</div>`);
+// stack collisions: same lane + near date
+const slots = {};
+events.forEach((e, k) => {
+  const c = cases[e._c], lane = c._lane, tier = TIERS[e._tier];
+  const key = lane+':'+tier.y+':'+Math.round(e._t/864e5/14);
+  const n = slots[key] = (slots[key]||0) + 1;
+  const x = xOf(lane) - 115 + ((n-1)%2 ? 20 : -20) * Math.min(n-1,1);
+  const y = FLOOR_Y - 60 - tier.y*TIER_STEP - (n-1)*14;
+  const z = zOf(e._t) - (n-1)*28;
+  e._z = z;
+  const money = e.amount_eur ? ' money' : '';
+  html.push(`<div class="pin" style="height:${FLOOR_Y+30-y-60}px;transform:translate3d(${x+115}px,${y+60}px,${z}px)"></div>`);
+  html.push(`<div class="card ${e._tier}${money}" data-k="${k}" style="transform:translate3d(${x}px,${y}px,${z}px)">
+    <div class="d"><span>${fmt(e.date)}</span><span class="tag ${e._tier}">${e._tier}</span></div>
+    <div class="t">${esc(e.title)}</div>
+    <div class="m">${esc((c.title||'').slice(0,60))}</div></div>`);
+});
+// photos: first event of each case that has images
+cases.forEach((c, ci) => (c.images||[]).slice(0,2).forEach((im, j) => {
+  const src = safeUrl(im.url); if (!src) return;
+  const first = events.find(e => e._c===ci); if (!first) return;
+  const x = xOf(c._lane) + (j? -480 : 160), z = first._z - 140 - j*220;
+  html.push(`<figure class="photo" data-case="${ci}" style="margin:0;transform:translate3d(${x}px,${FLOOR_Y-420}px,${z}px) rotateY(${j?12:-12}deg)">
+    <img loading="lazy" src="${esc(src)}" alt="${esc(im.caption)}"><div>${esc(im.caption)} · <i>${esc(im.license)}</i></div></figure>`);
+}));
+world.innerHTML = html.join('');
+const cardEls = [...world.querySelectorAll('.card')];
+
+// ---------- camera ----------
+const scroller = document.getElementById('scroller'), spacer = document.getElementById('spacer');
+const PX_PER_Z = 1.0;
+spacer.style.height = (DEPTH*PX_PER_Z + innerHeight) + 'px';
+let camZ = 0, targetZ = 0, camX = 0, targetX = 0;
+const clock = document.getElementById('clock');
+function frame(){
+  camZ += (targetZ - camZ) * 0.12; camX += (targetX - camX) * 0.08;
+  world.style.transform = `translate3d(${-camX}px,0,${camZ + 700}px)`;
+  const t = zToT(camZ + 900), d = new Date(t);
+  clock.firstChild.nodeValue = t < T0 ? `Πριν το 2019 · ${d.getUTCFullYear()}` : `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  if (Math.abs(camZ - lastFadeZ) > 4) { lastFadeZ = camZ; fade(); }
+  drawTimeline(t);
+  requestAnimationFrame(frame);
+}
+scroller.addEventListener('scroll', () => { targetZ = scroller.scrollTop / PX_PER_Z; }, {passive:true});
+addEventListener('mousemove', e => { if (!panel.classList.contains('open')) targetX = (e.clientX/innerWidth - .5) * nL * LANE_W * 0.85; });
+const jumpTo = t => scroller.scrollTo({top: Math.max(0, (-zOf(t) - 900)) * PX_PER_Z, behavior:'smooth'});
+let lastFadeZ = -1e9;
+const fadeEls = [...world.querySelectorAll('.card,.photo,.pin')].map(el => ({el, z: +(el.style.transform.match(/,\s*(-?[\d.]+)px\)/)||[0,0])[1]}));
+function fade(){ for (const o of fadeEls) { const rel = o.z + camZ + 700; // distance in front of camera plane (camera at 900)
+  const a = rel > 360 ? 0 : rel > 120 ? (360-rel)/240 : rel < -5200 ? 0 : rel < -3800 ? (rel+5200)/1400 : 1;
+  o.el.style.visibility = a <= 0 ? 'hidden' : ''; o.el.style.opacity = a >= 1 ? '' : a.toFixed(2); } }
+
+// ---------- mini timeline (density by tier) ----------
+const tl = document.querySelector('#timeline canvas'), g = tl.getContext('2d');
+function drawTimeline(now){
+  const w = tl.width = tl.clientWidth*devicePixelRatio, h = tl.height = tl.clientHeight*devicePixelRatio;
+  g.fillStyle = '#0e131bcc'; g.fillRect(0,0,w,h);
+  const X = t => (-zOf(t))/DEPTH*w;
+  const cs = getComputedStyle(document.documentElement);
+  events.forEach(e => { if (!visible(e)) return; g.fillStyle = cs.getPropertyValue('--'+e._tier.toLowerCase()); g.globalAlpha=.7;
+    const y = TIERS[e._tier].y; g.fillRect(X(e._t), h*0.15 + y*h*0.18, 2*devicePixelRatio, h*0.16); });
+  g.globalAlpha = 1; g.fillStyle = '#fff'; g.fillRect(X(now)-1, 0, 2*devicePixelRatio, h);
+  g.font = `${10*devicePixelRatio}px system-ui`; g.fillStyle='#8a94a3';
+  for (let y=2020;y<=2026;y++) g.fillText(y, X(Date.UTC(y,0,1))+3, h-4);
+}
+document.getElementById('timeline').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect();
+  jumpTo(zToT((e.clientX-r.left)/r.width*DEPTH)); });
+
+// ---------- filters ----------
+const on = {T1:1,T2:1,L1:1,L2:1,L3:1,L4:1}; let focus = null, query = '';
+const legend = document.getElementById('legend');
+legend.innerHTML = Object.entries(TIERS).map(([k,v]) => `<label title="${esc(v.n)}: ${esc(v.d)}"><input type="checkbox" data-t="${k}" checked><span class="tag ${k}">${k}</span><span class="ln">${esc(v.n)}</span></label>`).join('')
+  + `<div class="hint">Χαμηλά = θεμέλιο (έγγραφα, αποφάσεις) · Ψηλά = λόγια (δηλώσεις, Τύπος) · € = ποσό</div>`;
+legend.addEventListener('change', e => { on[e.target.dataset.t] = e.target.checked; apply(); });
+document.getElementById('tierExplain').innerHTML = Object.entries(TIERS).map(([k,v]) => `<span class="tag ${k}">${k}</span><span><b>${esc(v.n)}</b> · <span class="muted">${esc(v.d)}</span></span>`).join('');
+function visible(e){
+  if (!on[e._tier]) return false;
+  if (focus && !(e.persons||[]).includes(focus) && !(cases[e._c].persons||[]).some(p=>p.name===focus && false)) {
+    if (!(e.persons||[]).includes(focus)) return false; }
+  if (query) { const h = `${e.title} ${e.detail} ${(e.persons||[]).join(' ')} ${cases[e._c].title}`.toLowerCase(); if (!h.includes(query)) return false; }
+  return true;
+}
+function apply(){ cardEls.forEach(el => { const e = events[+el.dataset.k]; el.classList.toggle('dim', !visible(e)); el.classList.toggle('hit', !!(focus||query) && visible(e)); }); }
+document.getElementById('search').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); apply();
+  const first = events.find(visible); if (query && first) jumpTo(first._t); });
+
+// ---------- panel ----------
+const panel = document.getElementById('panel');
+const open = h => { panel.innerHTML = `<button class="x" onclick="this.parentNode.classList.remove('open')">Κλείσιμο ✕</button>` + h; panel.classList.add('open'); panel.scrollTop = 0; };
+const personChips = names => names.map(n => `<span class="person" data-p="${esc(n)}">${esc(n)}</span>`).join('');
+function caseHTML(ci){
+  const c = cases[ci], ev = events.filter(e => e._c===ci);
+  const counts = Object.keys(TIERS).map(k => [k, ev.filter(e=>e._tier===k).length]).filter(x=>x[1]);
+  return `<div class="muted">${esc(c.category)} · ${esc(LANES[c._lane].n)}</div><h2>${esc(c.title)}</h2>
+  <div>${counts.map(([k,n])=>`<span class="tag ${k}">${k} ${n}</span>`).join(' ')}</div>
+  <h3>Σύνοψη</h3><div>${esc(c.summary)}</div>
+  <h3>Πού βρίσκεται σήμερα</h3><div>${esc(c.status_today)}</div>
+  ${c.severity_note?`<div class="muted" style="margin-top:6px">${esc(c.severity_note)}</div>`:''}
+  ${(c.contradictions||[]).length?`<h3>Αντιφάσεις: ποιος λέει τι, και τι δείχνουν τα έγγραφα</h3>`+c.contradictions.map(x=>`
+    <div class="row"><b>${esc(x.topic)}</b><div class="contra"><div>${esc(x.claim_a)}<div class="who">— ${esc(x.by_a)}</div></div><div>${esc(x.claim_b)}<div class="who">— ${esc(x.by_b)}</div></div></div>
+    ${x.hard_evidence?`<div class="hard"><b>Τι δείχνει το θεμέλιο:</b> ${esc(x.hard_evidence)}</div>`:''}
+    <div class="src">${(x.sources||[]).map(link).join('<br>')}</div></div>`).join(''):''}
+  ${(c.signature_chain||[]).length?`<h3>Αλυσίδα υπογραφών</h3>`+c.signature_chain.map(s=>`<div class="row"><b>${fmt(s.date)}</b> · ${esc(s.document)}<br>Υπογραφή: ${esc(s.signed_by)} (${esc(s.office)}) · Αρμόδιος υπουργός: ${esc(s.superior_minister)}<div class="src">${link(s.source)}</div></div>`).join(''):''}
+  ${(c.inferences||[]).length?`<h3>Συμπεράσματα (ένα και ένα κάνουν δύο)</h3>`+c.inferences.map(i=>`<div class="row inf"><b>${esc(i.statement)}</b> <span class="str" style="color:${i.strength==='ισχυρό'?'var(--t1)':i.strength==='μέτριο'?'var(--l1)':'var(--l4)'}">[${esc(i.strength)}]</span>
+    <ol>${(i.reasoning_steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="muted">Τι θα το επιβεβαίωνε: ${esc(i.what_would_confirm)}</div></div>`).join(''):''}
+  ${(c.responses||[]).length?`<h3>Απαντήσεις εμπλεκομένων (ισχυρισμοί)</h3>`+c.responses.map(r=>`<div class="row"><b>${esc(r.by)}</b> <span class="muted">${fmt(r.date)}</span><br>${esc(r.text)}<div class="src">${link(r.source)}</div></div>`).join(''):''}
+  ${(c.persons||[]).length?`<h3>Πρόσωπα</h3>`+c.persons.map(p=>`<div class="row"><span class="person" data-p="${esc(p.name)}">${esc(p.name)}</span> <span class="muted">${esc(p.legal_status||'')}</span><br><span class="muted">${esc(p.role_at_time)}</span><br>${esc(p.relation)}</div>`).join(''):''}
+  ${(c.open_questions||[]).length?`<h3>Ανοιχτά ερωτήματα</h3><ul>${c.open_questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}
+  <h3>Χρονολόγιο</h3>${ev.map(e=>`<div class="row" data-k="${events.indexOf(e)}" style="cursor:pointer"><span class="tag ${e._tier}">${e._tier}</span> <b>${fmt(e.date)}</b> ${esc(e.title)}</div>`).join('')}`;
+}
+function eventHTML(k){
+  const e = events[k], c = cases[e._c];
+  return `<div class="muted">${esc(c.title)}</div><h2>${esc(e.title)}</h2>
+  <div><span class="tag ${e._tier}">${e._tier}</span> <b>${esc(TIERS[e._tier].n)}</b> · ${fmt(e.date)}</div>
+  <p class="muted" style="font-size:12px">${esc(TIERS[e._tier].d)}</p>
+  <div>${esc(e.detail)}</div>
+  ${e.amount_eur?`<h3>Ποσό</h3><div style="font-size:22px;font-weight:800">€ ${Number(e.amount_eur).toLocaleString('el-GR')}</div>`:''}
+  ${(e.persons||[]).length?`<h3>Πρόσωπα</h3>${personChips(e.persons)}`:''}
+  <h3>Πηγές</h3><div class="src">${(e.sources||[]).map(link).join('<br>')||'<span class="muted">—</span>'}</div>
+  <h3>&nbsp;</h3><button data-case="${e._c}">Όλη η υπόθεση →</button>`;
+}
+function personHTML(n){
+  const p = people.get(n); const ev = events.filter(e => (e.persons||[]).includes(n));
+  const po = (window.POTHEN?.persons||[]).find(x => x.name && (x.name===n || n.includes(x.name.split(' ').pop()) && x.name.includes(n.split(' ').pop())));
+  return `<div class="muted">Πρόσωπο</div><h2>${esc(n)}</h2>
+  <div class="muted">${[...new Set(p.roles)].map(esc).join('<br>')}</div>
+  <h3>Εμφανίζεται σε ${p.cases.size} υπόθεση/εις</h3>${[...p.cases].map(ci=>`<div class="row" data-case="${ci}" style="cursor:pointer">${esc(cases[ci].title)}</div>`).join('')}
+  ${po?pothenPersonHTML(po):''}
+  <h3>Γεγονότα (${ev.length})</h3>${ev.map(e=>`<div class="row" data-k="${events.indexOf(e)}" style="cursor:pointer"><span class="tag ${e._tier}">${e._tier}</span> <b>${fmt(e.date)}</b> ${esc(e.title)}</div>`).join('')}
+  <p class="muted" style="font-size:12px">Η εμφάνιση σε υπόθεση δεν είναι ένδειξη ενοχής· δες τη νομική κατάσταση σε κάθε υπόθεση.</p>`;
+}
+function pothenPersonHTML(p){
+  return `<h3>Πόθεν έσχες</h3><div class="muted">${esc(p.offices_2019_2026)}</div>
+  ${(p.declared_facts||[]).map(f=>`<div class="row"><b>${esc(f.year)}</b> ${esc(f.fact)}<div class="src">${link(f.source)}</div></div>`).join('')}
+  ${(p.reported_changes||[]).map(f=>`<div class="row"><span class="tag ${esc(f.tier)}">${esc(f.tier)}</span> <b>${esc(f.period)}</b> ${esc(f.change)}<br><span class="muted">Εξήγηση που δόθηκε: ${esc(f.explanation_given||'—')}</span><div class="src">${link(f.source)}</div></div>`).join('')}
+  ${p.notes?`<div class="muted">${esc(p.notes)}</div>`:''}`;
+}
+function pothenHTML(){
+  const P = window.POTHEN; if (!P) return '<h2>Πόθεν έσχες</h2><p class="muted">Δεν έχουν φορτωθεί δεδομένα.</p>';
+  const h = P.how_it_works||{}, a = P.data_access||{};
+  return `<div class="muted">Δηλώσεις περιουσιακής κατάστασης</div><h2>Πόθεν έσχες</h2>
+  <h3>Πώς λειτουργεί</h3><div class="row"><b>Νομική βάση:</b> ${esc(h.legal_basis)}</div><div class="row"><b>Ποιοι:</b> ${esc(h.who_files)}</div>
+  <div class="row"><b>Συχνότητα:</b> ${esc(h.frequency)}</div><div class="row"><b>Δημοσίευση:</b> ${esc(h.publication)}</div>
+  <div class="row"><b>Δημόσια:</b> ${esc((h.public_fields||[]).join(', '))}</div><div class="row"><b>Όχι δημόσια:</b> ${esc((h.not_public||[]).join(', '))}</div>
+  <h3>Αδυναμίες του συστήματος</h3>${(h.weaknesses||[]).map(w=>`<div class="row">${esc(w.text)}<div class="src">${link(w.source)}</div></div>`).join('')}
+  <h3>Πρόσβαση στα δεδομένα</h3><div class="row">${esc(a.format)}<br>${esc(a.years_available)}<br>${esc(a.how_to_collect)}</div><div class="src">${(a.links||[]).map(link).join('<br>')}</div>
+  <h3>Πρόσωπα</h3>${(P.persons||[]).map(p=>`<div class="row"><span class="person" data-p="${esc(p.name)}">${esc(p.name)}</span>${pothenPersonHTML(p)}</div>`).join('')}
+  ${(P.published_analyses||[]).length?`<h3>Δημοσιευμένες αναλύσεις</h3>`+P.published_analyses.map(x=>`<div class="row"><b>${esc(x.title)}</b> · ${esc(x.outlet)} ${fmt(x.date)}<br>${esc(x.finding)}<div class="src">${link(x.url)}</div></div>`).join(''):''}
+  <h3>Ανοιχτά ερωτήματα</h3><ul>${(P.open_questions||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+  <p class="muted" style="font-size:12px">Μια αύξηση περιουσίας δεν αποδεικνύει παρανομία (κληρονομιά, εισόδημα συζύγου, αναπροσαρμογή αξιών)· καταγράφονται οι εξηγήσεις που δόθηκαν.</p>`;
+}
+function casesHTML(){
+  return `<h2>Υποθέσεις (${cases.length})</h2><p class="muted">${events.length} γεγονότα με πηγή · ${people.size} πρόσωπα · ενημέρωση ${esc(window.BUILT||'')}</p>`+
+  LANES.map((l,li)=>{ const cs = cases.map((c,i)=>[c,i]).filter(([c])=>c._lane===li); if(!cs.length) return '';
+    return `<h3>${esc(l.n)}</h3>`+cs.map(([c,i])=>`<div class="row" data-case="${i}" style="cursor:pointer"><b>${esc(c.title)}</b><br><span class="muted">${(c.events||[]).length} γεγονότα · ${(c.contradictions||[]).length} αντιφάσεις</span></div>`).join(''); }).join('');
+}
+// delegation
+addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (card) { open(eventHTML(+card.dataset.k)); return; }
+  const ph = e.target.closest('.photo'); if (ph) { open(caseHTML(+ph.dataset.case)); return; }
+  const p = e.target.closest('[data-p]'); if (p) { setFocus(p.dataset.p); open(personHTML(p.dataset.p)); return; }
+  const k = e.target.closest('#panel [data-k]'); if (k) { const ev = events[+k.dataset.k]; jumpTo(ev._t); open(eventHTML(+k.dataset.k)); return; }
+  const c = e.target.closest('[data-case]'); if (c) { open(caseHTML(+c.dataset.case)); const f = events.find(x=>x._c===+c.dataset.case); if (f) jumpTo(f._t); }
+});
+function setFocus(n){ focus = n; apply(); const f = events.find(visible); if (f) jumpTo(f._t);
+  document.querySelectorAll('#people [data-p]').forEach(el => el.classList.toggle('on', el.dataset.p===n)); }
+const peopleBox = document.getElementById('people');
+const sortedPeople = [...people.values()].sort((a,b)=> b.cases.size - a.cases.size || b.events - a.events);
+peopleBox.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b>Πρόσωπα (${people.size})</b><button id="clearFocus">Όλα</button></div>
+  <p class="muted" style="font-size:11px;margin:4px 0 8px">Ταξινόμηση κατά αριθμό υποθέσεων. Πάτα ένα για να φωτιστούν τα γεγονότα του.</p>` +
+  sortedPeople.map(p => `<span class="person" data-p="${esc(p.name)}"><span>${esc(p.name)}</span><span class="muted">${p.cases.size}·${p.events}</span></span>`).join('');
+document.getElementById('clearFocus').onclick = ev => { ev.stopPropagation(); focus = null; apply(); };
+document.getElementById('bPeople').onclick = e => { peopleBox.classList.toggle('open'); e.target.classList.toggle('on'); };
+document.getElementById('bCases').onclick = () => open(casesHTML());
+document.getElementById('bPothen').onclick = () => open(pothenHTML());
+document.getElementById('bAbout').onclick = () => document.getElementById('intro').classList.remove('hide');
+document.getElementById('go').onclick = () => document.getElementById('intro').classList.add('hide');
+addEventListener('keydown', e => { if (e.key==='Escape') { panel.classList.remove('open'); document.getElementById('intro').classList.add('hide'); } });
+addEventListener('resize', () => spacer.style.height = (DEPTH*PX_PER_Z + innerHeight) + 'px');
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

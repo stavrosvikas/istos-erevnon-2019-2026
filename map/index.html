@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ο ιστός · Υποθέσεις 2019–2026</title>
+<meta name="claude:search" content="Διαδραστικός χάρτης-ιστός με τις υποθέσεις διακυβέρνησης στην Ελλάδα 2019–2026: πρόσωπα, υποθέσεις, σχέσεις και γεγονότα με πηγές και βαθμό απόδειξης. Πατάς μια υπόθεση για να την απομονώσεις, βλέπεις το δικό της χρονολόγιο, κείμενο σε ενότητες και στατιστικά. Σκούρο investigation board σε 3D με κύκλους, ρόμβους και κλωστές."><style>
+:root{--bg:#06080c;--ink:#e8ecf1;--mute:#8d97a6;--panel:#0d121acc;
+  --t1:#3ddc97;--t2:#2bb3ff;--l1:#ffb020;--l2:#c792ea;--l3:#9aa4b2;--l4:#ff5d73}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#121a27 0%,#06080c 70%);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+canvas#g{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas#g.drag{cursor:grabbing}
+.box{background:var(--panel);backdrop-filter:blur(10px);border:1px solid #222b3a;border-radius:12px;padding:10px 12px}
+#top{position:fixed;left:14px;top:12px;right:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;pointer-events:none;z-index:5}
+#top>*{pointer-events:auto}
+#title{font-weight:800;font-size:18px;letter-spacing:-.2px}
+#title small{display:block;font-weight:500;font-size:11.5px;color:var(--mute)}
+#search{background:#0b0f16;border:1px solid #2a3446;color:var(--ink);border-radius:8px;padding:8px 10px;width:220px;font:inherit;font-size:13px}
+button{background:#18202d;color:var(--ink);border:1px solid #2a3446;border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:#fff} button.on{background:#fff;color:#000}
+.spacer{flex:1}
+#legend{position:fixed;left:14px;top:74px;width:290px;max-height:calc(100% - 190px);overflow:auto;z-index:5;font-size:12.5px}
+#legend h4{margin:10px 0 6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+#legend h4:first-child{margin-top:0}
+.li{display:flex;align-items:center;gap:8px;padding:3px 4px;border-radius:6px;cursor:pointer;user-select:none}
+.li:hover{background:#ffffff0d} .li.off{opacity:.35}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dia{width:11px;height:11px;transform:rotate(45deg);flex:none;margin:0 1px}
+.ln{width:22px;height:3px;border-radius:2px;flex:none}
+.li .c{margin-left:auto;color:var(--mute);font-size:11px}
+#help{font-size:12px;color:#c5ccd6;line-height:1.5}
+#help b{color:#fff}
+#hover{position:fixed;pointer-events:none;z-index:7;max-width:300px;font-size:12.5px;display:none}
+#time{position:fixed;left:14px;right:14px;bottom:12px;z-index:5;display:flex;gap:10px;align-items:center}
+#time .box{flex:1;padding:6px 10px;position:relative}
+#strip{width:100%;height:46px;display:block;cursor:pointer}
+#now{font-weight:800;font-size:18px;min-width:118px;text-align:center}
+#now small{display:block;font-weight:500;font-size:10.5px;color:var(--mute)}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#0b0f16f4;border-left:1px solid #222b3a;transform:translateX(105%);transition:transform .3s;z-index:10;overflow-y:auto;padding:16px 20px 70px}
+#panel.open{transform:none}
+@media (min-width:701px){#panel{width:clamp(340px,46vw,540px)}}
+#panel h2{margin:4px 0 6px;font-size:20px;line-height:1.25}
+#panel h3{margin:20px 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#panel .x{position:sticky;top:0;float:right;z-index:2}
+#panel a{color:#7cc4ff;word-break:break-all}
+.src{font-size:12px}
+.row{padding:8px 0;border-bottom:1px solid #1a2130}
+.click{cursor:pointer} .click:hover{background:#ffffff08}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;color:#000;white-space:nowrap}
+.T1{background:var(--t1)}.T2{background:var(--t2)}.L1{background:var(--l1)}.L2{background:var(--l2)}.L3{background:var(--l3)}.L4{background:var(--l4)}
+.contra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.contra>div{background:#121a26;border-radius:8px;padding:8px;font-size:12.5px}
+.who{font-size:11px;color:var(--mute);margin-top:4px}
+.hard{background:#0f2219;border:1px solid #1f5a3d;border-radius:8px;padding:8px;font-size:12.5px}
+.hard b{color:var(--t1)}
+ol{margin:6px 0;padding-left:20px}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:99px;background:#18202d;border:1px solid #2a3446;font-size:12px;cursor:pointer}
+.chip:hover{border-color:#fff}
+.muted{color:var(--mute)}
+#intro{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:#06080ce6;transition:opacity .4s}
+#intro.hide{opacity:0;pointer-events:none}
+#intro .box{max-width:700px;padding:24px 28px;max-height:92vh;overflow:auto}
+#intro h1{margin:0 0 6px;font-size:28px}
+#intro p,#intro li{color:#c5ccd6}
+.tiers{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:10px 0;font-size:13px;align-items:start}
+body{--pw:0px}
+#time{right:calc(14px + var(--pw))!important}
+@media (min-width:701px){#top{right:calc(14px + var(--pw))}}
+body.po #now{display:none}
+#focus{position:fixed;left:calc((100% - var(--pw))/2);transform:translateX(-50%);top:64px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;max-width:min(760px,calc(100% - var(--pw) - 28px));text-align:center;padding:8px 14px}
+#focus b{font-size:16px;line-height:1.25}
+#focus .fk{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#2a3446;color:#000}
+#focus .fk:first-child:not([style]){color:var(--ink)}
+#focus .fm{color:var(--mute);font-size:12.5px}
+#focus .fh{width:100%;color:#c5ccd6;font-size:12px}
+#focus button{font-size:13px;padding:8px 12px}
+#focus #fClose{font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.gal figure{margin:0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#121a26}
+.gal figcaption{font-size:11px;color:var(--mute);margin-top:2px}
+.ph{float:left;width:84px;height:84px;object-fit:cover;border-radius:10px;margin:0 12px 6px 0}
+#panel{font-size:14.5px;line-height:1.55}
+.hero{width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin:6px 0}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.glance div{background:#121a26;border-radius:8px;padding:6px 8px;font-size:11px;color:var(--mute)}
+.glance b{display:block;font-size:17px;color:var(--ink)}
+.lead{font-size:15px;margin:10px 0}
+.bars{display:grid;gap:5px;margin:4px 0 8px}
+.br{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12.5px}
+.bk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{height:12px;background:#121a26;border-radius:4px;overflow:hidden}.bt i{display:block;height:100%;border-radius:4px}
+.bv{font-weight:700;white-space:nowrap}.bn{grid-column:2/4;font-size:11px;color:var(--mute);margin-top:-3px}
+.spark{display:flex;align-items:flex-end;gap:2px;height:70px;margin:8px 0 4px}
+.spark div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.spark i{display:block;width:100%;background:#3a4a63;border-radius:2px 2px 0 0;min-height:2px}
+.spark .nd i{background:#7cc4ff}.spark span{font-size:9px;color:var(--mute)}
+details.more summary{cursor:pointer;color:#7cc4ff;font-size:13px;margin:-4px 0 8px}
+details.more p{margin:6px 0}
+.nowbox{background:#121a26;border-left:3px solid var(--l1);border-radius:6px;padding:8px 10px;margin:10px 0}
+details.sec{border-top:1px solid #222b3a}
+details.sec summary{cursor:pointer;padding:12px 2px;font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
+details.sec summary::before{content:'›';display:inline-block;width:12px;transition:transform .2s;color:var(--mute)}
+details.sec[open] summary::before{transform:rotate(90deg)}
+details.sec summary::-webkit-details-marker{display:none}
+.cnt{background:#222b3a;border-radius:99px;padding:0 8px;font-size:11.5px;color:var(--mute)}
+.secb{padding:0 0 10px}
+.prow{display:flex;gap:10px;align-items:flex-start}
+.prow img,.pav{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.pav{display:grid;place-items:center;font-weight:800;color:#000}
+@media (max-width:1100px){#title small{display:none}#title{font-size:15px;padding:8px 10px}#top button{padding:6px 8px;font-size:11.5px}}
+@media (max-width:900px){#legend{display:none}#legend.open{display:block;width:auto;right:14px}#search{width:130px}}
+@media (max-width:700px){
+  #top{left:8px;right:8px;top:8px;gap:6px}#title{display:none}#search{flex:1 1 100%;width:auto;font-size:16px;order:-1}
+  #top button{padding:8px 9px;font-size:12px}#bPothen,#bSpin{display:none}
+  #focus{top:auto;bottom:86px;left:8px;right:8px;transform:none;max-width:none;padding:8px 10px}
+  #focus .fh{display:none}#focus b{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #focus .fm{display:none}#focus button{padding:9px 12px}
+  body.iso #now{display:none}
+  #time{left:8px;right:8px;bottom:8px;gap:6px}#now{min-width:0;font-size:13px;padding:6px 8px}#now small{display:none}#bPlay{padding:8px}
+  #panel{top:auto;left:0;width:100%;height:72vh;border-left:0;border-top:1px solid #2a3446;border-radius:16px 16px 0 0;transform:translateY(105%);padding:12px 16px 60px}
+  #panel.open{transform:none}
+  #legend.open{top:96px;left:8px;right:8px;max-height:calc(100% - 200px)}
+  #hover{display:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="g"></canvas>
+
+<div id="top">
+  <div class="box" id="title">Ο ιστός<small>Κυβέρνηση στο κέντρο · πρόσωπα · υποθέσεις · 2019–2026</small></div>
+  <input id="search" placeholder="Βρες πρόσωπο ή υπόθεση…">
+  <div class="spacer"></div>
+  <button id="bLegend">Υπόμνημα</button>
+  <button id="bSpin" title="Αυτόματη αργή περιστροφή (κλειστή από προεπιλογή)">⟳ Περιστροφή</button>
+  <button id="bReset">Επαναφορά</button>
+  <button id="bCases">Όλες οι υποθέσεις</button>
+  <button id="bStats">Στατιστικά</button>
+  <button id="bPothen">Πόθεν έσχες</button>
+  <button onclick="location.href='timeline.html'">Χρονολόγιο</button>
+  <button id="bHelp">Οδηγός</button>
+</div>
+
+<div class="box" id="legend"></div>
+<div class="box" id="focus"></div>
+<div class="box" id="hover"></div>
+
+<div id="time">
+  <button id="bPlay" title="Δες πώς χτίστηκε ο ιστός μέσα στον χρόνο">▶ Αναπαραγωγή</button>
+  <div class="box"><canvas id="strip"></canvas></div>
+  <div class="box" id="now">—<small>έως αυτή τη στιγμή</small></div>
+</div>
+<aside id="panel"></aside>
+
+<div id="intro"><div class="box">
+  <h1>Ο ιστός των υποθέσεων</h1>
+  <p>Στο <b>κέντρο</b> βρίσκεται η κυβέρνηση. Γύρω της, σε δακτυλίους, τα πρόσωπα: πρώτα υπουργοί και βουλευτές, μετά οι διορισμένοι του κράτους, στη συνέχεια οι <b>υποθέσεις</b> (ρόμβοι) και στο εξωτερικό ιδιώτες, δικαιοσύνη, αντιπολίτευση και θύματα. Κάθε <b>κλωστή</b> σημαίνει ότι το πρόσωπο εμφανίζεται στην υπόθεση· το χρώμα της λέει με ποια ιδιότητα.</p>
+  <ul>
+    <li><b>Σύρε</b> με το ποντίκι για να γυρίσεις τον χώρο · <b>ροδέλα</b> για ζουμ · <b>δεξί κλικ + σύρε</b> για μετακίνηση</li>
+    <li><b>Πέρασε</b> πάνω από έναν κόμβο: φωτίζονται οι συνδέσεις του</li>
+    <li><b>Κλικ</b>: ανοίγει δεξιά ό,τι ξέρουμε, με πηγές · <b>διπλό κλικ</b>: πας κοντά του</li>
+    <li>Κάτω, το <b>χρονοδιάγραμμα</b>: πάτα ▶ για να δεις τον ιστό να χτίζεται από το 2019, ή κάνε κλικ σε μια ημερομηνία</li>
+  </ul>
+  <p><b>Ένα και ένα κάνουν δύο: τα χρώματα των γεγονότων</b> (στο χρονοδιάγραμμα και στις λίστες)</p>
+  <div class="tiers" id="tierExplain"></div>
+  <p class="muted" style="font-size:12px">Μια κλωστή δεν σημαίνει ενοχή. Δείχνει μόνο ότι το πρόσωπο αναφέρεται στην υπόθεση, και με ποια ιδιότητα. Τα συμπεράσματα βρίσκονται χωριστά μέσα σε κάθε υπόθεση, μαζί με τα βήματα του συλλογισμού.</p>
+  <button id="go" class="on" style="font-size:14px;padding:10px 18px">Μπες στον ιστό</button>
+</div></div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+// ================= vocab (all Greek) =================
+const TIERS = {
+  T1:{n:'Έγγραφο',   d:'ΦΕΚ, νόμος, απόφαση Διαύγειας, σύμβαση, δημόσιο αρχείο, φυσικό τεκμήριο. Το πιο σκληρό στοιχείο.'},
+  T2:{n:'Δικαστική απόφαση', d:'Απόφαση δικαστηρίου (και πρωτόδικη, με επιφύλαξη έφεσης).'},
+  L1:{n:'Επίσημη έρευνα / δίωξη', d:'Δίωξη, έρευνα εισαγγελίας ή Ευρωπαϊκής Εισαγγελίας, πόρισμα αρχής. Κατηγορία, όχι καταδίκη.'},
+  L2:{n:'Δήλωση / κατάθεση', d:'Τι λέει κάποιος με συμφέρον: κυβέρνηση, κατηγορούμενος, αντιπολίτευση. Ισχυρισμός μέχρι να στηριχθεί.'},
+  L3:{n:'Ρεπορτάζ', d:'Δημοσίευμα ΜΜΕ. Και τα ΜΜΕ έχουν ιδιοκτήτες και σχέσεις.'},
+  L4:{n:'Social / ανεπιβεβαίωτο', d:'Ίχνος προς έλεγχο, όχι στοιχείο.'},
+};
+const GROUPS = {
+  hub: {n:'Κυβέρνηση (κέντρο)', col:'#ffd166', r:0},
+  gov: {n:'Υπουργοί, υφυπουργοί, βουλευτές ΝΔ, Μαξίμου', col:'#ff7a45', r:280},
+  state:{n:'Διορισμένοι στο κράτος (ΕΥΠ, ΟΠΕΚΕΠΕ, ΑΑΔΕ, ΛΣ…)', col:'#f2a65a', r:470},
+  priv:{n:'Ιδιώτες / επιχειρήσεις', col:'#b08cff', r:1050},
+  just:{n:'Δικαιοσύνη & ελεγκτικές αρχές', col:'#4cc9f0', r:1100},
+  opp: {n:'Αντιπολίτευση', col:'#9aa4b2', r:1100},
+  vict:{n:'Θύματα, δημοσιογράφοι, πολίτες', col:'#ef476f', r:1150},
+  other:{n:'Άλλοι', col:'#6c7686', r:1050},
+  ent: {n:'Εταιρείες, ΜΜΕ & ιδιοκτήτες', col:'#2ec4b6', r:1250},
+  link:{n:'Πρόσωπα μόνο μέσω σχέσεων', col:'#8ecae6', r:1180},
+};
+const CATS = [
+  {n:'Παρακολουθήσεις', col:'#e63946', re:/predator|υποκλοπ|ΕΥΠ|παρακολ|κένταυρ|υπερίων|αποδήμ|ασημακοπ/i},
+  {n:'Τέμπη', col:'#ff9f1c', re:/tempi|τέμπ|717|hellenic train/i},
+  {n:'Μεγάλα έργα / παραχωρήσεις', col:'#4d96ff', re:/metro_line4|ellinikon|golden_visa|concession|rrf_loans|superfund|Μεγάλα έργα|παραχώρ|Κράτος και επιχειρήσεις|tv_licences|novartis/i},
+  {n:'Πολιτική Προστασία / Σώματα ασφαλείας', col:'#ff6b6b', re:/Πολιτική Προστασία|Πυρόσβεσ|Σώματα ασφαλείας|πυρκαγ|πλημμύρ|Daniel/i},
+  {n:'Ευρωπαϊκά κονδύλια', col:'#ffd60a', re:/opekepe|ΟΠΕΚΕΠΕ|ευρωπαϊκ|recycl|ανακύκλ|eppo|ταμείο ανάκαμψης|eu_funds|LNG|υδρομετρ/i},
+  {n:'Φορολογικά / αθλητικά', col:'#80ed99', re:/tax|basket|pizza|χωριάτ|φορολογ|μπάσκετ/i},
+  {n:'Μεταναστευτικό / Λιμενικό', col:'#48cae4', re:/pylos|πύλ|pushback|επαναπροωθ|έβρ|μεταναστ|λιμενικ/i},
+  {n:'Τύπος / κράτος δικαίου', col:'#c77dff', re:/πέτσα|ΜΜΕ|τύπου|RSF|καραϊβάζ|κράτους δικαίου|rule|GRECO|ΕΡΤ|αστυνομικ/i},
+  {n:'Συμβάσεις / διορισμοί', col:'#f4a261', re:/συμβάσ|πανδημ|μετρό|λιγνάδ|διορισ/i},
+  {n:'Πρόσωπα / παραιτήσεις', col:'#adb5bd', re:/./},
+];
+const STATUS = {
+  'καταδικασμένος':{n:'Καταδικασμένος', col:'#ff2e3b'},
+  'κατηγορούμενος':{n:'Κατηγορούμενος / υπό δίωξη', col:'#ff8c42'},
+  'μάρτυρας':{n:'Μάρτυρας', col:'#4cc9f0'},
+  'θύμα':{n:'Θύμα / στόχος', col:'#c77dff'},
+  'αναφέρεται':{n:'Αναφέρεται (θέση, ευθύνη εποπτείας)', col:'#8892a3'},
+  'κανένα':{n:'Χωρίς νομική ιδιότητα', col:'#4a5262'},
+};
+const RTYPES = {
+  'οικογένεια':{n:'Οικογένεια', col:'#ff70a6'}, 'διορισμός':{n:'Διορισμός / ιεραρχία', col:'#ffd166'}, 'ιεραρχία':{n:'Διορισμός / ιεραρχία', col:'#ffd166'},
+  'ιδιοκτησία':{n:'Ιδιοκτησία / επιχειρηματική σχέση', col:'#2ec4b6'}, 'επιχειρηματική':{n:'Ιδιοκτησία / επιχειρηματική σχέση', col:'#2ec4b6'},
+  'σύμβαση':{n:'Σύμβαση / χρηματοδότηση από το Δημόσιο', col:'#06d6a0'}, 'χρηματοδότηση':{n:'Σύμβαση / χρηματοδότηση από το Δημόσιο', col:'#06d6a0'},
+  'πολιτική':{n:'Πολιτική σχέση', col:'#a0c4ff'},
+};
+const EX = window.EXTRA || {};
+const IMG = EX.images_leads || {};
+const RELS = [...(EX.relations?.relations||[]), ...(EX.media_relations?.relations||[])];
+const ALIAS = new Map();
+const classify = (role, status) => {
+  const r = role || '';
+  if (/Εισαγγελ|Δικαστ|ΑΔΑΕ|ΑΠΔΠΧ|Αρχή|Κοβέσι|Citizen Lab|Συνήγορ|Ελεγκτικ|GRECO|ΕΔΔΑ|Επιτροπ.*Ευρωπ/i.test(r)) return 'just';
+  if (/ΣΥΡΙΖΑ|ΠΑΣΟΚ|Νέας Αριστεράς|ΚΚΕ|Πλεύσ|Ελληνική Λύση|αντιπολ|Ευρωβουλευτ/i.test(r)) return 'opp';
+  if (/Πρωθυπουργ|Υπουργ|Υφυπουργ|ΥπΑΑΤ|ΥΠΕΞ|ΥΠΟΙΚ|Κυβερνητικ|Γενικ[όή]ς? Γραμματ|ΓΓ |Βουλευτ[ήέ]ς? ΝΔ|ΝΔ|Μαξίμου|Υφυπ|Αναπληρωτ[ήέ]ς? Υπουργ/i.test(r)) return 'gov';
+  if (/ΕΥΠ|ΟΠΕΚΕΠΕ|ΑΑΔΕ|Λιμενικ|ΛΣ|ΟΣΕ|ΕΡΓΟΣΕ|ΕΡΤ|Αστυνομ|ΕΛ\.?ΑΣ|ΔΥΠΑ|Διοικητ|Πρόεδρος [Α-Ω]{3,}|Δήμαρχ|Περιφερειάρχ|ΕΟΑΝ|Δημόσι/i.test(r)) return 'state';
+  if (status === 'θύμα' || /δημοσιογράφ|συγγεν|θύμα|παθών|πολίτ|επιζ|οικογέν|μετανάστ/i.test(r)) return 'vict';
+  if (/Επιχειρηματ|εταιρ|Intellexa|ιδιοκτήτ|μέτοχ|διαχειρ|στέλεχος|Πρόεδρος ΠΑΕ|ΚΑΕ|πρόεδρ.*ομάδ|επενδυτ|εργολ/i.test(r) || status === 'καταδικασμένος' || status === 'κατηγορούμενος') return 'priv';
+  return 'other';
+};
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const parseDate = s => { const m = String(s||'').match(/(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/); if(!m) return null;
+  return Date.UTC(+m[1], m[2]? m[2]-1 : 0, m[3]? +m[3] : (m[2]? 15 : 182)); };
+const fmt = s => { const m = String(s||'').match(/(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?/); if(!m) return esc(s||'');
+  return [m[3],m[2],m[1]].filter(Boolean).map(x=>x.length==1?'0'+x:x).join('/'); };
+const MONTHS = ['Ιαν','Φεβ','Μάρ','Απρ','Μάι','Ιούν','Ιούλ','Αύγ','Σεπ','Οκτ','Νοέ','Δεκ'];
+const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : null;
+const link = u => { const s = safeUrl(u); return s ? `<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${esc(s.replace(/^https?:\/\/(www\.)?/,'').slice(0,72))}</a>` : esc(u); };
+const shortTitle = t => { let s = String(t||'').split(/[:(«–—]/)[0].trim(); if (s.length < 6) s = String(t); return s.length > 38 ? s.slice(0,36)+'…' : s; };
+const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)/g,'').replace(/[«»".]/g,'').trim().toLowerCase();
+
+// ================= graph data =================
+const cases = (window.CASES||[]).filter(c => c && c.case_id);
+const events = [];
+cases.forEach((c, ci) => (c.events||[]).forEach(e => { const t = parseDate(e.date); if (t!=null) events.push({...e, _t:t, _c:ci, _tier: TIERS[e.tier]?e.tier:'L3'}); }));
+(EX.relations?.aliases||[]).forEach(a => (a.also||[]).forEach(x => ALIAS.set(norm(x), a.canonical)));
+(IMG.leads||[]).forEach(l => { const ci = cases.findIndex(c=>c.case_id===l.case_id); if (ci<0) return; (cases[ci]._leads = cases[ci]._leads||[]).push(l);
+  const t = parseDate(l.date); if (t==null) return;
+  events.push({date:l.date, title:'Ίχνος ('+(l.platform||'')+'): '+String(l.claim||'').slice(0,90), detail:(l.claim||'')+(l.author?' — '+l.author+(l.author_role?' ('+l.author_role+')':''):'')+' · Τι το στηρίζει ή το διαψεύδει: '+(l.corroboration||'—'),
+    sources:[l.url].filter(Boolean), persons:l.persons||[], _t:t, _c:ci, _tier: TIERS[l.tier]?l.tier:'L4', _lead:l}); });
+(IMG.case_images||[]).forEach(im => { const c = cases.find(c=>c.case_id===im.case_id); if (c) (c.images = c.images||[]).push(im); });
+events.sort((a,b)=>a._t-b._t);
+const T_MIN = Date.UTC(2019,0,1), T_MAX = Math.max(Date.UTC(2026,11,31), ...events.map(e=>e._t));
+
+const nodes = [], byKey = new Map(), edges = [];
+const hub = {id:'hub', type:'hub', group:'hub', label:'ΚΥΒΕΡΝΗΣΗ', sub:'2019–σήμερα', t:Date.UTC(2019,6,8), x:0,y:0,z:0, deg:0};
+nodes.push(hub);
+const caseNodes = cases.map((c, ci) => {
+  const ev = events.filter(e=>e._c===ci);
+  const cat = CATS.findIndex(k => k.re.test(`${c.case_id} ${c.title} ${c.category}`));
+  const n = {id:'c'+ci, type:'case', ci, cat, label:shortTitle(c.title), full:c.title, t: ev.length? Math.max(ev[0]._t, T_MIN) : T_MIN, nev:ev.length, deg:0};
+  nodes.push(n); return n;
+});
+const personKey = name => { const k = norm(name); const c = ALIAS.get(k); return c ? norm(c) : k; };
+function person(name, role, status, ci){
+  const k = personKey(name); let p = byKey.get(k);
+  if (!p) { p = {id:'p'+nodes.length, type:'person', label:name.replace(/\s*\(.*\)\s*/,' ').trim(), full:name, roles:[], statuses:{}, cases:new Map(), t:T_MAX, deg:0, nev:0}; byKey.set(k,p); nodes.push(p); }
+  if (role && !p.roles.includes(role)) p.roles.push(role);
+  if (ci!=null) { if (!p.cases.has(ci)) p.cases.set(ci, {status:status||'κανένα', n:0, t:T_MAX}); const pc = p.cases.get(ci);
+    if (status && (pc.status==='κανένα' || pc.status==='αναφέρεται')) pc.status = status; }
+  return p;
+}
+cases.forEach((c, ci) => (c.persons||[]).forEach(p => p.name && person(p.name, p.role_at_time, p.legal_status, ci)));
+events.forEach(e => (e.persons||[]).forEach(n => { if(!n) return; const p = person(n, null, null, e._c); const pc = p.cases.get(e._c);
+  pc.n++; pc.t = Math.min(pc.t, e._t); p.nev++; p.t = Math.min(p.t, e._t); }));
+// unnamed groups (e.g. "16 μέλη πληρώματος") stay; drop nodes with no case
+nodes.filter(n=>n.type==='person').forEach(p => {
+  const sts = [...p.cases.values()].map(v=>v.status);
+  const worst = ['καταδικασμένος','κατηγορούμενος','θύμα','μάρτυρας','αναφέρεται','κανένα'].find(s=>sts.includes(s)) || 'κανένα';
+  p.group = classify(p.roles.join(' · '), worst);
+  p.cases.forEach((v, ci) => { const c = caseNodes[ci]; const t = v.t < T_MAX ? Math.max(v.t, T_MIN) : c.t;
+    edges.push({a:p, b:c, status:v.status, w:1+Math.min(v.n,6), t}); p.t = Math.min(p.t, t); p.deg++; c.deg++; });
+  if (p.t >= T_MAX) p.t = T_MIN;
+  if (p.group==='gov') { edges.push({a:hub, b:p, status:'hub', w:1, t:p.t}); hub.deg++; }
+});
+caseNodes.forEach(c => c.group = 'case');
+const ENT_RE = /ΣΚΑΪ|SKAI|MEGA|ANT1|Alpha|Star|Open|Καθημεριν|Τα Νέα|Βήμα|Πρώτο Θέμα|Παραπολιτικ|Documento|ΕφΣυν|iefimerida|Newsbomb|Ναυτεμπορικ|Ελεύθερος Τύπος|\bΑ\.?Ε\.?\b|S\.?A\.?|Ltd|Group|Όμιλος|Ομίλου|Krikel|Intellexa|ΤΕΧΑΝ|Hellenic Train|ΟΣΕ|ΕΡΓΟΣΕ|ΕΥΠ|ΟΠΕΚΕΠΕ|ΑΑΔΕ|ΕΡΤ|ΕΣΡ|Υπουργείο|Μαξίμου|Δήμος|ΠΑΕ|ΚΑΕ|Ολυμπιακ|Παναθηναϊκ|ΑΕΚ|ΠΑΟΚ/;
+const entNames = new Set([...(EX.relations?.entities||[]), ...(EX.media_relations?.entities||[])].map(e=>norm(e.name)));
+const relNode = name => { const k = personKey(name); let p = byKey.get(k); if (p) return p;
+  p = person(name, null, null, null); p.group = (entNames.has(k) || ENT_RE.test(name)) ? 'ent' : 'link'; p.t = T_MIN; return p; };
+const outletRels = []; cases.forEach(c => (c.outlets||[]).forEach(o => o.outlet && o.owner && outletRels.push({a:o.owner, b:o.outlet, type:'ιδιοκτησία',
+  detail: o.owner_other_business ? 'Άλλες δραστηριότητες ιδιοκτήτη: '+o.owner_other_business : 'Ιδιοκτήτης του μέσου', tier:'T1', sources:o.sources||[]})));
+const seenRel = new Set();
+[...RELS, ...outletRels].forEach(r => { if (!r.a || !r.b) return; const A = relNode(r.a), B = relNode(r.b); if (A===B) return;
+  const key = [A.id,B.id].sort().join('|')+(RTYPES[r.type]?.n||r.type); if (seenRel.has(key)) return; seenRel.add(key);
+  const t = parseDate(r.since); edges.push({a:A, b:B, status:'rel', rtype:r.type, w:1.5, t: t ? Math.max(t, T_MIN) : T_MIN, rel:r}); A.deg++; B.deg++; });
+nodes.forEach(n => { if (n.type==='person' && !n.group) n.group = 'link'; });
+
+// ================= 3D layout (radial shells + springs) =================
+const fib = (i, n, R) => { const y = 1 - (i+.5)/n*2, r = Math.sqrt(1-y*y), th = i*2.399963; return [Math.cos(th)*r*R, y*R*.8, Math.sin(th)*r*R]; };
+const CASE_R = 760;
+caseNodes.sort((a,b)=>a.cat-b.cat).forEach((c,i) => { [c.x,c.y,c.z] = fib(i, caseNodes.length, CASE_R); });
+nodes.forEach(n => { if (n.type!=='person' || !n.cases.size) return; const cs=[...n.cases.keys()].map(ci=>caseNodes.find(c=>c.ci===ci));
+  const m = cs.reduce((a,c)=>[a[0]+c.x,a[1]+c.y,a[2]+c.z],[0,0,0]).map(v=>v/cs.length);
+  const R = GROUPS[n.group].r, L = Math.hypot(...m)||1; n.x=m[0]/L*R+(Math.random()-.5)*60; n.y=m[1]/L*R+(Math.random()-.5)*60; n.z=m[2]/L*R+(Math.random()-.5)*60; });
+for (let pass=0; pass<3; pass++) nodes.forEach(n => { if (n.type!=='person' || n.cases.size || (n.x!=null && pass<2)) return;
+  const nb = edges.filter(e=>e.a===n||e.b===n).map(e=>e.a===n?e.b:e.a).filter(m=>m.x!=null && !isNaN(m.x));
+  if (!nb.length && pass<2) return;
+  const R = GROUPS[n.group].r; const m = nb.length ? nb.reduce((a,c)=>[a[0]+c.x,a[1]+c.y,a[2]+c.z],[0,0,0]).map(v=>v/nb.length) : [Math.random()-.5, Math.random()-.5, Math.random()-.5];
+  const L = Math.hypot(...m)||1; n.x=m[0]/L*R+(Math.random()-.5)*80; n.y=m[1]/L*R+(Math.random()-.5)*80; n.z=m[2]/L*R+(Math.random()-.5)*80; });
+(function relax(){
+  const P = nodes.filter(n=>n.type==='person');
+  for (let it=0; it<260; it++) {
+    const cool = 1 - it/260;
+    for (const a of P) { let fx=0,fy=0,fz=0;
+      for (const b of nodes) { if (a===b) continue; const dx=a.x-b.x, dy=a.y-b.y, dz=a.z-b.z; const d2 = dx*dx+dy*dy+dz*dz+1; if (d2 > 160000) continue;
+        const f = 2400/d2; fx+=dx*f; fy+=dy*f; fz+=dz*f; }
+      a.fx=fx; a.fy=fy; a.fz=fz; }
+    for (const e of edges) { if (e.status==='hub') continue; const a=e.a, b=e.b; const dx=b.x-a.x, dy=b.y-a.y, dz=b.z-a.z; const d=Math.hypot(dx,dy,dz)||1;
+      const f = (d-(e.status==='rel'?170:120))*(e.status==='rel'?0.012:0.02); a.fx+=dx/d*f; a.fy+=dy/d*f; a.fz+=dz/d*f; }
+    for (const a of P) { a.x+=a.fx*cool; a.y+=a.fy*cool; a.z+=a.fz*cool;
+      const R = GROUPS[a.group].r, d = Math.hypot(a.x,a.y,a.z)||1, k = 1 + (R/d - 1)*0.35; a.x*=k; a.y*=k; a.z*=k; }
+  }
+})();
+nodes.forEach(n => n.size = n.type==='hub' ? 34 : n.type==='case' ? 9 + Math.sqrt(n.nev)*1.6 : 3.2 + Math.sqrt(n.deg + n.nev*.3)*1.6);
+const adj = new Map(nodes.map(n=>[n,new Set()])); edges.forEach(e=>{adj.get(e.a).add(e.b); adj.get(e.b).add(e.a);});
+
+// ================= camera & render =================
+const cv = document.getElementById('g'), g = cv.getContext('2d');
+let W, H, DPR;
+const D0 = () => 2600 * Math.max(1, 1250/innerWidth);
+const cam = {yaw:.6, pitch:-.25, dist:D0(), tx:0, ty:0, tz:0, F:900};
+const goal = {...cam};
+let spin = false, hoverN = null, selN = null, cutoff = T_MAX, query = '', CX = innerWidth/2, CY = innerHeight/2;
+const LOCIMG = EX.images_local || {};
+const imgSrc = u => LOCIMG[u] || u;
+const imgCache = new Map();
+function photoImg(n){
+  if (n._img === undefined) {
+    const u = n.type==='case' ? (cases[n.ci].images||[]).find(i=>safeUrl(i.url))?.url : n.type==='person' ? photoOf(n.full)?.url : null;
+    n._img = null;
+    if (u) { const im = new Image(); im.onload = () => n._img = im; im.src = imgSrc(u); }
+  }
+  return n._img;
+}
+const hiddenGroups = new Set(), hiddenCats = new Set();
+function resize(){ DPR = devicePixelRatio||1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W*DPR; cv.height = H*DPR; }
+addEventListener('resize', resize); resize();
+let iso = null, isoSet = null, isoEvents = null;
+const visible = n => (iso ? isoSet.has(n) : (n.t <= cutoff && !(n.type==='person' && hiddenGroups.has(n.group)) && !(n.type==='case' && hiddenCats.has(n.cat))
+  && (!query || n===hub || n._match)));
+let isoK = 0, lastPW = -1;
+const posOf = n => (iso && n.ix!=null && isoSet?.has(n)) ? [n.ix, n.iy, n.iz] : [n.x, n.y, n.z];
+function project(n){
+  let X=n.x, Y=n.y, Z=n.z;
+  if (iso && n.ix!=null && isoSet.has(n)) { X += (n.ix-X)*isoK; Y += (n.iy-Y)*isoK; Z += (n.iz-Z)*isoK; }
+  let x=X-cam.tx, y=Y-cam.ty, z=Z-cam.tz;
+  const cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw); [x,z] = [x*cy - z*sy, x*sy + z*cy];
+  const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch); [y,z] = [y*cp - z*sp, y*sp + z*cp];
+  const zz = z + cam.dist; const s = cam.F/Math.max(zz, 40);
+  n.sx = CX + x*s; n.sy = CY + y*s; n.sz = zz; n.ss = s;
+}
+const focusSet = () => { const f = hoverN || selN; if (!f) return null; const s = new Set([f, ...adj.get(f)]); return s; };
+function draw(){
+  for (const k of ['yaw','pitch','dist','tx','ty','tz']) cam[k] += (goal[k]-cam[k])*0.12;
+  isoK += ((iso?1:0) - isoK) * 0.1;
+  const pw = panelW(); if (pw !== lastPW) { lastPW = pw; document.body.style.setProperty('--pw', pw+'px'); document.body.classList.toggle('po', pw > 0 && innerWidth < 1200); } CX += ((W - pw)/2 - CX) * 0.15; CY = H/2 + (iso ? (innerWidth<=700 ? -40 : 25) : 0);
+  if (spin && !dragging && !iso) goal.yaw += 0.0008;
+  g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
+  nodes.forEach(project);
+  const F = iso ? (hoverN ? new Set([hoverN, ...[...adj.get(hoverN)].filter(m=>isoSet.has(m))]) : null) : focusSet();
+  // shells
+  g.lineWidth = 1;
+  if (!iso) for (const [k, gr] of Object.entries(GROUPS)) { if (!gr.r || k==='just'||k==='opp'||k==='vict'||k==='other'||k==='ent'||k==='link') continue;
+    const s = cam.F/cam.dist; g.strokeStyle = gr.col+'1c'; g.beginPath(); g.arc(CX - (cam.tx)*s, CY - cam.ty*s, gr.r*s, 0, 7); g.stroke(); }
+  // edges
+  const E = edges.filter(e => visible(e.a) && visible(e.b) && (iso || e.t <= cutoff));
+  E.sort((p,q)=> (q.a.sz+q.b.sz)-(p.a.sz+p.b.sz));
+  for (const e of E) {
+    const on = !F || (F.has(e.a) && F.has(e.b) && (e.a===hoverN||e.b===hoverN||e.a===selN||e.b===selN));
+    const col = e.status==='hub' ? '#ffd166' : e.status==='rel' ? (RTYPES[e.rtype]?.col || '#a0c4ff') : STATUS[e.status]?.col || '#4a5262';
+    g.setLineDash(e.status==='rel' ? [7,5] : []);
+    const depth = iso ? 1 : Math.min(1, 1600/((e.a.sz+e.b.sz)/2));
+    if (iso && e.status==='hub') continue;
+    g.globalAlpha = (on ? (F? .95 : iso ? .7 : .17) : .05) * depth;
+    g.strokeStyle = col; g.lineWidth = (e.status==='hub'? .8 : .6 + e.w*.35) * (iso ? 1.6 : 1) * (F&&on? 1.6 : 1);
+    g.beginPath(); g.moveTo(e.a.sx, e.a.sy);
+    if (iso) g.lineTo(e.b.sx, e.b.sy);
+    else { const mx=(e.a.sx+e.b.sx)/2, my=(e.a.sy+e.b.sy)/2 - 12; g.quadraticCurveTo(mx, my, e.b.sx, e.b.sy); }
+    g.stroke();
+  }
+  g.setLineDash([]);
+  // nodes back-to-front
+  const N = nodes.filter(visible).sort((a,b)=>b.sz-a.sz);
+  for (const n of N) {
+    const on = !F || F.has(n);
+    const isoR = n===iso ? 46 : isoNodeR;          // fixed on-screen sizes in the flat view
+    const r = iso ? isoR * Math.min(1.6, Math.max(.55, n.ss / (cam.F/cam.dist))) : Math.max(1.5, n.size*n.ss);
+    n.sr = r;
+    const col = n.type==='case' ? CATS[n.cat].col : GROUPS[n.group].col;
+    g.globalAlpha = on ? (iso ? 1 : Math.min(1, .35 + 1300/n.sz*.5)) : .14;
+    if (n.type==='hub') { const gr = g.createRadialGradient(n.sx,n.sy,0,n.sx,n.sy,r*2.6); gr.addColorStop(0,'#ffd166ee'); gr.addColorStop(1,'#ffd16600');
+      g.fillStyle = gr; g.beginPath(); g.arc(n.sx,n.sy,r*2.6,0,7); g.fill(); }
+    const img = photoImg(n);
+    g.beginPath();
+    if (n.type==='case' && !img) { g.moveTo(n.sx, n.sy-r*1.3); g.lineTo(n.sx+r, n.sy); g.lineTo(n.sx, n.sy+r*1.3); g.lineTo(n.sx-r, n.sy); g.closePath(); }
+    else g.arc(n.sx, n.sy, r, 0, 7);
+    if (img && r > 7) {
+      g.save(); g.clip(); const s = Math.max(2*r/img.naturalWidth, 2*r/img.naturalHeight);
+      const w = img.naturalWidth*s, h = img.naturalHeight*s; g.drawImage(img, n.sx-w/2, n.sy-r*1.05, w, h); g.restore();
+      g.lineWidth = Math.max(2, r*.12); g.strokeStyle = col; g.stroke();
+    } else { g.fillStyle = col; g.fill(); }
+    if (n===selN || n===hoverN || n===iso) { g.strokeStyle='#fff'; g.lineWidth=2.5; g.stroke(); }
+    // labels
+    const front = n.sz < cam.dist + 150;
+    const crowded = iso && isoSet.size > 40;
+    const showLab = (iso && (n===iso || n===selN || n===hoverN || (n._isoLab && (!crowded || adj.get(iso).has(n))))) || n.type==='hub' || (n.type==='case' && (front || (F && on))) || n===hoverN || n===selN || (F && on) || (n.type==='person' && front && n.group==='gov' && n.deg>=4) || n.ss > 1.5 || (query && n._match);
+    if (showLab && (on || !F)) {
+      const fs = iso ? (n===iso ? 18 : 14) : n.type==='hub' ? 17 : n.type==='case' ? 13.5 : 12.5;
+      g.font = `${n.type==='person'?600:700} ${fs}px system-ui,Segoe UI,sans-serif`; g.textAlign='center';
+      g.globalAlpha = on ? (iso ? 1 : Math.min(1, .5 + 1500/n.sz*.45)) : .18;
+      g.lineWidth = 4; g.strokeStyle = '#06080c'; g.lineJoin='round';
+      let lx = n.sx, ty = n.sy + r + fs + 3;
+      if (iso && n!==iso && n.ia!=null && isoK > .5) {               // labels point outward from the centre
+        const c = Math.cos(n.ia), s = Math.sin(n.ia);
+        g.textAlign = c > .25 ? 'left' : c < -.25 ? 'right' : 'center';
+        lx = n.sx + c*(r+6); ty = n.sy + s*(r+6) + (Math.abs(c) <= .25 ? (s>0 ? fs : -fs*.3 - (n.type==='person'?fs:0)) : fs*.35 - (n.type==='person'?fs*.45:0));
+      }
+      const lab = iso && n===iso ? shortTitle(n.full).replace('…','') : n.label;
+      g.strokeText(lab, lx, ty); g.fillStyle = n.type==='case' ? CATS[n.cat].col : '#f1f4f8'; g.fillText(lab, lx, ty);
+      if (iso && n!==iso && n.type==='person' && (on && F || isoSet.size < 40)) { g.font = `500 ${fs-2.5}px system-ui,Segoe UI,sans-serif`; g.globalAlpha = on ? .75 : .15;
+        const role = (n.roles[0]||GROUPS[n.group].n).split(/[,(·;]/)[0].slice(0,34); g.strokeText(role, lx, ty+fs+1); g.fillStyle='#aab3c0'; g.fillText(role, lx, ty+fs+1); }
+    }
+  }
+  g.setLineDash([]); g.globalAlpha = 1;
+  drawStrip(); requestAnimationFrame(draw);
+}
+
+// ================= interaction =================
+let dragging = false, dragBtn = 0, lx=0, ly=0, moved = 0, touchPick = 6, lastTap = 0;
+const pts = new Map(); let pinchD = 0;
+const pick = (x,y) => { let best=null, bd=1e9; for (const n of nodes) { if (!visible(n)) continue; const r = Math.max(touchPick, (n.sr||n.size*n.ss)*1.25); const d = Math.hypot(n.sx-x, n.sy-y);
+  if (d < r && n.sz < bd) { best = n; bd = n.sz; } } return best; };
+cv.addEventListener('contextmenu', e=>e.preventDefault());
+cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); touchPick = e.pointerType==='touch' ? 18 : 6;
+  if (pts.size===2) { const [a,b] = [...pts.values()]; pinchD = Math.hypot(a[0]-b[0], a[1]-b[1]); moved = 99; return; }
+  dragging = true; dragBtn = e.button; lx=e.clientX; ly=e.clientY; moved=0; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+const endPtr = e => { pts.delete(e.pointerId); if (pts.size) return; dragging = false; cv.classList.remove('drag'); };
+cv.addEventListener('pointercancel', endPtr);
+cv.addEventListener('pointerup', e => { const wasTap = moved < 6 && pts.size===1; endPtr(e); if (!wasTap) return;
+  const n = pick(e.clientX, e.clientY); const now = performance.now();
+  if (n && e.pointerType==='touch' && now - lastTap < 320) { flyTo(n); lastTap = 0; return; } lastTap = now;
+  if (n) select(n); else { selN = null; closePanel(); } });
+cv.addEventListener('pointermove', e => {
+  if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size===2) { const [a,b] = [...pts.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]); if (pinchD) goal.dist = Math.max(250, Math.min(4200, goal.dist * pinchD / d)); pinchD = d; return; }
+  if (dragging) { const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; moved += Math.abs(dx)+Math.abs(dy);
+    if (dragBtn===2 || e.shiftKey) { const k = cam.dist/cam.F; const cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw);
+      goal.tx -= (dx*cy)*k; goal.tz -= (-dx*sy)*k; goal.ty -= dy*k; }
+    else { goal.yaw += dx*0.006; goal.pitch = Math.max(-1.4, Math.min(1.4, goal.pitch + dy*0.005)); }
+    hoverTip(null); return; }
+  if (e.pointerType==='touch') return;
+  const n = pick(e.clientX, e.clientY); hoverN = n; cv.style.cursor = n ? 'pointer' : 'grab'; hoverTip(n, e.clientX, e.clientY);
+});
+cv.addEventListener('pointerleave', () => { hoverN=null; hoverTip(null); });
+cv.addEventListener('wheel', e => { e.preventDefault(); goal.dist = Math.max(250, Math.min(4200, goal.dist * Math.exp(e.deltaY*0.0012))); }, {passive:false});
+cv.addEventListener('dblclick', e => { const n = pick(e.clientX, e.clientY); if (n) flyTo(n); });
+function flyTo(n){ goal.tx=n.x; goal.ty=n.y; goal.tz=n.z; goal.dist = n.type==='case'? 900 : 650; }
+const tip = document.getElementById('hover');
+function photoOf(name){ const k = personKey(name); return (IMG.person_images||[]).find(i => personKey(i.name)===k && safeUrl(i.url)); }
+function relRows(n){ const rs = edges.filter(e=>e.status==='rel' && (e.a===n||e.b===n)); if (!rs.length) return '';
+  return `<h3>Σχέσεις (${rs.length})</h3>` + rs.map(e => { const o = e.a===n? e.b : e.a, r = e.rel;
+    return `<div class="row"><span style="color:${RTYPES[r.type]?.col||'#a0c4ff'}">┅ ${esc(RTYPES[r.type]?.n||r.type)}</span> με <span class="chip" data-node="${o.id}">${esc(o.full)}</span> ${TIERS[r.tier]?`<span class="tag ${r.tier}">${esc(TIERS[r.tier].n)}</span>`:''}${r.since?` <span class="muted">από ${esc(r.since)}</span>`:''}<br>${esc(r.detail)}<div class="src">${(r.sources||[]).map(link).join('<br>')}</div></div>`; }).join(''); }
+function hoverTip(n, x, y){
+  if (!n) { tip.style.display='none'; return; }
+  let h = '';
+  if (n.type==='hub') h = `<b>Κυβέρνηση</b><br><span class="muted">${hub.deg} πρόσωπα της κυβέρνησης/ΝΔ εμφανίζονται στις υποθέσεις</span>`;
+  else if (n.type==='case') { const c = cases[n.ci]; h = `<b>${esc(c.title)}</b><br><span class="muted">${esc(CATS[n.cat].n)} · ${n.nev} γεγονότα · ${n.deg} πρόσωπα · ${(c.contradictions||[]).length} αντιφάσεις</span>`; }
+  else h = (photoOf(n.full)?`<img src="${esc(photoOf(n.full).url)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;float:left;margin:0 8px 4px 0">`:'') + `<b>${esc(n.full)}</b><br><span class="muted">${esc(n.roles[0]||GROUPS[n.group].n)}</span><br>${edges.filter(e=>e.status==='rel'&&(e.a===n||e.b===n)).slice(0,5).map(e=>{const o=e.a===n?e.b:e.a; return `<span style="color:${RTYPES[e.rtype]?.col||'#a0c4ff'}">┅</span> ${esc(RTYPES[e.rtype]?.n||e.rtype)}: ${esc(o.full)}`}).join('<br>')}${edges.some(e=>e.status==='rel'&&(e.a===n||e.b===n))?'<br>':''}${[...n.cases.entries()].map(([ci,v])=>`<span style="color:${STATUS[v.status]?.col}">●</span> ${esc(shortTitle(cases[ci].title))} <span class="muted">(${esc(STATUS[v.status]?.n||v.status)})</span>`).join('<br>')}`;
+  tip.innerHTML = h + `<div class="muted" style="margin-top:4px;font-size:11px">κλικ για λεπτομέρειες · διπλό κλικ για να πας κοντά</div>`;
+  tip.style.display='block'; tip.style.left = Math.min(x+16, innerWidth-320)+'px'; tip.style.top = Math.min(y+16, innerHeight-160)+'px';
+}
+document.getElementById('bSpin').onclick = e => { spin = !spin; e.currentTarget.classList.toggle('on', spin); };
+document.getElementById('bReset').onclick = () => { unisolate(); };
+// ================= isolation (click a case → only it and its web) =================
+const focusEl = document.getElementById('focus');
+// Flat, readable "board": the chosen item in the middle, its people (or cases) on a ring,
+// their other ties (relatives, companies) on an outer ring next to whoever they belong to.
+const GORDER = ['gov','state','priv','link','ent','just','opp','vict','other','hub'];
+function isolate(n){
+  const ring1 = [...adj.get(n)].filter(m => m.type!=='hub' && (n.type==='case' ? m.type==='person' : m.type==='case'))
+    .sort((a,b) => (GORDER.indexOf(a.group)-GORDER.indexOf(b.group)) || (b.deg-a.deg));
+  const s = new Set([n, ...ring1]), parent = new Map();
+  edges.forEach(e => { if (e.status!=='rel') return;
+    for (const [p,o] of [[e.a,e.b],[e.b,e.a]]) if (s.has(p) && !s.has(o) && !parent.has(o) && p!==n) parent.set(o, p);
+    if (e.a===n && !s.has(e.b)) parent.set(e.b, n); if (e.b===n && !s.has(e.a)) parent.set(e.a, n); });
+  const ring2 = innerWidth <= 700 && ring1.length > 14 ? [] : [...parent.keys()]; ring2.forEach(m => s.add(m));   // phones: keep only the direct ring
+  nodes.forEach(m => { m.ix = m.iy = m.iz = null; });
+  const two = ring1.length > 18;                       // many people → stagger on two radii
+  const R1 = Math.max(300, ring1.length*(two?95:150)/(2*Math.PI)), R1b = R1 + (two ? 150 : 0), R2 = R1b + 300;
+  n.ix = n.x; n.iy = n.y; n.iz = n.z; n.ia = null;
+  const ang = new Map();
+  ring1.forEach((m,i) => { const a = -Math.PI/2 + i/ring1.length*2*Math.PI, r = (two && i%2) ? R1b : R1; ang.set(m,a); m.ia = a; m.ix = n.x + Math.cos(a)*r; m.iy = n.y + Math.sin(a)*r; m.iz = n.z; });
+  const kids = new Map(); ring2.forEach(m => { const p = parent.get(m); (kids.get(p) || kids.set(p,[]).get(p)).push(m); });
+  for (const [p, ks] of kids) { const base = ang.has(p) ? ang.get(p) : Math.PI/2; const step = Math.min(.16, 1.2/ks.length);
+    ks.forEach((m,i) => { const a = base + (i-(ks.length-1)/2)*step; const r = R2 + (i%2)*110; m.ia = a; m.ix = n.x + Math.cos(a)*r; m.iy = n.y + Math.sin(a)*r; m.iz = n.z; }); }
+  iso = n; isoSet = s; cutoff = T_MAX; playing = false; isoK = 0;
+  isoEvents = (n.type==='case' ? events.filter(e=>e._c===n.ci) : events.filter(e => (e.persons||[]).some(p=>personKey(p)===personKey(n.full)))).sort((a,b)=>a._t-b._t);
+  const outer = (ring2.length ? R2 + 110 : R1b) + 60;
+  const mob = innerWidth <= 700;
+  const top = new Set(ring1.slice().sort((a,b)=>(b.group==='gov')-(a.group==='gov') || b.deg-a.deg).slice(0, mob ? 10 : 999));
+  nodes.forEach(m => m._isoLab = !mob || top.has(m) || ring1.length + ring2.length <= 14);
+  const availW = innerWidth - panelW() - (mob ? 90 : 260), availH = innerHeight - (innerWidth<=700 ? 250 : 290);  // 260 = room for side labels
+  goal.yaw = Math.round(cam.yaw/(2*Math.PI))*2*Math.PI; goal.pitch = 0;
+  goal.tx=n.x; goal.ty=n.y; goal.tz=n.z; goal.dist = Math.max(500, outer * cam.F / (Math.max(160, Math.min(availW, availH))/2));
+  const sc = cam.F/goal.dist; isoNodeR = Math.max(7, Math.min(22, (2*Math.PI*R1/Math.max(1,ring1.length))*(two?2:1)*sc*.3));
+  if (innerWidth > 900) legend.style.display = 'none';
+  renderFocus();
+}
+const panelW = () => (panel.classList.contains('open') && innerWidth > 700) ? panel.offsetWidth : 0;
+let isoNodeR = 22;
+function unisolate(){ if (innerWidth > 900) legend.style.display = ''; iso = null; isoSet = null; isoEvents = null; selN = null; closePanel();
+  Object.assign(goal, {pitch:-.25, dist:D0(), tx:0,ty:0,tz:0}); renderFocus(); }
+function renderFocus(){
+  document.body.classList.toggle('iso', !!iso);
+  if (!iso) {
+    const np = nodes.filter(n=>n.type==='person').length;
+    focusEl.innerHTML = `<span class="fk">Βλέπεις</span><b>Όλο τον ιστό</b><span class="fm">${cases.length} υποθέσεις · ${np} πρόσωπα & εταιρείες · ${events.length} γεγονότα</span><span class="fh">Πάτα μια υπόθεση (ρόμβο) για να την απομονώσεις</span>`;
+    bPlay.style.display = ''; return;
+  }
+  const isCase = iso.type==='case';
+  const what = isCase ? 'Υπόθεση' : iso.type==='hub' ? 'Κέντρο' : 'Πρόσωπο';
+  const col = isCase ? CATS[iso.cat].col : GROUPS[iso.group]?.col || '#fff';
+  const np = [...isoSet].filter(n=>n.type==='person').length;
+  focusEl.innerHTML = `<span class="fk" style="background:${col}">${what}</span><b>${esc(iso.full||iso.label)}</b><span class="fm">${np} πρόσωπα · ${isoEvents.length} γεγονότα</span>
+    <button id="fInfo">Λεπτομέρειες</button><button id="fClose" class="on">✕ Κλείσιμο · δείξε όλα</button>`;
+  bPlay.style.display = 'none';
+}
+focusEl.addEventListener('click', e => { if (e.target.id==='fClose') unisolate(); if (e.target.id==='fInfo' && iso) select(iso, true); });
+document.getElementById('search').addEventListener('input', e => { query = norm(e.target.value);
+  nodes.forEach(n => n._match = !!query && norm(n.full||n.label).includes(query));
+  if (query) { // keep neighbours of matches visible too
+    nodes.filter(n=>n._match).forEach(n => adj.get(n).forEach(m => m._match = true));
+    const m = nodes.find(n=>n._match && n.type!=='hub' && norm(n.full||n.label).includes(query)); if (m) { flyTo(m); } }
+  else Object.assign(goal,{tx:0,ty:0,tz:0,dist:D0()}); });
+
+// ================= legend =================
+const legend = document.getElementById('legend');
+function buildLegend(){
+  const cnt = g => nodes.filter(n=>n.group===g).length;
+  legend.innerHTML = `<div id="help"><b>Σύρε</b> = περιστροφή · <b>ροδέλα</b> = ζουμ · <b>δεξί κλικ</b> = μετακίνηση · <b>κλικ</b> σε κόμβο = λεπτομέρειες · <b>διπλό κλικ</b> = πήγαινε κοντά</div>
+  <h4>Κύκλοι = πρόσωπα (πάτα για να κρύψεις/δείξεις)</h4>
+  ${Object.entries(GROUPS).map(([k,v])=>`<div class="li" data-g="${k}"><span class="dot" style="background:${v.col}${k==='hub'?';box-shadow:0 0 10px '+v.col:''}"></span>${esc(v.n)}<span class="c">${k==='hub'?'':cnt(k)}</span></div>`).join('')}
+  <h4>Ρόμβοι = υποθέσεις, ανά θέμα</h4>
+  ${CATS.map((c,i)=>{const n=caseNodes.filter(x=>x.cat===i).length; return n?`<div class="li" data-cat="${i}"><span class="dia" style="background:${c.col}"></span>${esc(c.n)}<span class="c">${n}</span></div>`:''}).join('')}
+  <h4>Κλωστές = με ποια ιδιότητα εμφανίζεται το πρόσωπο</h4>
+  <div class="li"><span class="ln" style="background:#ffd166"></span>Ανήκει στην κυβέρνηση</div>
+  ${Object.values(STATUS).map(s=>`<div class="li"><span class="ln" style="background:${s.col}"></span>${esc(s.n)}</div>`).join('')}
+  <h4>Διακεκομμένες = σχέσεις ανάμεσα σε πρόσωπα / εταιρείες</h4>
+  ${[...new Map(Object.values(RTYPES).map(v=>[v.n,v])).values()].map(v=>`<div class="li"><span class="ln" style="background:repeating-linear-gradient(90deg,${v.col} 0 6px,transparent 6px 10px)"></span>${esc(v.n)}</div>`).join('')}
+  <h4>Χρονοδιάγραμμα: χρώμα γεγονότος = πόσο σκληρό είναι</h4>
+  ${Object.entries(TIERS).map(([k,v])=>`<div class="li" title="${esc(v.d)}"><span class="dot ${k}"></span>${esc(v.n)}</div>`).join('')}
+  <div class="muted" style="font-size:11px;margin-top:4px">Πάνω = πιο σκληρά στοιχεία (έγγραφα), κάτω = λόγια</div>`;
+}
+buildLegend();
+legend.addEventListener('click', e => { const li = e.target.closest('.li'); if (!li) return;
+  if (li.dataset.g && li.dataset.g!=='hub') { const k=li.dataset.g; hiddenGroups.has(k)? hiddenGroups.delete(k) : hiddenGroups.add(k); li.classList.toggle('off'); }
+  if (li.dataset.cat) { const k=+li.dataset.cat; hiddenCats.has(k)? hiddenCats.delete(k) : hiddenCats.add(k); li.classList.toggle('off'); } });
+document.getElementById('bLegend').onclick = e => { const v = getComputedStyle(legend).display !== 'none'; legend.style.display = v ? 'none' : 'block'; e.currentTarget.classList.toggle('on', !v); };
+document.getElementById('tierExplain').innerHTML = Object.entries(TIERS).map(([k,v])=>`<span class="tag ${k}">${esc(v.n)}</span><span class="muted">${esc(v.d)}</span>`).join('');
+
+// ================= timeline strip =================
+const strip = document.getElementById('strip'), sg = strip.getContext('2d'), nowEl = document.getElementById('now');
+const TIER_ROW = {T1:0,T2:1,L1:2,L2:3,L3:4,L4:5};
+const tX = (t,w) => (Math.max(t,T_MIN)-T_MIN)/(T_MAX-T_MIN)*w;
+let isoRange = null, stripHover = -1;
+function isoStrip(w, h){
+  const E = isoEvents, cs = getComputedStyle(document.documentElement);
+  if (!E.length) { sg.fillStyle='#8d97a6'; sg.font='12px system-ui'; sg.fillText('Δεν υπάρχουν γεγονότα με ημερομηνία', 8, h/2); return; }
+  let a = E[0]._t, b = E[E.length-1]._t; const pad = Math.max((b-a)*.04, 864e5*20); a -= pad; b += pad; isoRange = [a,b];
+  const X = t => (t-a)/(b-a)*w, rowH = (h-14)/6;
+  const years = (b-a)/(365.25*864e5);
+  sg.font = '10px system-ui'; sg.fillStyle = '#8d97a6';
+  const d0 = new Date(a), d1 = new Date(b);
+  if (years > 2.5) { const every = Math.ceil(30 / (w/years)); for (let y=d0.getUTCFullYear()+1; y<=d1.getUTCFullYear(); y++) { const x = X(Date.UTC(y,0,1)); sg.fillRect(x, h-14, 1, 4); if (y % every === 0) sg.fillText(y, x+3, h-3); } }
+  else for (let t = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth()+1, 1); t < b; ) { const d = new Date(t); const x = X(t);
+    if (years < 1.2 || d.getUTCMonth()%3===0) { sg.fillRect(x, h-14, 1, 4); sg.fillText((d.getUTCMonth()===0? d.getUTCFullYear()+' ' : '') + MONTHS[d.getUTCMonth()].slice(0,3), x+3, h-3); }
+    t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth()+1, 1); }
+  E.forEach((e,i) => { sg.globalAlpha = 1; sg.fillStyle = cs.getPropertyValue('--'+e._tier.toLowerCase());
+    const x = X(e._t), y = TIER_ROW[e._tier]*rowH; sg.beginPath(); sg.arc(x, y+rowH/2, i===stripHover? 5 : 3.2, 0, 7); sg.fill();
+    if (i===stripHover) { sg.strokeStyle='#fff'; sg.lineWidth=1.5; sg.stroke(); } });
+  nowEl.firstChild.nodeValue = `${E.length} γεγονότα`;
+}
+const nearestIsoEv = clientX => { if (!iso || !isoRange || !isoEvents.length) return -1; const r = strip.getBoundingClientRect();
+  const t = isoRange[0] + (clientX-r.left)/r.width*(isoRange[1]-isoRange[0]); let bi=-1, bd=1e18;
+  isoEvents.forEach((e,i)=>{ const d=Math.abs(e._t-t); if (d<bd){bd=d;bi=i;} });
+  return Math.abs((isoEvents[bi]._t - t)/(isoRange[1]-isoRange[0])*r.width) < 14 ? bi : -1; };
+function drawStrip(){
+  const w = strip.clientWidth, h = strip.clientHeight; if (strip.width !== w*DPR) { strip.width = w*DPR; strip.height = h*DPR; }
+  sg.setTransform(DPR,0,0,DPR,0,0); sg.clearRect(0,0,w,h);
+  if (iso) { isoStrip(w, h); return; }
+  const cs = getComputedStyle(document.documentElement), F = selN;
+  const rowH = (h-14)/6;
+  for (const e of events) {
+    const mine = F && (F.type==='case' ? e._c===F.ci : F.type==='person' ? (e.persons||[]).some(p=>personKey(p)===personKey(F.full)) : true);
+    sg.globalAlpha = e._t > cutoff ? .12 : F ? (mine? 1 : .18) : .75;
+    sg.fillStyle = mine ? '#fff' : cs.getPropertyValue('--'+e._tier.toLowerCase());
+    sg.fillRect(tX(e._t,w), TIER_ROW[e._tier]*rowH, mine? 2.5 : 1.6, rowH-1);
+  }
+  sg.globalAlpha = 1; sg.font = '10px system-ui'; sg.fillStyle = '#8d97a6';
+  for (let y=2019; y<=2026; y++) { const x = tX(Date.UTC(y,0,1), w); sg.fillRect(x, h-14, 1, 4); sg.fillText(y, x+3, h-3); }
+  const cx = tX(cutoff, w); sg.fillStyle = '#ffffff22'; sg.fillRect(cx, 0, w-cx, h-14); sg.fillStyle='#fff'; sg.fillRect(cx-1, 0, 2, h-12);
+  const d = new Date(cutoff); nowEl.firstChild.nodeValue = cutoff >= T_MAX ? 'Σήμερα' : `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+let stripDrag = false;
+const setCut = x => { const r = strip.getBoundingClientRect(); cutoff = T_MIN + Math.max(0,Math.min(1,(x-r.left)/r.width))*(T_MAX-T_MIN); if (cutoff > T_MAX - 864e5*20) cutoff = T_MAX; };
+strip.addEventListener('pointerdown', e => { if (iso) { const i = nearestIsoEv(e.clientX); if (i>=0) open(eventHTML(events.indexOf(isoEvents[i]))); return; } stripDrag = true; playing = false; bPlay.textContent='▶ Αναπαραγωγή'; strip.setPointerCapture(e.pointerId); setCut(e.clientX); });
+strip.addEventListener('pointermove', e => { if (iso) { stripHover = nearestIsoEv(e.clientX);
+    if (stripHover>=0 && e.pointerType!=='touch') { const ev = isoEvents[stripHover]; tip.innerHTML = `<span class="tag ${ev._tier}">${esc(TIERS[ev._tier].n)}</span> <b>${fmt(ev.date)}</b><br>${esc(ev.title)}<div class="muted" style="font-size:11px">κλικ για λεπτομέρειες</div>`;
+      tip.style.display='block'; tip.style.left = Math.min(e.clientX+12, innerWidth-320)+'px'; tip.style.top = (e.clientY-90)+'px'; } else tip.style.display='none'; return; }
+  stripDrag && setCut(e.clientX); });
+strip.addEventListener('pointerleave', () => { stripHover = -1; if (iso) tip.style.display='none'; });
+strip.addEventListener('pointerup', () => stripDrag = false);
+let playing = false; const bPlay = document.getElementById('bPlay');
+bPlay.onclick = () => { playing = !playing; bPlay.textContent = playing ? '❚❚ Παύση' : '▶ Αναπαραγωγή'; if (playing && cutoff >= T_MAX) cutoff = T_MIN; if (playing) step(); };
+function step(){ if (!playing) return; cutoff += (T_MAX-T_MIN)/(30*60); if (cutoff >= T_MAX) { cutoff = T_MAX; playing=false; bPlay.textContent='▶ Αναπαραγωγή'; return; } requestAnimationFrame(step); }
+
+// ================= side panel =================
+const panel = document.getElementById('panel');
+const open = h => { panel.innerHTML = `<button class="x" id="px">Κλείσιμο ✕</button>` + h; panel.classList.add('open'); panel.scrollTop = 0; };
+function closePanel(){ panel.classList.remove('open'); }
+const evRow = e => `<div class="row click" data-ev="${events.indexOf(e)}"><span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> <b>${fmt(e.date)}</b> ${esc(e.title)}</div>`;
+function select(n, forceOpen){
+  selN = n; const mobile = innerWidth <= 700;
+  let isolated = false;
+  if (n.type==='case' && iso!==n) { isolate(n); isolated = true; }
+  else if (n.type==='person' && (!iso || !isoSet.has(n))) { isolate(n); isolated = true; }
+  if (mobile && isolated && !forceOpen) { closePanel(); return; }
+  if (n.type==='hub') open(hubHTML()); else if (n.type==='case') open(caseHTML(n.ci)); else open(personHTML(n));
+  if (isolated) isolate(n); // re-fit now that the panel takes the right side
+}
+function hubHTML(){
+  const gov = nodes.filter(n=>n.group==='gov').sort((a,b)=>b.cases.size-a.cases.size || b.nev-a.nev);
+  return `<div class="muted">Κέντρο του ιστού</div><h2>Κυβέρνηση 2019–σήμερα</h2>
+  <p>Τα πρόσωπα της κυβέρνησης και της ΝΔ που εμφανίζονται στις υποθέσεις του χάρτη, ταξινομημένα κατά αριθμό υποθέσεων. Η εμφάνιση δεν σημαίνει ενοχή· δες την ιδιότητα σε κάθε υπόθεση.</p>
+  <h3>Πρόσωπα (${gov.length})</h3>${gov.map(p=>`<div class="row click" data-node="${p.id}"><b>${esc(p.full)}</b> <span class="muted">· ${p.cases.size} υπόθ.</span><br><span class="muted">${esc(p.roles[0]||'')}</span></div>`).join('')}`;
+}
+const sec = (title, count, body, openIt) => body ? `<details class="sec"${openIt?' open':''}><summary>${title}${count!=null?` <span class="cnt">${count}</span>`:''}</summary><div class="secb">${body}</div></details>` : '';
+function caseHTML(ci){
+  const c = cases[ci], ev = events.filter(e => e._c===ci).sort((a,b)=>a._t-b._t), n = caseNodes.find(x=>x.ci===ci);
+  const counts = Object.keys(TIERS).map(k => [k, ev.filter(e=>e._tier===k).length]).filter(x=>x[1]);
+  const L = a => (a||[]).length;
+  const img = (c.images||[]).find(i=>safeUrl(i.url));
+  const ppl = (c.persons||[]).map(p=>{const pn=byKey.get(personKey(p.name)); const ph = photoOf(p.name);
+    return `<div class="row click prow" data-node="${pn?.id||''}">${ph?`<img src="${esc(imgSrc(ph.url))}" alt="" onerror="this.remove()">`:`<span class="pav" style="background:${GROUPS[pn?.group]?.col||'#556'}">${esc((p.name||'?')[0])}</span>`}<div><b>${esc(p.name)}</b> <span style="color:${STATUS[p.legal_status]?.col||'#888'}">● ${esc(STATUS[p.legal_status]?.n||p.legal_status||'')}</span><br><span class="muted">${esc(p.role_at_time)}</span><br>${esc(p.relation)}</div></div>`}).join('');
+  return `<div class="muted">${esc(CATS[n.cat].n)}</div><h2>${esc(c.title)}</h2>
+  ${img?`<img class="hero" src="${esc(imgSrc(img.url))}" alt="" onerror="this.remove()">`:''}
+  <div class="glance"><div><b>${ev.length}</b>γεγονότα</div><div><b>${L(c.persons)}</b>πρόσωπα</div><div><b>${L(c.contradictions)}</b>αντιφάσεις</div><div><b>${ev.length?fmt(ev[0].date).replace(/^\d+ /,''):'—'}</b>από</div></div>
+  <div style="margin:6px 0 2px">${counts.map(([k,m])=>`<span class="tag ${k}">${esc(TIERS[k].n)}: ${m}</span>`).join(' ')}</div>
+  ${(() => { const ss = String(c.summary||'').split(/(?<=[.;])\s+(?=[Α-ΩΆ-ΏA-Z«])/);
+     const head = ss.slice(0,2).join(' '), rest = ss.slice(2);
+     return `<div class="lead">${esc(head)}</div>${rest.length?`<details class="more"><summary>Όλη η σύνοψη (${rest.length} ακόμη σημεία)</summary><ul>${rest.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`:''}`; })()}
+  <div class="nowbox"><b>Πού βρίσκεται σήμερα</b><br>${esc(c.status_today)}${c.severity_note?`<br><span class="muted">${esc(c.severity_note)}</span>`:''}</div>
+  ${sec('Ποιος λέει τι — και τι δείχνουν τα έγγραφα', L(c.contradictions), (c.contradictions||[]).map(x=>`
+    <div class="row"><b>${esc(x.topic)}</b><div class="contra"><div>${esc(x.claim_a)}<div class="who">— ${esc(x.by_a)}</div></div><div>${esc(x.claim_b)}<div class="who">— ${esc(x.by_b)}</div></div></div>
+    ${x.hard_evidence?`<div class="hard"><b>Τι δείχνουν τα έγγραφα:</b> ${esc(x.hard_evidence)}</div>`:''}
+    <div class="src">${(x.sources||[]).map(link).join('<br>')}</div></div>`).join(''), true)}
+  ${sec('Πρόσωπα', L(c.persons), ppl, true)}
+  ${sec('Συμπεράσματα: ένα και ένα κάνουν δύο', L(c.inferences), (c.inferences||[]).map(i=>`<div class="row"><b>${esc(i.statement)}</b> <span style="font-size:11px;font-weight:700;color:${i.strength==='ισχυρό'?'var(--t1)':i.strength==='μέτριο'?'var(--l1)':'var(--l4)'}">[${esc(i.strength)}]</span>
+    <ol>${(i.reasoning_steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="muted">Τι θα το επιβεβαίωνε: ${esc(i.what_would_confirm)}</div></div>`).join(''))}
+  ${sec('Χρονολόγιο', ev.length, ev.map(evRow).join(''))}
+  ${sec('Αλυσίδα υπογραφών', L(c.signature_chain), (c.signature_chain||[]).map(s=>`<div class="row"><b>${fmt(s.date)}</b> · ${esc(s.document)}<br>Υπογραφή: ${esc(s.signed_by)} (${esc(s.office)}) · Αρμόδιος υπουργός: ${esc(s.superior_minister)}<div class="src">${link(s.source)}</div></div>`).join(''))}
+  ${sec('Τι απαντούν οι εμπλεκόμενοι', L(c.responses), (c.responses||[]).map(r=>`<div class="row"><b>${esc(r.by)}</b> <span class="muted">${fmt(r.date)}</span><br>${esc(r.text)}<div class="src">${link(r.source)}</div></div>`).join(''))}
+  ${sec('Φωτογραφίες', L((c.images||[]).filter(i=>safeUrl(i.url))), (c.images||[]).filter(i=>safeUrl(i.url)).length?`<div class="gal">${c.images.filter(i=>safeUrl(i.url)).map(i=>`<figure><img src="${esc(imgSrc(i.url))}" alt="" onerror="this.closest('figure').remove()"><figcaption>${esc(i.caption)} · ${esc(i.license)}</figcaption></figure>`).join('')}</div>`:'')}
+  ${sec('Μέσα ενημέρωσης: ιδιοκτήτες και κρατικό χρήμα', L(c.outlets), (c.outlets||[]).map(o=>{ const pn = byKey.get(personKey(o.owner||''));
+    return `<div class="row"><b>${esc(o.outlet)}</b> <span class="muted">${esc(o.type||'')}</span><br>Ιδιοκτήτης: ${pn?`<span class="chip" data-node="${pn.id}">${esc(o.owner)}</span>`:esc(o.owner)}${o.owner_other_business?`<br><span class="muted">Άλλες δραστηριότητες: ${esc(o.owner_other_business)}</span>`:''}${(o.state_money||[]).map(m=>`<br>€ ${m.amount_eur!=null?Number(m.amount_eur).toLocaleString('el-GR'):'—'} · ${esc(m.year)} · ${esc(m.program)} ${link(m.source)}`).join('')}${o.notes?`<br><span class="muted">${esc(o.notes)}</span>`:''}<div class="src">${(o.sources||[]).map(link).join('<br>')}</div></div>`; }).join(''))}
+  ${sec('Ίχνη προς έλεγχο (social, ανεξάρτητα μέσα, Βουλή)', L(c._leads), L(c._leads)?`<p class="muted" style="font-size:12px">Δεν είναι αποδείξεις. Δείχνουν πού αξίζει να ψάξει κανείς, μαζί με ό,τι τα στηρίζει ή τα διαψεύδει.</p>`+c._leads.map(l=>{const tr = TIERS[l.tier]?l.tier:'L4'; return `<div class="row"><span class="tag ${tr}">${esc(TIERS[tr].n)}</span> <b>${l.date?fmt(l.date):'χωρίς ημερομηνία'}</b> · ${esc(l.platform)} · ${esc(l.author)}<br>${esc(l.claim)}<br><span class="muted">Στήριξη ή διάψευση: ${esc(l.corroboration||'—')}</span><div class="src">${link(l.url)}</div></div>`}).join(''):'')}
+  ${sec('Ανοιχτά ερωτήματα', L(c.open_questions), L(c.open_questions)?`<ul>${c.open_questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:'')}`;
+}
+function personHTML(p){
+  const ev = events.filter(e => (e.persons||[]).some(n=>personKey(n)===personKey(p.full)));
+  const po = (window.POTHEN?.persons||[]).find(x => x.name && norm(x.name).split(' ').pop()===norm(p.full).split(' ').pop() && norm(x.name)[0]===norm(p.full)[0]);
+  const ph = photoOf(p.full);
+  return `<div style="overflow:hidden">${ph?`<img class="ph" src="${esc(imgSrc(ph.url))}" alt="" onerror="this.remove()">`:''}<div class="muted">${esc(GROUPS[p.group].n)}</div><h2>${esc(p.full)}</h2>
+  <div class="muted">${p.roles.map(esc).join('<br>')}</div>${ph?`<div class="muted" style="font-size:10.5px;clear:both">Φωτ.: ${esc(ph.license)} · ${esc(ph.author||'')}</div>`:''}</div>
+  ${sec('Υποθέσεις όπου εμφανίζεται', p.cases.size, [...p.cases.entries()].map(([ci,v])=>`<div class="row click" data-node="c${ci}"><b>${esc(cases[ci].title)}</b><br><span style="color:${STATUS[v.status]?.col}">● ${esc(STATUS[v.status]?.n||v.status)}</span></div>`).join(''), true)}
+  ${sec('Σχέσεις', edges.filter(e=>e.status==='rel'&&(e.a===p||e.b===p)).length, relRows(p).replace(/^<h3>.*?<\/h3>/,''), true)}
+  ${po?sec('Πόθεν έσχες', null, pothenPersonHTML(po).replace(/^<h3>.*?<\/h3>/,'')):''}
+  ${sec('Γεγονότα όπου κατονομάζεται', ev.length, ev.map(evRow).join(''))}
+  <p class="muted" style="font-size:12px">Η εμφάνιση σε υπόθεση δεν είναι ένδειξη ενοχής.</p>`;
+}
+function eventHTML(k){
+  const e = events[k], c = cases[e._c];
+  return `<div class="muted click" data-node="c${e._c}">${esc(c.title)} →</div><h2>${esc(e.title)}</h2>
+  <div><span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> · <b>${fmt(e.date)}</b></div>
+  <p class="muted" style="font-size:12px">${esc(TIERS[e._tier].d)}</p><div>${esc(e.detail)}</div>
+  ${e.amount_eur?`<h3>Ποσό</h3><div style="font-size:22px;font-weight:800">€ ${Number(e.amount_eur).toLocaleString('el-GR')}</div>`:''}
+  ${(e.persons||[]).length?`<h3>Πρόσωπα</h3>${e.persons.map(n=>{const pn=byKey.get(personKey(n)); return `<span class="chip" data-node="${pn?.id||''}">${esc(n)}</span>`}).join('')}`:''}
+  <h3>Πηγές</h3><div class="src">${(e.sources||[]).map(link).join('<br>')||'<span class="muted">—</span>'}</div>`;
+}
+function pothenPersonHTML(p){
+  return `<h3>Πόθεν έσχες</h3><div class="muted">${esc(p.offices_2019_2026)}</div>
+  ${(p.declared_facts||[]).map(f=>`<div class="row"><b>${esc(f.year)}</b> ${esc(f.fact)}<div class="src">${link(f.source)}</div></div>`).join('')}
+  ${(p.reported_changes||[]).map(f=>`<div class="row"><span class="tag ${esc(f.tier)}">${esc(TIERS[f.tier]?.n||f.tier)}</span> <b>${esc(f.period)}</b> ${esc(f.change)}<br><span class="muted">Εξήγηση που δόθηκε: ${esc(f.explanation_given||'—')}</span><div class="src">${link(f.source)}</div></div>`).join('')}
+  ${p.notes?`<div class="muted">${esc(p.notes)}</div>`:''}`;
+}
+function pothenHTML(){
+  const P = window.POTHEN; if (!P) return '<h2>Πόθεν έσχες</h2><p class="muted">Δεν έχουν φορτωθεί δεδομένα.</p>';
+  const h = P.how_it_works||{}, a = P.data_access||{};
+  return `<div class="muted">Δηλώσεις περιουσιακής κατάστασης</div><h2>Πόθεν έσχες</h2>
+  <h3>Πώς λειτουργεί</h3><div class="row"><b>Νομική βάση:</b> ${esc(h.legal_basis)}</div><div class="row"><b>Ποιοι υποβάλλουν:</b> ${esc(h.who_files)}</div>
+  <div class="row"><b>Συχνότητα:</b> ${esc(h.frequency)}</div><div class="row"><b>Δημοσίευση:</b> ${esc(h.publication)}</div>
+  <div class="row"><b>Τι είναι δημόσιο:</b> ${esc((h.public_fields||[]).join(', '))}</div><div class="row"><b>Τι δεν είναι:</b> ${esc((h.not_public||[]).join(', '))}</div>
+  <h3>Αδυναμίες του συστήματος</h3>${(h.weaknesses||[]).map(w=>`<div class="row">${esc(w.text)}<div class="src">${link(w.source)}</div></div>`).join('')}
+  <h3>Πρόσβαση στα δεδομένα</h3><div class="row">${esc(a.format)}<br>${esc(a.years_available)}<br>${esc(a.how_to_collect)}</div><div class="src">${(a.links||[]).map(link).join('<br>')}</div>
+  <h3>Πρόσωπα</h3>${(P.persons||[]).map(p=>`<div class="row"><b>${esc(p.name)}</b>${pothenPersonHTML(p)}</div>`).join('')}
+  ${(P.published_analyses||[]).length?`<h3>Δημοσιευμένες αναλύσεις</h3>`+P.published_analyses.map(x=>`<div class="row"><b>${esc(x.title)}</b> · ${esc(x.outlet)} ${fmt(x.date)}<br>${esc(x.finding)}<div class="src">${link(x.url)}</div></div>`).join(''):''}
+  <h3>Ανοιχτά ερωτήματα</h3><ul>${(P.open_questions||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+  <p class="muted" style="font-size:12px">Μια αύξηση περιουσίας δεν αποδεικνύει παρανομία (κληρονομιά, εισόδημα συζύγου, αναπροσαρμογή αξιών). Καταγράφονται οι εξηγήσεις που δόθηκαν.</p>`;
+}
+function casesHTML(){
+  return `<h2>Όλες οι υποθέσεις (${cases.length})</h2><p class="muted">${events.length} γεγονότα με πηγή · ${nodes.length-1-cases.length} πρόσωπα · ενημέρωση ${esc(window.BUILT||'')}</p>`+
+  CATS.map((k,ki)=>{ const cs = caseNodes.filter(c=>c.cat===ki).sort((a,b)=>a.t-b.t); if(!cs.length) return '';
+    return `<h3 style="color:${k.col}">${esc(k.n)}</h3>`+cs.map(n=>`<div class="row click" data-node="${n.id}"><b>${esc(cases[n.ci].title)}</b><br><span class="muted">${n.nev} γεγονότα · ${n.deg} πρόσωπα · ${(cases[n.ci].contradictions||[]).length} αντιφάσεις</span></div>`).join(''); }).join('');
+}
+panel.addEventListener('click', e => {
+  if (e.target.id==='px') { closePanel(); selN=null; return; }
+  const nd = e.target.closest('[data-node]'); if (nd && nd.dataset.node) { const n = nodes.find(x=>x.id===nd.dataset.node); if (n) select(n, true); return; }
+  const ev = e.target.closest('[data-ev]'); if (ev) open(eventHTML(+ev.dataset.ev));
+});
+// ================= statistics card =================
+const eur = v => v >= 1e9 ? `€${(v/1e9).toLocaleString('el-GR',{maximumFractionDigits:2})} δισ.` : v >= 1e6 ? `€${(v/1e6).toLocaleString('el-GR',{maximumFractionDigits:1})} εκ.` : `€${Math.round(v).toLocaleString('el-GR')}`;
+const bars = (rows, fmtv, col) => { const mx = Math.max(...rows.map(r=>r[1]||0), 1);
+  return `<div class="bars">${rows.map(([k,v,c,note])=>`<div class="br"><span class="bk">${esc(k)}</span><span class="bt"><i style="width:${(v||0)/mx*100}%;background:${c||col||'#7cc4ff'}"></i></span><span class="bv">${v==null?'—':esc(fmtv?fmtv(v):v)}</span>${note?`<span class="bn">${esc(note)}</span>`:''}</div>`).join('')}</div>`; };
+function statsHTML(){
+  const yrs = []; for (let y=2019; y<=2026; y++) yrs.push(y);
+  const yOf = e => new Date(e._t).getUTCFullYear();
+  const evY = yrs.map(y => [y, events.filter(e=>yOf(e)===y).length]);
+  const hardY = yrs.map(y => [y, events.filter(e=>yOf(e)===y && (e._tier==='T1'||e._tier==='T2'||e._tier==='L1')).length]);
+  const startY = yrs.map(y => [y, caseNodes.filter(n=>new Date(n.t).getUTCFullYear()===y).length]);
+  const catR = CATS.map((k,i)=>[k.n, caseNodes.filter(n=>n.cat===i).length, k.col]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
+  // largest single amount mentioned in each case (not summed: figures in a case often overlap)
+  const caseAmt = cases.map((c,ci)=>[shortTitle(c.title), Math.max(0, ...events.filter(e=>e._c===ci && +e.amount_eur>0).map(e=>+e.amount_eur))]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  const st = {}; cases.forEach(c => (c.persons||[]).forEach(p => { const k = STATUS[p.legal_status]?.n || p.legal_status || '—'; st[k] = (st[k]||0)+1; }));
+  const stR = Object.entries(st).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,Object.values(STATUS).find(s=>s.n===k)?.col||'#888']);
+  const S = EX.stats || null;
+  const series = S ? (S.series||[]).filter(s=>(s.points||[]).some(p=>p.value!=null)).map(s => {
+    const pts = s.points.filter(p=>p.value!=null).sort((a,b)=>a.year-b.year);
+    const mx = Math.max(...pts.map(p=>+p.value)), mn = Math.min(0, ...pts.map(p=>+p.value));
+    return `<div class="row"><b>${esc(s.title_el)}</b> <span class="muted">(${esc(s.unit_el||'')}${s.higher_is_better===false?' · χαμηλότερο = καλύτερο':s.higher_is_better?' · υψηλότερο = καλύτερο':''})</span>
+      <div class="spark">${pts.map(p=>`<div title="${esc(p.year)}: ${esc(p.value)}${p.rank?` (θέση ${esc(p.rank)})`:''}${p.note?' · '+esc(p.note):''}" class="${p.year>=2019?'nd':''}"><i style="height:${(p.value-mn)/(mx-mn||1)*100}%"></i><span>${String(p.year).slice(2)}</span></div>`).join('')}</div>
+      <div class="muted" style="font-size:12px">${pts.length?`${esc(pts[0].year)}: <b>${esc(pts[0].value)}</b>${pts[0].rank?` (θέση ${esc(pts[0].rank)})`:''} → ${esc(pts[pts.length-1].year)}: <b>${esc(pts[pts.length-1].value)}</b>${pts[pts.length-1].rank?` (θέση ${esc(pts[pts.length-1].rank)})`:''}`:''} · ${link(s.source_url)}</div></div>`; }).join('') : '';
+  const gov = S && (S.governments||[]).length ? bars(S.governments.map(g=>[`${g.name_el} ${g.from}–${g.to||''}`, g.inquiry_committees, '#c77dff', g.preliminary_committees!=null?`προκαταρκτικές: ${g.preliminary_committees}`:'']), null) : '';
+  const hist = S && (S.historic_scandals||[]).length ? bars(S.historic_scandals.filter(h=>h.amount_eur).sort((a,b)=>b.amount_eur-a.amount_eur).map(h=>[`${h.name_el} (${h.period})`, +h.amount_eur, '#ffb020', h.amount_type_el]), eur) : '';
+  return `<div class="muted">Με μια ματιά</div><h2>Στατιστικά</h2>
+  <div class="glance"><div><b>${cases.length}</b>υποθέσεις</div><div><b>${events.length}</b>γεγονότα με πηγή</div><div><b>${events.filter(e=>e._tier==='T1'||e._tier==='T2').length}</b>έγγραφα & αποφάσεις</div><div><b>${nodes.filter(n=>n.type==='person').length}</b>πρόσωπα</div></div>
+  <p class="muted" style="font-size:12.5px">Μετράμε μόνο ό,τι υπάρχει στον χάρτη, με πηγή. Δεν είναι πλήρης κατάλογος όλων των υποθέσεων της χώρας.</p>
+  ${sec('Γεγονότα ανά έτος', null, bars(evY, null, '#7cc4ff') + `<p class="muted" style="font-size:12px">Από αυτά, τα «σκληρά» (έγγραφα, αποφάσεις, επίσημες έρευνες):</p>` + bars(hardY, null, '#3ddc97'), true)}
+  ${sec('Νέες υποθέσεις ανά έτος (πρώτο γεγονός)', null, bars(startY, null, '#f4a261'), true)}
+  ${sec('Υποθέσεις ανά θέμα', null, bars(catR), true)}
+  ${sec('Πόσα χρήματα: το μεγαλύτερο ποσό σε κάθε υπόθεση', null, bars(caseAmt, eur, '#ffd60a') + `<p class="muted" style="font-size:12px">Δείχνουμε το μεγαλύτερο ποσό που αναφέρεται σε κάθε υπόθεση (σύμβαση, ζημία, πρόστιμο). Δεν τα αθροίζουμε, γιατί συχνά επικαλύπτονται.</p>`, true)}
+  ${sec('Πρόσωπα ανά νομική κατάσταση', null, bars(stR) + `<p class="muted" style="font-size:12px">Η εμφάνιση σε υπόθεση δεν σημαίνει ενοχή.</p>`)}
+  ${S ? sec('Η Ελλάδα στους διεθνείς δείκτες, με τα χρόνια', null, series + `<p class="muted" style="font-size:12px">Οι πιο έντονες στήλες είναι 2019 και μετά.</p>`, true) : sec('Σύγκριση με προηγούμενες κυβερνήσεις', null, '<p class="muted">Η συλλογή δεδομένων (δείκτες διαφθοράς, ελευθερίας Τύπου, εξεταστικές επιτροπές ανά κυβέρνηση από το 1974) είναι σε εξέλιξη.</p>', true)}
+  ${gov ? sec('Εξεταστικές επιτροπές ανά κυβέρνηση από το 1974', null, gov) : ''}
+  ${hist ? sec('Μέγεθος ιστορικών σκανδάλων (για σύγκριση)', null, hist) : ''}
+  ${S && (S.caveats_el||[]).length ? sec('Προσοχή στις συγκρίσεις', null, `<ul>${S.caveats_el.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`) : ''}`;
+}
+document.getElementById('bStats').onclick = () => open(statsHTML());
+document.getElementById('bCases').onclick = () => open(casesHTML());
+document.getElementById('bPothen').onclick = () => open(pothenHTML());
+document.getElementById('bHelp').onclick = () => document.getElementById('intro').classList.remove('hide');
+document.getElementById('go').onclick = () => document.getElementById('intro').classList.add('hide');
+addEventListener('keydown', e => { if (e.key==='Escape') { const intro = document.getElementById('intro');
+  if (!intro.classList.contains('hide')) intro.classList.add('hide'); else if (panel.classList.contains('open')) { closePanel(); } else if (iso) unisolate(); } });
+renderFocus();
+window.__web = {nodes, edges, cases, isolate, unisolate};
+requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

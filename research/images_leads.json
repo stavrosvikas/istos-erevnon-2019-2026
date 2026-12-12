@@ -1,0 +1,354 @@
+{
+    "person_images":  [
+                          {
+                              "name":  "Κυριάκος Μητσοτάκης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kyriakos_Mitsotakis_2026.jpg/500px-Kyriakos_Mitsotakis_2026.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Kyriakos_Mitsotakis_2026.jpg",
+                              "license":  "CC BY 4.0",
+                              "author":  "Yorgos Karahalis",
+                              "caption":  "Ο πρωθυπουργός Κυριάκος Μητσοτάκης (2026)"
+                          },
+                          {
+                              "name":  "Νίκος Ανδρουλάκης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Nikos_Androulakis_PASOK.jpg/500px-Nikos_Androulakis_PASOK.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Nikos_Androulakis_PASOK.jpg",
+                              "license":  "CC BY-SA 4.0",
+                              "author":  "Basilispanagou",
+                              "caption":  "Ο πρόεδρος του ΠΑΣΟΚ Νίκος Ανδρουλάκης"
+                          },
+                          {
+                              "name":  "Κώστας Αχ. Καραμανλής",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Kostas_Karamanlis_2007-10-18.jpg/500px-Kostas_Karamanlis_2007-10-18.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Kostas_Karamanlis_2007-10-18.jpg",
+                              "license":  "CC BY 2.0",
+                              "author":  "European People\u0027s Party",
+                              "caption":  "Ο Κώστας Καραμανλής (2007)"
+                          },
+                          {
+                              "name":  "Κώστας Αγοραστός",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Konstantinos_Agorastos_at_the_137th_Plenary_Session_of_the_European_Committee_of_the_Regions_%2849177331628%29.jpg/500px-Konstantinos_Agorastos_at_the_137th_Plenary_Session_of_the_European_Committee_of_the_Regions_%2849177331628%29.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Konstantinos_Agorastos_at_the_137th_Plenary_Session_of_the_European_Committee_of_the_Regions_(49177331628).jpg",
+                              "license":  "CC BY 2.0",
+                              "author":  "EPP Group in the CoR",
+                              "caption":  "Ο Κώστας Αγοραστός (Δεκέμβριος 2019)"
+                          },
+                          {
+                              "name":  "Άδωνις Γεωργιάδης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/d/d9/AdonisGeorgiadis.png",
+                              "page":  "https://commons.wikimedia.org/wiki/File:AdonisGeorgiadis.png",
+                              "license":  "CC BY 4.0",
+                              "author":  "enikoslive",
+                              "caption":  "Ο Άδωνις Γεωργιάδης"
+                          },
+                          {
+                              "name":  "Μάκης Βορίδης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Makis_Voridis_%28Greece%29_-_July_2016.jpg/500px-Makis_Voridis_%28Greece%29_-_July_2016.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Makis_Voridis_(Greece)_-_July_2016.jpg",
+                              "license":  "CC BY-SA 2.0",
+                              "author":  "OSCE Parliamentary Assembly from Copenhagen, Denmark",
+                              "caption":  "Ο Μάκης Βορίδης (2016)"
+                          },
+                          {
+                              "name":  "Λευτέρης Αυγενάκης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Avgenakis.jpg/500px-Avgenakis.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Avgenakis.jpg",
+                              "license":  "CC BY-SA 4.0",
+                              "author":  "Nikkereres",
+                              "caption":  "Ο Λευτέρης Αυγενάκης"
+                          },
+                          {
+                              "name":  "Τάκης Θεοδωρικάκος",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/%CE%A4%CE%AC%CE%BA%CE%B7%CF%82_%CE%98%CE%B5%CE%BF%CE%B4%CF%89%CF%81%CE%B9%CE%BA%CE%AC%CE%BA%CE%BF%CF%82_20230602_005430.jpg/500px-%CE%A4%CE%AC%CE%BA%CE%B7%CF%82_%CE%98%CE%B5%CE%BF%CE%B4%CF%89%CF%81%CE%B9%CE%BA%CE%AC%CE%BA%CE%BF%CF%82_20230602_005430.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:%CE%A4%CE%AC%CE%BA%CE%B7%CF%82_%CE%98%CE%B5%CE%BF%CE%B4%CF%89%CF%81%CE%B9%CE%BA%CE%AC%CE%BA%CE%BF%CF%82_20230602_005430.jpg",
+                              "license":  "CC BY-SA 4.0",
+                              "author":  "C messier",
+                              "caption":  "Ο Τάκης Θεοδωρικάκος (προεκλογική περίοδος 2023)"
+                          },
+                          {
+                              "name":  "Κώστας Μπακογιάννης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/IMG_Kostas_Bakoyannis_-_2023.jpg/500px-IMG_Kostas_Bakoyannis_-_2023.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:IMG_Kostas_Bakoyannis_-_2023.jpg",
+                              "license":  "CC BY-SA 4.0",
+                              "author":  "Pavlos1988",
+                              "caption":  "Ο Κώστας Μπακογιάννης (2023)"
+                          },
+                          {
+                              "name":  "Ντόρα Μπακογιάννη",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Dora_Bakoyannis_%281%29.jpg/500px-Dora_Bakoyannis_%281%29.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Dora_Bakoyannis_(1).jpg",
+                              "license":  "CC BY-SA 2.0",
+                              "author":  "Dora Ντόρα Bakoyannis Μπακογιάννη from Athens, Greece",
+                              "caption":  "Η Ντόρα Μπακογιάννη στη Βουλή"
+                          },
+                          {
+                              "name":  "Παύλος Μαρινάκης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/7/77/%CE%A3%CF%84%CE%B7_%CE%9B%CE%AD%CF%83%CE%B2%CE%BF_%CE%BF_%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B1%CF%84%CE%AD%CE%B1%CF%82_%CF%84%CE%B7%CF%82_%CE%9D%CE%AD%CE%B1%CF%82_%CE%94%CE%B7%CE%BC%CE%BF%CE%BA%CF%81%CE%B1%CF%84%CE%AF%CE%B1%CF%82_%CE%A0%CE%B1%CF%8D%CE%BB%CE%BF%CF%82_%CE%9C%CE%B1%CF%81%CE%B9%CE%BD%CE%AC%CE%BA%CE%B7%CF%82_-_YouTube.png",
+                              "page":  "https://commons.wikimedia.org/wiki/File:%CE%A3%CF%84%CE%B7_%CE%9B%CE%AD%CF%83%CE%B2%CE%BF_%CE%BF_%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%B1%CF%84%CE%AD%CE%B1%CF%82_%CF%84%CE%B7%CF%82_%CE%9D%CE%AD%CE%B1%CF%82_%CE%94%CE%B7%CE%BC%CE%BF%CE%BA%CF%81%CE%B1%CF%84%CE%AF%CE%B1%CF%82_%CE%A0%CE%B1%CF%8D%CE%BB%CE%BF%CF%82_%CE%9C%CE%B1%CF%81%CE%B9%CE%BD%CE%AC%CE%BA%CE%B7%CF%82_-_YouTube.png",
+                              "license":  "CC BY 3.0",
+                              "author":  "Εμπρός Επικοινωνία Αιγαίου Α.Ε",
+                              "caption":  "Ο Παύλος Μαρινάκης (στιγμιότυπο βίντεο, χαμηλής ποιότητας)"
+                          },
+                          {
+                              "name":  "Λίνα Μενδώνη",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Lina_Mendoni_July_2020_cropped.jpg/500px-Lina_Mendoni_July_2020_cropped.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Lina_Mendoni_July_2020_cropped.jpg",
+                              "license":  "CC0",
+                              "author":  "ΧΑΡΗΣ ΑΚΡΙΒΙΑΔΗΣ",
+                              "caption":  "Η Λίνα Μενδώνη (Ιούλιος 2020)"
+                          },
+                          {
+                              "name":  "Νίκη Κεραμέως",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Niki_Kerameus_2026.jpg/500px-Niki_Kerameus_2026.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Niki_Kerameus_2026.jpg",
+                              "license":  "CC0",
+                              "author":  "Elena Strati",
+                              "caption":  "Η Νίκη Κεραμέως (2026)"
+                          },
+                          {
+                              "name":  "Μιχάλης Χρυσοχοΐδης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/%CE%9C%CE%B9%CF%87%CE%AC%CE%BB%CE%B7%CF%82_%CE%A7%CF%81%CF%85%CF%83%CE%BF%CF%87%CE%BF%CE%90%CE%B4%CE%B7%CF%82_1.jpg/500px-%CE%9C%CE%B9%CF%87%CE%AC%CE%BB%CE%B7%CF%82_%CE%A7%CF%81%CF%85%CF%83%CE%BF%CF%87%CE%BF%CE%90%CE%B4%CE%B7%CF%82_1.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B9%CF%87%CE%AC%CE%BB%CE%B7%CF%82_%CE%A7%CF%81%CF%85%CF%83%CE%BF%CF%87%CE%BF%CE%90%CE%B4%CE%B7%CF%82_1.jpg",
+                              "license":  "CC BY 2.0",
+                              "author":  "Joanna",
+                              "caption":  "Ο Μιχάλης Χρυσοχοΐδης"
+                          },
+                          {
+                              "name":  "Νίκος Δένδιας",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/NikosDendias.jpg/500px-NikosDendias.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:NikosDendias.jpg",
+                              "license":  "CC BY-SA 2.0",
+                              "author":  "Greek Ministry of Foreign Affairs",
+                              "caption":  "Ο Νίκος Δένδιας (Ιούλιος 2019)"
+                          },
+                          {
+                              "name":  "Κωστής Χατζηδάκης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Kostis_Hatzidakis.png/500px-Kostis_Hatzidakis.png",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Kostis_Hatzidakis.png",
+                              "license":  "CC BY-SA 3.0",
+                              "author":  "Ferengi",
+                              "caption":  "Ο Κωστής Χατζηδάκης (Μάιος 2010)"
+                          },
+                          {
+                              "name":  "Κώστας Σκρέκας",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Kwstas_Skrekas.jpg/500px-Kwstas_Skrekas.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Kwstas_Skrekas.jpg",
+                              "license":  "CC BY-SA 4.0",
+                              "author":  "Κώστας Σκρέκας",
+                              "caption":  "Ο Κώστας Σκρέκας"
+                          },
+                          {
+                              "name":  "Νότης Μηταράκης",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Notis_Mitarachi_01.jpg/500px-Notis_Mitarachi_01.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Notis_Mitarachi_01.jpg",
+                              "license":  "CC0",
+                              "author":  "Kkostakos",
+                              "caption":  "Ο Νότης Μηταράκης"
+                          },
+                          {
+                              "name":  "Λάουρα Κοβέσι",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Laura_K%C3%B6vesi_%282022%29.jpg/500px-Laura_K%C3%B6vesi_%282022%29.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:Laura_K%C3%B6vesi_(2022).jpg",
+                              "license":  "CC BY 4.0",
+                              "author":  "Xavier Lejeune",
+                              "caption":  "Η Ευρωπαία Γενική Εισαγγελέας Λάουρα Κοβέσι (2022)"
+                          },
+                          {
+                              "name":  "Χάρης Δούκας",
+                              "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/%CE%A7%CE%AC%CF%81%CE%B7%CF%82_%CE%94%CE%BF%CF%8D%CE%BA%CE%B1%CF%82_2024-03-07_7535.jpg/500px-%CE%A7%CE%AC%CF%81%CE%B7%CF%82_%CE%94%CE%BF%CF%8D%CE%BA%CE%B1%CF%82_2024-03-07_7535.jpg",
+                              "page":  "https://commons.wikimedia.org/wiki/File:%CE%A7%CE%AC%CF%81%CE%B7%CF%82_%CE%94%CE%BF%CF%8D%CE%BA%CE%B1%CF%82_2024-03-07_7535.jpg",
+                              "license":  "CC BY-SA 4.0",
+                              "author":  "C messier",
+                              "caption":  "Ο δήμαρχος Αθηναίων Χάρης Δούκας (2024)"
+                          }
+                      ],
+    "case_images":  [
+                        {
+                            "case_id":  "predator",
+                            "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Maximos_Mansion_2024_01.jpg/500px-Maximos_Mansion_2024_01.jpg",
+                            "page":  "https://commons.wikimedia.org/wiki/File:Maximos_Mansion_2024_01.jpg",
+                            "license":  "CC BY-SA 4.0",
+                            "author":  "PicturePrince",
+                            "caption":  "Μέγαρο Μαξίμου, Αθήνα"
+                        },
+                        {
+                            "case_id":  "tempi",
+                            "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Tempimemorial.jpg/500px-Tempimemorial.jpg",
+                            "page":  "https://commons.wikimedia.org/wiki/File:Tempimemorial.jpg",
+                            "license":  "Public domain",
+                            "author":  "Own work",
+                            "caption":  "Μνημείο για τα θύματα των Τεμπών στη Θεσσαλονίκη (ΟΧΙ ο τόπος του δυστυχήματος)"
+                        },
+                        {
+                            "case_id":  "pylos_shipwreck_2023",
+                            "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Pylos_Port_of_Pylos_20230925_105823.jpg/500px-Pylos_Port_of_Pylos_20230925_105823.jpg",
+                            "page":  "https://commons.wikimedia.org/wiki/File:Pylos_Port_of_Pylos_20230925_105823.jpg",
+                            "license":  "CC BY-SA 4.0",
+                            "author":  "Rigorius",
+                            "caption":  "Το λιμάνι της Πύλου (Σεπτ. 2023) - γενική εικόνα τόπου, όχι το ναυάγιο"
+                        },
+                        {
+                            "case_id":  "thessaloniki_metro_costs",
+                            "url":  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Metro_Thessalonikis-New_Railway_Station_%28cropped%29.jpg/500px-Metro_Thessalonikis-New_Railway_Station_%28cropped%29.jpg",
+                            "page":  "https://commons.wikimedia.org/wiki/File:Metro_Thessalonikis-New_Railway_Station_(cropped).jpg",
+                            "license":  "CC BY-SA 4.0",
+                            "author":  "User:Lambros Kazan",
+                            "caption":  "Σταθμός Νέου Σιδηροδρομικού Σταθμού, Μετρό Θεσσαλονίκης"
+                        }
+                    ],
+    "leads":  [
+                  {
+                      "case_id":  "predator",
+                      "date":  "2026-03-05",
+                      "platform":  "ανεξάρτητο μέσο",
+                      "author":  "Citizen Lab (Munk School, Univ. of Toronto)",
+                      "author_role":  "ερευνητικό εργαστήριο ψηφιακής ασφάλειας",
+                      "url":  "https://citizenlab.ca/intellexa-founder-three-others-sentenced-to-8-years-in-prison-over-greek-spyware-scandal/",
+                      "claim":  "Η καταδίκη τεσσάρων στελεχών της Intellexa για το Predator στην Ελλάδα είναι η πρώτη φορά που στέλεχος εταιρείας μισθοφορικού spyware καταδικάζεται σε φυλάκιση (δήλωση J. Scott-Railton). Το Citizen Lab επιβεβαίωσε μολύνσεις σε τηλέφωνα του Θ. Κουκάκη και της Artemis Seaford. Η σελίδα ΔΕΝ αναφέρει ποιος παρήγγειλε/χρησιμοποίησε το spyware ούτε εμπλοκή κρατικού φορέα.",
+                      "corroboration":  "Η δικαστική απόφαση της 26.2.2026 (Μονομελές Πλημμελειοδικείο Αθηνών) τεκμηριώνει την καταδίκη. Το ζήτημα του εντολέα/κρατικής εμπλοκής παραμένει ανοιχτό και δεν καλύπτεται από την πηγή.",
+                      "tier":  "L3",
+                      "persons":  [
+                                      "Θανάσης Κουκάκης"
+                                  ]
+                  },
+                  {
+                      "case_id":  "predator",
+                      "date":  "2023-10-05",
+                      "platform":  "ανεξάρτητο μέσο",
+                      "author":  "Reporters United / ΕφΣυν (Predator Files, με EIC)",
+                      "author_role":  "ανεξάρτητη δημοσιογραφική κοινοπραξία",
+                      "url":  "https://www.secnews.gr/en/485786/apokalipseis-predator-files-pos-athina-egine-komvos-ipoklopes-intellexa/",
+                      "claim":  "Σύμφωνα με δημοσιεύματα των Reporters United, ο Γρ. Δημητριάδης εμπλέκεται σε συναλλαγές μέσω δικτύου εταιρειών προς μέτοχο της Intellexa (Felix Bitzios) και η κυβέρνηση είχε χορηγήσει άδειες εξαγωγής για το Predator. (Η ημερομηνία προέρχεται από γενική γνώση της δημοσίευσης των Predator Files, δεν εμφανίζεται στο αποτέλεσμα αναζήτησης. Το URL είναι αναδημοσίευση/κάλυψη.)",
+                      "corroboration":  "Ο Δημητριάδης έχει καταθέσει αγωγές SLAPP κατά των RU και ΕφΣυν. Δεν επαληθεύτηκε εδώ σε δικαστική απόφαση η ακρίβεια των επιμέρους ισχυρισμών.",
+                      "tier":  "L3",
+                      "persons":  [
+                                      "Γρηγόρης Δημητριάδης"
+                                  ]
+                  },
+                  {
+                      "case_id":  "predator",
+                      "date":  "2026-03-22",
+                      "platform":  "X",
+                      "author":  "Νίκος Ανδρουλάκης (λογαριασμός X)",
+                      "author_role":  "πρόεδρος ΠΑΣΟΚ, στόχος Predator",
+                      "url":  "https://www.skai.gr/news/politics/androulakis-kalei-ypourgous-kai-thymata-tou-predator",
+                      "claim":  "Ανοιχτή επιστολή προς δημόσιους αξιωματούχους-στόχους του Predator: να ζητήσουν δικαιοσύνη, η σιωπή είναι συνενοχή. Αναφέρεται κατάλογος της Αρχής Προστασίας Δεδομένων με στόχους. (Το URL είναι άρθρο του Skai που αναφέρει την ανάρτηση, όχι η ίδια η ανάρτηση· η αντιστοίχιση προέρχεται από αποτέλεσμα αναζήτησης και πρέπει να ελεγχθεί.)",
+                      "corroboration":  "Η καταδίκη της 26.2.2026 και ο κατάλογος στόχων επιβεβαιώνουν ότι υπήρξαν στόχοι· η επιστολή είναι πολιτική τοποθέτηση.",
+                      "tier":  "L4",
+                      "persons":  [
+                                      "Νίκος Ανδρουλάκης"
+                                  ]
+                  },
+                  {
+                      "case_id":  "predator",
+                      "date":  "",
+                      "platform":  "ανεξάρτητο μέσο",
+                      "author":  "Zacharias Kesses (δημοσιογράφος, To Vima)",
+                      "author_role":  "δημοσιογράφος",
+                      "url":  "https://www.tovima.com/politics/kesses-predator-breached-eyp-and-no-one-investigated/",
+                      "claim":  "Ισχυρισμός ότι η ΕΥΠ παραβιάστηκε σοβαρά από το Predator και δεν διερευνήθηκε από κανέναν· αναφέρεται και η εισαγγελέας που εποπτεύει την ΕΥΠ (Β. Βλάχου) μεταξύ των στόχων. (Ημερομηνία άγνωστη από το αποτέλεσμα αναζήτησης· περιεχόμενο όχι πλήρως ανοιχτό.)",
+                      "corroboration":  "Δεν διαπιστώθηκε ανεξάρτητη επιβεβαίωση σε αυτή την έρευνα.",
+                      "tier":  "L3",
+                      "persons":  [
+                                      "Παναγιώτης Κοντολέων"
+                                  ]
+                  },
+                  {
+                      "case_id":  "pylos_shipwreck_2023",
+                      "date":  "",
+                      "platform":  "ανεξάρτητο μέσο",
+                      "author":  "Forensic Architecture / Forensis",
+                      "author_role":  "ερευνητικός οργανισμός",
+                      "url":  "https://forensic-architecture.org/investigation/the-pylos-shipwreck",
+                      "claim":  "Ψηφιακή ανακατασκευή της πορείας του σκάφους και συνεντεύξεις με 20+ επιζώντες: ισχυρίζονται ότι το σκάφος ρυμουλκήθηκε από πλοίο της Ακτοφυλακής και ότι η ενέργειες/παραλείψεις του ΛΣ συνέβαλαν στις 600+ απώλειες. (Ημερομηνία δεν εμφανίστηκε στο αποτέλεσμα.)",
+                      "corroboration":  "Η Ακτοφυλακή και η κυβέρνηση αρνούνται τη ρυμούλκηση. HRW/Amnesty (Δεκ. 2023) ανέφεραν ελάχιστη πρόοδο των επίσημων ερευνών. Κοινή έρευνα Lighthouse Reports κ.ά. αναφέρει αλλοίωση δηλώσεων.",
+                      "tier":  "L3",
+                      "persons":  [
+
+                                  ]
+                  },
+                  {
+                      "case_id":  "tempi",
+                      "date":  "2024-06-08",
+                      "platform":  "Facebook",
+                      "author":  "Μαρία Καρυστιανού",
+                      "author_role":  "εκπρόσωπος συγγενών θυμάτων Τεμπών",
+                      "url":  "https://www.in.gr/2024/06/08/greece/maria-karystianou-drimy-katigoro-kata-ert-kai-zoula/",
+                      "claim":  "Καταγγέλλει ότι η ΕΡΤ άφησε εκτός κάλυψης συνέντευξη Τύπου για την ποινική ευθύνη υπουργών (ανάρτηση σε Facebook, όπως μεταφέρεται από το in.gr). Το URL είναι άρθρο που αναφέρει την ανάρτηση.",
+                      "corroboration":  "Καμία ανεξάρτητη επαλήθευση στα αποτελέσματα· ισχυρισμός για ΜΜΕ.",
+                      "tier":  "L4",
+                      "persons":  [
+
+                                  ]
+                  },
+                  {
+                      "case_id":  "tempi",
+                      "date":  "",
+                      "platform":  "Facebook",
+                      "author":  "Μαρία Καρυστιανού",
+                      "author_role":  "εκπρόσωπος συγγενών θυμάτων Τεμπών",
+                      "url":  "https://www.parapolitika.gr/ellada/article/1554288/karustianou-gia-suberasmata-karoni-gia-tebi-adistaktos-kai-skoteinos/",
+                      "claim":  "Επικρίνει τον καθ. Δ. Καρώνη για το πόρισμα περί της πυρόσφαιρας και υποστηρίζει ότι τα σιλικονούχα έλαια δεν προκάλεσαν την έκρηξη. (Ημερομηνία άγνωστη· το URL είναι άρθρο.)",
+                      "corroboration":  "Αντικρούεται εν μέρει: έκθεση Καρώνη (ΕΜΠ, 2025) υποστηρίζει σιλικονούχα έλαια, ενώ οι τεχνικοί σύμβουλοι οικογενειών (Μιχόπουλος) και ο ΕΟΔΑΣΑΑΜ υιοθέτησαν άλλο σενάριο· η υπόθεση είναι υπό διερεύνηση.",
+                      "tier":  "L4",
+                      "persons":  [
+
+                                  ]
+                  },
+                  {
+                      "case_id":  "petsas_list_2020",
+                      "date":  "2020-07-06",
+                      "platform":  "άλλο",
+                      "author":  "Δημοσιογραφικές ενώσεις (ΕΣΗΕΑ κ.ά.)",
+                      "author_role":  "συνδικαλιστικοί φορείς Τύπου",
+                      "url":  "https://www.tovima.gr/2020/07/06/media/lista-petsa-ti-anaferoun-se-epistoli-tous-oi-dimosiografikes-enoseis/amp/",
+                      "claim":  "Κοινή επιστολή προς τον υφυπουργό Στ. Πέτσα για τη λίστα μέσων της καμπάνιας Μένουμε Σπίτι (το περιεχόμενο της επιστολής δεν διαβάστηκε).",
+                      "corroboration":  "Η λίστα δημοσιεύθηκε επίσημα (συνολικά ~19,8 εκατ. ευρώ στην 1η καμπάνια, κατά δημοσιεύματα).",
+                      "tier":  "L3",
+                      "persons":  [
+                                      "Στέλιος Πέτσας"
+                                  ]
+                  },
+                  {
+                      "case_id":  "basketgate_2026",
+                      "date":  "2026-10-22",
+                      "platform":  "ανεξάρτητο μέσο",
+                      "author":  "Greek City Times",
+                      "author_role":  "ειδησεογραφικό μέσο",
+                      "url":  "https://greekcitytimes.com/2026/10/22/greek-basketball-bribery-investigation-whistleblowers/",
+                      "claim":  "Δύο πληροφοριοδότες (whistleblowers) έδωσαν καίρια στοιχεία στην έρευνα για δωροδοκία/στημένους αγώνες στο ελληνικό μπάσκετ.",
+                      "corroboration":  "Συλλήψεις στις 21.10.2026 και κατάσχεση 820.000 ευρώ μετρητών σε οικία πρώην διαιτητή, κατά δημοσιεύματα. Οι κατηγορούμενοι τεκμαίρονται αθώοι.",
+                      "tier":  "L3",
+                      "persons":  [
+
+                                  ]
+                  },
+                  {
+                      "case_id":  "pizza_fan_2026",
+                      "date":  "2026-10-23",
+                      "platform":  "ανεξάρτητο μέσο",
+                      "author":  "Protothema (English edition)",
+                      "author_role":  "ειδησεογραφικό μέσο",
+                      "url":  "https://en.protothema.gr/2026/10/23/pizza-fan-the-tip-off-that-exposed-the-alleged-e25m-fraud-a-golden-algorithm-and-the-hidden-cash-and-jewellery/",
+                      "claim":  "Ανώνυμη αλλά λεπτομερής καταγγελία στην Οικονομική Αστυνομία πυροδότησε την έρευνα για φερόμενη απάτη ΦΠΑ (\u003e25 εκατ.) μέσω λογισμικού \"δωρεάν πίτσα\".",
+                      "corroboration":  "Κατασχέθηκαν \u003e1,28 εκατ. ευρώ μετρητά και 92 ρολόγια κατά τις αρχές· η ΑΑΔΕ ελέγχει πιθανή διαρροή πριν τον έλεγχο. Ποσά διαφέρουν μεταξύ πηγών. Δεν υπάρχει καταδίκη.",
+                      "tier":  "L3",
+                      "persons":  [
+
+                                  ]
+                  },
+                  {
+                      "case_id":  "choriatiko_2026",
+                      "date":  "2026-10-27",
+                      "platform":  "ανεξάρτητο μέσο",
+                      "author":  "Greek City Times",
+                      "author_role":  "ειδησεογραφικό μέσο",
+                      "url":  "https://greekcitytimes.com/2026/10/27/choriatiko-bakery-suspects-face-criminal-organisation-charges/",
+                      "claim":  "Ύποπτοι της υπόθεσης του αρτοποιείου Χωριάτικο αντιμετωπίζουν κατηγορίες εγκληματικής οργάνωσης (ισχυρισμοί υπό δικαστική κρίση).",
+                      "corroboration":  "Μόνο δημοσιογραφική αναφορά· δεν ελέγχθηκε δικογραφία.",
+                      "tier":  "L3",
+                      "persons":  [
+
+                                  ]
+                  }
+              ]
+}

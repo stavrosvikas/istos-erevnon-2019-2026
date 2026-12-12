@@ -1,0 +1,514 @@
+{
+ "how_it_works": {
+  "legal_basis": "Until 2023: ν. 3213/2003 (as amended), under which the 2019-2022 declarations were filed (GRECO Fifth Round Evaluation Report, para. 105). Since 28 Feb 2023: ν. 5026/2023 (in force 28-2-2023 per GRECO 2026 compliance report para. 56), amended by ν. 5130/2024 (in force Aug 2024). Art. 25 ν. 5026/2023 sets up the parliamentary Audit Committee (Επιτροπή Ελέγχου Δηλώσεων Περιουσιακής Κατάστασης); Art. 32(1) governs publication (after audit and no later than three months after the submission deadline; posted for 3 years); Art. 18(1) post-office filing for 3 years; Art. 20(2) liabilities. Deadlines have repeatedly been moved by later laws (e.g. art. 68 ν. 5113/2024, art. 37(5) ν. 5167/2024, art. 116 ν. 5243/2025).",
+  "who_files": "Many categories file under ν. 5026/2023, but only the declarations of Art. 4 persons (members of government incl. deputy ministers, party leaders, MPs, MEPs, party finance officers) and Art. 6(a) persons (regional governors and mayors) are published (Joint CSO Rule of Law submission Jan 2025, fn. 184). Spouses or civil partners are covered in the same declaration. Political advisors and other appointees (e.g. secretaries-general in the PM's office) do file, but their declarations are not published (GRECO 2026 compliance report para. 8-10). Declarations of non-published categories are audited by other bodies, e.g. Unit C (Source of Funds Investigation Unit) of the Anti-Money Laundering Authority (GRECO Eval. Report fn. 14-15).",
+  "frequency": "An initial declaration on taking office, then annual declarations (the 'year N' declaration covers financial year N-1, e.g. 'Δηλώσεις 2025 (χρήση 2024)'), plus declarations for 3 years after leaving office for Art. 4 / 6(a) persons. The statutory deadline (about three months after the income-tax deadline) has been extended almost every year: the 2023 and 2024 declarations were due by 28-2-2025; the 2025 declarations by 15/17-11-2025. The 2026 filing window (χρήση 2025) opened on pothen.gr on 3 Aug 2026 (Athens Voice report seen in search results).",
+  "publication": "Posted unaudited 'as filed' (ανέλεγκτες όπως κατατέθηκαν) on the Parliament website, in the Audit Committee section, one PDF per person, for 3 years. Observed release dates: 2021 declarations (χρήση 2020) on 23 Jun 2022 (iefimerida); 2022 (χρήση 2021) on 6 Nov 2023 (CNN Greece/Skai); 2023 and 2024 (χρήσεις 2022-2023) together on 29 Sep 2025 (Skai), after Vouliwatch asked on 5 Sep 2025 why they were still missing; 2025 (χρήση 2024) on 11 May 2026 (e-forologia/EfSyn). In practice that is about 16-21 months after the end of the financial year covered. As of 12 Dec 2026 the 2026 declarations (χρήση 2025) were not yet published, since the filing window only opened in Aug 2026.",
+  "public_fields": [
+   "Declarant's offices with start and end dates (shown on page 1 of every PDF)",
+   "Spouse/civil partner identification and their assets/income in the same declaration",
+   "Income from every source in the previous tax year, by category (salaried, Art. 63 Constitution parliamentary allowances, rents, dividends/interest, agricultural/business income, capital gains, 'disposal of assets, loans, gifts, inheritances' etc.), with free-text remarks",
+   "Securities: shares, bonds, mutual funds, T-bills, insurance-investment products, with acquisition value, valuation, sale value, mode of acquisition and source of funds",
+   "Bank deposits per account (bank, country, account type, number of co-holders, balance, source of funds)",
+   "Safe-deposit boxes",
+   "Real estate (location by municipality, type, surface, year of acquisition/transfer, mode of acquisition e.g. inheritance/parental gift, price)",
+   "Vehicles and vessels",
+   "Participation in companies/enterprises",
+   "Loans and other liabilities (for Art. 4 / 6(a) persons, Art. 20(2) ν. 5026/2023)",
+   "Changes during the year (acquisition/sale), with stated source of funds"
+  ],
+  "not_public": [
+   "Declarations of political advisors, secretaries-general and other non-Art. 4/6(a) obligated persons (filed and audited but not published; GRECO 2026 para. 8-10)",
+   "Tax ID numbers (ΑΦΜ), which are masked as ********* in the published PDFs (observed)",
+   "Declarations of financial interests of MPs/ministers, which civil society says are still not made public (Joint CSO RoL submission Jan 2025, recommendation)",
+   "Audit results per person: declarations are published before audit and individual audit outcomes are not attached",
+   "Declarations older than 3 years: removed from the site (e.g. the 2019 index page is still there but its PDFs return HTTP 404)"
+  ],
+  "weaknesses": [
+   {
+    "text": "Declarations are published unaudited and very late. Vouliwatch found on 3-9-2025 that the newest declarations online were still those of 2022 (χρήση 2021), although Art. 32 ν. 5026/2023 requires publication at the latest three months after the submission deadline.",
+    "source": "https://vouliwatch.gr/resources/file/2025/9/10/4ce09e20-b233-4e1f-bf62-cbf365caeb29.pdf"
+   },
+   {
+    "text": "Statutory filing deadlines have become 'merely indicative': they were extended for at least four years in a row, twice in 2024 through amendments added to unrelated bills on the eve of the plenary vote. The extensions in turn lead to long audit delays.",
+    "source": "https://gcr.gr/wp-content/uploads/RoL2025_JointSubmission_CSO_Greece-3.pdf"
+   },
+   {
+    "text": "The 2025 declarations (χρήση 2024) were still unpublished at the end of February 2026, despite Art. 32(1); legality questions over the latest deadline 'extension'.",
+    "source": "https://vouliwatch.gr/resources/file/2026/3/3/5960a023-feef-4db8-ba49-33c84db5fec4.pdf"
+   },
+   {
+    "text": "Political advisors do not have to declare liabilities, their declarations are not published, and they file for only one year after leaving office (three for ministers). GRECO considers they must be subject to an equivalent level of disclosure.",
+    "source": "https://rm.coe.int/fifth-evaluation-round-preventing-corruption-and-promoting-integrity-i/1680a5a148"
+   },
+   {
+    "text": "Oversight is split across four bodies (parliamentary Audit Committee, Unit C of the AML Authority, the Police Internal Affairs unit, the National Transparency Authority), with concerns about divergent methodologies, powers and rigour. A legal change made bank-account audits of ministers/MPs non-compulsory.",
+    "source": "https://rm.coe.int/fifth-evaluation-round-preventing-corruption-and-promoting-integrity-i/1680a5a148"
+   },
+   {
+    "text": "GRECO (2026) rates its oversight recommendation 'implemented satisfactorily' after ν. 5026/2023: e-pothen bank interconnection, an audit coordinator, and audits of 6% (2023: 16,818) and 7% (2024: 19,341) of declarations, with 28 referrals to prosecutors in 2023. It still flags resources and timeliness to keep under review.",
+    "source": "https://rm.coe.int/grecorc5-2026-1-final-eng-2nd-compliance-report-greece-public/48802be9e1"
+   },
+   {
+    "text": "The Audit Committee has moved slowly, has not published enough data on audit outcomes, and has wide discretion over which declarations to audit without public criteria (civil society submission to the EU Rule of Law report, as summarised in search results; the 2025 text seen confirms 'long delays in audits').",
+    "source": "https://gcr.gr/wp-content/uploads/RoL2025_JointSubmission_CSO_Greece-3.pdf"
+   },
+   {
+    "text": "Historic pattern (pre-2019 context): an InsideStory/Vouliwatch review found more than 100 elected officials' 2016 declarations with at least minor omissions, published before the audit was finished.",
+    "source": "https://www.athensvoice.gr/politics/474002_100-pothen-eshes-aireton-me-paraleipseis-alla-o-eleghos-kathysterei"
+   },
+   {
+    "text": "No offshore/beneficial-ownership cross-check is visible in the published data. Foreign holdings appear only if self-declared (e.g. foreign-bank interest, USD funds), and family transfers such as parental gifts and inheritances can explain large jumps without public documentation. Note: this is an observation from reading the PDFs, not a finding of a cited report.",
+    "source": "observation from official PDFs (T1); no external source"
+   }
+  ],
+  "official_links": [
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn",
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2025/Ethsies-Diloseis-Periousiakis-Katastasis2025",
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2025/Arxikes-Diloseis-Periousiakis-Katastasis2025",
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2024/Ethsies-Diloseis-Periousiakis-Katastasis2024",
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2023/Ethsies-Diloseis-Periousiakis-Katastasis2023",
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2022",
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2019",
+   "http://epitropielegxou.parliament.gr",
+   "https://www.pothen.gr",
+   "https://rm.coe.int/fifth-evaluation-round-preventing-corruption-and-promoting-integrity-i/1680a5a148",
+   "https://rm.coe.int/grecorc5-2026-1-final-eng-2nd-compliance-report-greece-public/48802be9e1"
+  ]
+ },
+ "data_access": {
+  "format": "One machine-generated (text, not scanned) PDF per person per year, about 10-16 pages each, at https://www.hellenicparliament.gr/userfiles/pothen/xrhsh{N-1}_etos{N}/{SURNAME}_{NAME}_{id}_{N}e.pdf (2022: .../xrhsh2021_etos2022/..._{N}.pdf). Index pages are alphabetical HTML lists (surname, first name, 'Δήλωση' link) that are easy to scrape. Greek text extracts correctly with `pdftotext -enc UTF-8`. `-raw` mode gives row-ordered output, while `-layout` scrambles the multi-column tables. Without explicit UTF-8, Greek glyphs come out garbled.",
+  "years_available": "Checked 12 Dec 2026. Online and downloadable: declarations of 2022 (χρήση 2021, ~1,020 annual links), 2023 (χρήση 2022, 1,320 links vs 1,325 announced), 2024 (χρήση 2023, 1,543 vs 1,546 announced) and 2025 (χρήση 2024, 1,837). Initial declarations are on separate 'Αρχικές' pages. The 2019 (χρήση 2018) index page still exists, but its PDFs return HTTP 404. Index pages for 2020 and 2021 were not found under the same URL pattern. 2026 (χρήση 2025) is not yet published. Full 2019-2025 series therefore cannot be rebuilt from the Parliament site alone.",
+  "how_to_collect": "1) Scrape the four annual index pages (and the 'Αρχικές' pages) and download the PDFs (~5,700 files). 2) Extract with pdftotext -enc UTF-8 -raw. 3) Parse sections by their fixed headings ('Έσοδα από κάθε πηγή…', 'Μετοχές…', 'Καταθέσεις…', 'Ακίνητη περιουσία', 'Δάνεια'), with entries starting with ΥΠΟΧΡΕΟΣ/ΣΥΖΥΓΟΣ. 4) Link persons across years by name plus father's name (shown on page 1). Do not match on surname alone: e.g. two MPs named KARAMANLIS KONSTANTINOS with different fathers. 5) For 2019-2021, look for archived copies (web archives) or press-published PDFs, or ask the Audit Committee (epitropielegxou@parliament.gr). 6) Keep categories as declared and record the remarks (inheritance, sale, parental gift), because category totals mix income with one-off capital flows. A pilot run on 9 named persons (45 PDFs) worked for the income sections. Tables for securities and real estate need more careful parsing. An existing Vouliwatch tool (pothenesxes.vouliwatch.gr, e.g. ?year=2021) exists but is JS-rendered and its coverage was not verified.",
+  "links": [
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2025/Ethsies-Diloseis-Periousiakis-Katastasis2025",
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2024/Ethsies-Diloseis-Periousiakis-Katastasis2024",
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2023/Ethsies-Diloseis-Periousiakis-Katastasis2023",
+   "https://www.hellenicparliament.gr/Organosi-kai-Leitourgia/epitropi-elegxou-ton-oikonomikon-ton-komaton-kai-ton-vouleftwn/Diloseis-Periousiakis-Katastasis2022",
+   "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/MITSOTAKIS_KYRIAKOS_4458293_2025e.pdf",
+   "https://pothenesxes.vouliwatch.gr/triantopoulos-hristos?year=2021"
+  ]
+ },
+ "persons": [
+  {
+   "name": "Kyriakos Mitsotakis",
+   "offices_2019_2026": "Prime Minister since 08/07/2019 (re-appointed 26/06/2023); MP since 2004; ND leader since 2016 (per his declarations)",
+   "declared_facts": [
+    {
+     "year": "2022 (χρήση 2021)",
+     "fact": "Income section: €1,500,000.00 under 'ΠΟΣΑ ΑΠΟ ΔΙΑΘΕΣΗ ΠΕΡΙΟΥΣΙΑΚΩΝ ΣΤΟΙΧΕΙΩΝ, ΔΑΝΕΙΑ, ΔΩΡΕΕΣ, ΚΛΗΡΟΝΟΜΙΕΣ…'; salaried income €35,842.32; income from property €12,710.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2021_etos2022/MITSOTAKIS_KYRIAKOS_2493967_2022.pdf"
+    },
+    {
+     "year": "2024 (χρήση 2023)",
+     "fact": "Salaried income €31,025.78; tax-exempt €28,450.19 (remark: €28,162.54 Art. 63 Constitution); property income €10,800.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2023_etos2024/MITSOTAKIS_KYRIAKOS_3800215_2024e.pdf"
+    },
+    {
+     "year": "2025 (χρήση 2024)",
+     "fact": "Salaried income €35,916.48; tax-exempt €34,728.84 (Art. 63 Constitution); property income €10,700.00; securities table lists HELLENIC-BILL with 500,000.00 and acquisition value 490,575.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/MITSOTAKIS_KYRIAKOS_4458293_2025e.pdf"
+    }
+   ],
+   "reported_changes": [
+    {
+     "period": "2021",
+     "change": "€1.5m declared from asset disposal",
+     "explanation_given": "Sale of his share of a Glyfada house inherited from his father (as reported); deposits about €1.29m; €600,000 Piraeus loan from 2007 repaid Sept 2022",
+     "source": "https://www.skai.gr/news/politics/ayto-einai-to-pothen-esxes-tou-kyriakou-mitsotaki",
+     "tier": "L3"
+    },
+    {
+     "period": "2023",
+     "change": "Bought €500,000 of Hellenic T-Bills (cost €490,575); deposits fell to about €110,000",
+     "explanation_given": "Funded from older savings (per report)",
+     "source": "https://www.protothema.gr/politics/article/1703281/anelegtes-opos-katatethikan-apo-ti-vouli-oi-3406-diloseis-pothen-eshes-oi-megales-allages-tou-2024/",
+     "tier": "L3"
+    },
+    {
+     "period": "2024",
+     "change": "Sold a Greek government bill for €500,000 bought for €490,000; spouse sold an inherited London house for €875,842",
+     "explanation_given": "Inheritance (spouse's house); none other reported",
+     "source": "https://www.protothema.gr/greece/article/1816778/metavoles-pothen-eshes/",
+     "tier": "L3"
+    }
+   ],
+   "notes": "Large 2021 figure is a one-off inherited-property sale, not salary. Spouse's figures appear in the same declaration but are not detailed here."
+  },
+  {
+   "name": "Makis (Mavroudis) Voridis",
+   "offices_2019_2026": "Minister from 09/07/2019 (no end date shown in the 2025 declaration, which covers 2024); MP since 2007 (per declarations)",
+   "declared_facts": [
+    {
+     "year": "2022 (χρήση 2021)",
+     "fact": "Income line 'ΑΛΛΗ ΠΕΡΙΠΤΩΣΗ' €1,252,661.90 with remark: 'Ποσό 1.217.629,34 Κληρονομιά από τον θείο μου Ευτύχιο Βορίδη' plus €35,032.56 from code 429 (Art. 63 Constitution allowances)",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2021_etos2022/BORIDIS_MAYR_2730227_2022.pdf"
+    },
+    {
+     "year": "2024 (χρήση 2023)",
+     "fact": "Securities table: 134 units of a Mytilineos bond ('ΜΥΤΙΛΟ2_ΜΥΤΙΛΗΝΑΙ'), acquisition value 134,000.00, purchase via Piraeus Bank; income from business activity €65,048.41",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2023_etos2024/BORIDIS_MAYROYDIS_3920369_2024e.pdf"
+    },
+    {
+     "year": "2025 (χρήση 2024)",
+     "fact": "Salaried income €36,489.24; dividends/interest €6,919.59; Art. 63 amount €35,904.84",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/BORIDIS_MAYROYDIS_4812276_2025e.pdf"
+    }
+   ],
+   "reported_changes": [
+    {
+     "period": "2021",
+     "change": "Inherited €1,217,629",
+     "explanation_given": "Inheritance from his uncle, cardiology professor Efstychios Voridis, who died in 2020 (stated in the declaration remark)",
+     "source": "https://www.cnn.gr/politiki/story/390346/vouli-apanthisma-apo-ta-pothen-esxes-oi-ploysioi-apo-klironomies-agorapolisies-kai-proikes",
+     "tier": "L3"
+    },
+    {
+     "period": "2023",
+     "change": "Bought bonds worth €134,000 and mutual-fund units worth €900,000",
+     "explanation_given": "None in the article; protothema notes he had declared €1.2m inheritance two years earlier",
+     "source": "https://www.cnn.gr/politiki/story/497793/pothen-esxes-poies-allages-eixan-stin-periousiaki-tous-katastasi-ypourgoi-kai-vouleftes",
+     "tier": "L3"
+    }
+   ],
+   "notes": "Some outlets cite €1,252,661.90 as the inheritance; the declaration shows that figure is the line total, of which €1,217,629.34 is the inheritance."
+  },
+  {
+   "name": "Lefteris (Eleftherios) Avgenakis",
+   "offices_2019_2026": "Deputy Minister 09/07/2019 to 25/05/2023 (2025 declaration says 26/05/2023); Minister 27/06/2023 to 14/06/2024 (Rural Development, per press); MP since 2007 (per declarations)",
+   "declared_facts": [
+    {
+     "year": "2022 (χρήση 2021)",
+     "fact": "€33,067.24 from disposal of assets: remark 'ΠΩΛΗΣΗ ΑΚΙΝΗΤΟΥ / ΑΡ. ΣΥΜΒΟΛΑΙΟΥ 3526/2.9.2021 (32.467,24€)' and motorcycle sale (€600)",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2021_etos2022/AYGENAKIS_ELEYTHERIOS_2795506_2022.pdf"
+    },
+    {
+     "year": "2024 (χρήση 2023)",
+     "fact": "€580,000.00 under 'ΠΟΣΑ ΑΠΟ ΔΙΑΘΕΣΗ ΠΕΡΙΟΥΣΙΑΚΩΝ ΣΤΟΙΧΕΙΩΝ, ΔΑΝΕΙΑ, ΔΩΡΕΕΣ, ΚΛΗΡΟΝΟΜΙΕΣ…' (no remark in the income table); salaried income €34,884.17",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2023_etos2024/AYGENAKIS_ELEYTHERIOS_4303653_2024e.pdf"
+    },
+    {
+     "year": "2025 (χρήση 2024)",
+     "fact": "€316,632.64 under the same disposal/gifts category; salaried income €39,767.78; a €100,000 term deposit annotated 'ΔΩΡΕΑ= 80.000,00, ΠΩΛΗΣΗ ΠΕΡΙΟΥΣΙΑΚΟΥ ΣΤΟΙΧΕΙΟΥ= 20.000,00' (cash gift from a parent)",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/AYGENAKIS_ELEYTHERIOS_4868940_2025e.pdf"
+    }
+   ],
+   "reported_changes": [
+    {
+     "period": "2023",
+     "change": "€580,000 inflow in the 2024 declaration; S. Kasselakis filed a complaint with the European Public Prosecutor alleging 'unexplained income' of over €1.2m and linked it to the OPEKEPE case",
+     "explanation_given": "Avgenakis's extrajudicial notice: the €580,000 came from selling a former political office in Heraklion, declared to the tax authority and in the declaration, with proceeds used to repay loans; most of his real estate came by inheritance or parental gift",
+     "source": "https://www.reader.gr/politiki/exodiko-aygenaki-se-kasselaki-gia-pothen-eshes-den-einai-neos-ploytos-poylise-akinito/616945",
+     "tier": "L3"
+    },
+    {
+     "period": "2023",
+     "change": "Documento questioned the sale: it says the buyer was a company with zero turnover and that the original declaration did not show the sale (later visible in an amended E9 dated Nov 2023)",
+     "explanation_given": "Avgenakis called the claims false and defamatory (per iefimerida/reader coverage)",
+     "source": "https://www.documentonews.gr/article/to-paratypo-pothen-esches-avgenaki/",
+     "tier": "L3"
+    },
+    {
+     "period": "2024",
+     "change": "Total income €359,488.39, of which €316,632.64 from asset disposal/gifts; sale of a 66,526.05 m² pasture in Rethymno for €236,632.64; deposits €277,904.64 (from €38,958.80); €80,000 gift from parent; debt €327,205.06 to Pancretan Bank",
+     "explanation_given": "New declaration also corrects the earlier one, where the €580,000 sale had no matching change in property holdings; no statement from him reported",
+     "source": "https://www.documentonews.gr/article/pothen-esches-avgenaki-polisi-voskotopou-236-000-evro-kai-diorthosi-tis-gkafas-tou-misou-ekat/",
+     "tier": "L3"
+    }
+   ],
+   "notes": "Outcome of the EPPO complaint or of any Audit Committee check: not found. Documento's reading is partisan-leaning press, so treat it as a claim."
+  },
+  {
+   "name": "Costas (Konstantinos) Skrekas",
+   "offices_2019_2026": "Deputy Minister 08/07/2019 to 04/01/2021; Minister from 04-05/01/2021 (no end date shown); MP since 2012 (per declarations)",
+   "declared_facts": [
+    {
+     "year": "2024 (χρήση 2023)",
+     "fact": "Salaried income €34,538.13; tax-exempt €30,737.39; dividends/interest €3.11",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2023_etos2024/SKREKAS_KONSTANTINOS_3591241_2024e.pdf"
+    },
+    {
+     "year": "2025 (χρήση 2024)",
+     "fact": "Capital-gains income ('ΕΙΣΟΔΗΜΑ ΑΠΟ ΥΠΕΡΑΞΙΑ ΜΕΤΑΒΙΒΑΣΗΣ ΚΕΦΑΛΑΙΟΥ') €90,552.00; €110,880.00 under 'ΠΟΣΑ ΑΠΟ ΔΙΑΘΕΣΗ ΠΕΡΙΟΥΣΙΑΚΩΝ ΣΤΟΙΧΕΙΩΝ, ΔΑΝΕΙΑ, ΔΩΡΕΕΣ, ΚΛΗΡΟΝΟΜΙΕΣ…'; salaried €36,489.24; tax-exempt €43,022.34 (no remark explaining the disposal in the income table)",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/SKREKAS_KONSTANTINOS_4608587_2025e.pdf"
+    }
+   ],
+   "reported_changes": [],
+   "notes": "No press analysis of his declarations was found (searches done in Greek). The 2025 capital-gains/disposal entries are unexplained in the income table. The asset tables would need parsing to identify what was sold."
+  },
+  {
+   "name": "Christos Triantopoulos",
+   "offices_2019_2026": "General Secretary from 08/08/2019; Deputy Minister from 12/08/2021; MP from 27/05/2023 (per declarations)",
+   "declared_facts": [
+    {
+     "year": "2022 (χρήση 2021)",
+     "fact": "Salaried income €46,664.29; tax-exempt €41,000.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2021_etos2022/TRIANTOPOYLOS_CHRISTOS_2720657_2022.pdf"
+    },
+    {
+     "year": "2023 (χρήση 2022)",
+     "fact": "Salaried income €56,252.92; tax-exempt €41,700.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2022_etos2023/TRIANTOPOYLOS_CHRISTOS_3974554_2023e.pdf"
+    },
+    {
+     "year": "2025 (χρήση 2024)",
+     "fact": "Salaried income €34,501.44; dividends/interest €9.11; no asset-disposal or inheritance entries in the income table",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/TRIANTOPOYLOS_CHRISTOS_4760685_2025e.pdf"
+    }
+   ],
+   "reported_changes": [],
+   "notes": "No published analysis found. A Vouliwatch profile exists (pothenesxes.vouliwatch.gr/triantopoulos-hristos?year=2021); a search snippet showed 2021 income about €46,664 and small deposits. The income tables show no large one-off inflows for 2021-2024."
+  },
+  {
+   "name": "Kostas A. (Achilleas) Karamanlis",
+   "offices_2019_2026": "Minister (Infrastructure & Transport) 08/07/2019 to 01/03/2023; MP since 2015 (per declarations). Not to be confused with another MP Konstantinos Karamanlis (father Alexandros), who has separate PDFs.",
+   "declared_facts": [
+    {
+     "year": "2022 (χρήση 2021)",
+     "fact": "Dividends/interest €99,070.14, remark: €99,036.17 'ΠΡΟΕΡΧΕΤΑΙ ΑΠΟ ΜΕΡΙΣΜΑ ΤΗΣ ΝΑΥΤΙΛΙΑΚΗΣ ΕΤΑΙΡΕΙΑΣ ΜΑΙΝΑΛΟΝ ΕΙΔΙΚΗ ΝΑΥΤΙΚΗ ΕΠΙΧΕΙΡΗΣΗ…'; €9,000 from car sale",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2021_etos2022/KARAMANLIS_KONST_2719433_2022.pdf"
+    },
+    {
+     "year": "2023 (χρήση 2022)",
+     "fact": "Dividends/interest €301,805.48; salaried €34,677.42",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2022_etos2023/KARAMANLIS_KONSTANTINOS_3402854_2023e.pdf"
+    },
+    {
+     "year": "2024 (χρήση 2023)",
+     "fact": "Dividends/interest €142,613.92; salaried €30,067.67",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2023_etos2024/KARAMANLIS_KONSTANTINOS_3635185_2024e.pdf"
+    },
+    {
+     "year": "2025 (χρήση 2024)",
+     "fact": "Dividends/interest €288,833.59; salaried €35,016.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/KARAMANLIS_KONSTANTINOS_4455706_2025e.pdf"
+    }
+   ],
+   "reported_changes": [
+    {
+     "period": "2021",
+     "change": "Bought bonds worth €150,000",
+     "explanation_given": "None reported",
+     "source": "https://www.cnn.gr/politiki/story/390346/vouli-apanthisma-apo-ta-pothen-esxes-oi-ploysioi-apo-klironomies-agorapolisies-kai-proikes",
+     "tier": "L3"
+    },
+    {
+     "period": "2023",
+     "change": "Income €203,134.26; deposits €941,398.82; 23 properties; stakes in three shipping companies (ΠΥΛΟΣ Ι, ΑΥΡΑ, ΜΑΙΝΑΛΟΝ) and ΑΡΓΟΛΙΣ Α.Ε.",
+     "explanation_given": "None reported",
+     "source": "https://www.documentonews.gr/article/pothen-esches-karamanli-katatheseis-900-000-evro-23-akinita-kai-symmetoches-se-3-naftiliakes/",
+     "tier": "L3"
+    },
+    {
+     "period": "2024",
+     "change": "Income €350,301.13 (dividends €288,833.59), up from €203,134.26; deposits €828,687.99, down from €941,398.82",
+     "explanation_given": "None for the change; the article notes an inherited share of a house in Serres (holographic will of his uncle, former President K. Karamanlis)",
+     "source": "https://eretikos.gr/oikonomia/pothen-esches-karamanli-828-000-katatheseis-350-000-eisodima-23-akinita/718898/",
+     "tier": "L3"
+    }
+   ],
+   "notes": "His income is dominated by shipping-company dividends, which he declares year by year. Dividends are income from existing holdings and do not by themselves show new wealth."
+  },
+  {
+   "name": "Adonis (Spyridon-Adonis) Georgiadis",
+   "offices_2019_2026": "Minister since 09/07/2019; MP since 2007 (per declarations)",
+   "declared_facts": [
+    {
+     "year": "2024 (χρήση 2023)",
+     "fact": "Salaried €34,307.10; 'ΑΛΛΗ ΠΕΡΙΠΤΩΣΗ' €27,161.99; dividends/interest €7.03; property €660.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2023_etos2024/GEORGIADIS_SPYRIDON_ADONIS_3883834_2024e.pdf"
+    },
+    {
+     "year": "2025 (χρήση 2024)",
+     "fact": "Salaried €36,489.24; 'ΑΛΛΗ ΠΕΡΙΠΤΩΣΗ' €32,732.40; dividends/interest €56,048.04; property €660.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/GEORGIADIS_SPYRIDON_ADONIS_4673363_2025e.pdf"
+    }
+   ],
+   "reported_changes": [
+    {
+     "period": "2024",
+     "change": "Income €125,929.68, up from €62,136.12 (dividends €56,048.04 the largest new item); loans outstanding €482,858.12 (four loans); deposits €21,023.92, down from €38,767.63; 14 properties; holding in ΕΛΛΗΝΙΚΗ ΑΓΩΓΗ ΕΠΕ",
+     "explanation_given": "None reported",
+     "source": "https://www.documentonews.gr/article/pothen-esches-georgiadi-chrosta-miso-ekat-evro-diplasiastikan-ta-eisodimata-tou/",
+     "tier": "L3"
+    }
+   ],
+   "notes": "Other outlets (iatronet, newsbomb) report the same €482,858 loans and 14 properties; some count five loans."
+  },
+  {
+   "name": "Grigoris Dimitriadis",
+   "offices_2019_2026": "Not an MP; former senior appointee in the Prime Minister's office (role dates not verified in this pass)",
+   "declared_facts": [],
+   "reported_changes": [],
+   "notes": "His name does not appear in the Parliament annual indexes for 2022-2025 (checked 12 Dec 2026). Appointees such as political advisors or secretaries-general file declarations that are audited but, under Art. 32(1) ν. 5026/2023, not published (GRECO 2026 para. 8-10; CSO 2025 fn. 184). A search snippet suggested a regional outlet (patrisnews) mentioned him in coverage of the 2025 declarations. This was not verified and may be a false match. No official declaration figures are available."
+  },
+  {
+   "name": "Kostas Bakoyannis",
+   "offices_2019_2026": "Mayor of Athens 01/09/2019 to 31/12/2023; municipal councillor from 01/01/2024; executive board member of a private-law legal entity 28/11/2019 to 02/03/2024 (per declarations). Not an MP; files as mayor/former mayor.",
+   "declared_facts": [
+    {
+     "year": "2022 (χρήση 2021)",
+     "fact": "Declarant: salaried €42,645.36; dividends/interest €14,967.63",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2021_etos2022/MPAKOGIANNIS_KONSTANTINOS_2728900_2022.pdf"
+    },
+    {
+     "year": "2024 (χρήση 2023)",
+     "fact": "Declarant: salaried €43,225.47; dividends/interest €13,118.65",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2023_etos2024/MPAKOGIANNIS_KONSTANTINOS_4168274_2024e.pdf"
+    },
+    {
+     "year": "2025 (χρήση 2024)",
+     "fact": "Declarant income table shows 'ΜΕΡΙΣΜΑΤΑ, ΤΟΚΟΙ, ΔΙΚΑΙΩΜΑΤΑ' €250,023.09 (no remark)",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/MPAKOGIANNIS_KONSTANTINOS_4777548_2025e.pdf"
+    }
+   ],
+   "reported_changes": [
+    {
+     "period": "2022-2023",
+     "change": "Bonds, shares and funds €470,539.64 + $32,172.85 (2024 declaration) vs €714,738.93 + $26,842.31 (2023 declaration); income about €56k in both years",
+     "explanation_given": "None reported",
+     "source": "https://www.aftodioikisi.gr/ota/dimoi/kostas-mpakogiannis-ekatontades-chiliades-eyro-se-metoches/",
+     "tier": "L3"
+    },
+    {
+     "period": "2024",
+     "change": "Income €393,477.64 and deposits €167,826.55, both declared jointly with spouse; mutual funds €726,192.16; partner in an IKE",
+     "explanation_given": "None reported",
+     "source": "https://www.aftodioikisi.gr/ota/dimoi/pothen-esches-o-proin-dimarchos-me-tis-ekatontades-chiliades-eyro-se-amoivaia-kefalaia/",
+     "tier": "L3"
+    }
+   ],
+   "notes": "The 2024 dividend/interest figure is far above earlier years. No explanation was published. It may reflect fund distributions or realised returns; that is speculative and not stated anywhere."
+  },
+  {
+   "name": "Takis (Panagiotis) Theodorikakos",
+   "offices_2019_2026": "Minister 08/07/2019 to 24/05/2023; Minister from 14/06/2024 (Development, per press); MP since 2019 (per declarations)",
+   "declared_facts": [
+    {
+     "year": "2024 (χρήση 2023)",
+     "fact": "Salaried €28,639.21 (Parliament €25,159.02 + Ministry of Citizen Protection €3,480.19); other €27,161.99; property income €2,100.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2023_etos2024/THEODORIKAKOS_PANAGIOTIS_3711230_2024e.pdf"
+    },
+    {
+     "year": "2025 (χρήση 2024)",
+     "fact": "€1,614,000.00 under 'ΠΟΣΑ ΑΠΟ ΔΙΑΘΕΣΗ ΠΕΡΙΟΥΣΙΑΚΩΝ ΣΤΟΙΧΕΙΩΝ…' with remark 'Προέρχεται από πώληση τριών ακινήτων στον Κότρωνα Δήμου Ανατολικής Μάνης Ν. Λακωνίας'; salaried €28,821.72; property income €4,200.00",
+     "source": "https://www.hellenicparliament.gr/userfiles/pothen/xrhsh2024_etos2025/THEODORIKAKOS_PANAGIOTIS_4631187_2025e.pdf"
+    }
+   ],
+   "reported_changes": [
+    {
+     "period": "2024",
+     "change": "Sold pastures/cultivated land totalling 40 stremmata in Kotronas, East Mani, for €1,614,000; also sold Greek government bonds for €200,000 (bought for €192,940) and bought other financial products for €510,000",
+     "explanation_given": "Sale of inherited/owned land, per the declaration remark; no further explanation reported",
+     "source": "https://www.protothema.gr/greece/article/1816778/metavoles-pothen-eshes/",
+     "tier": "L3"
+    },
+    {
+     "period": "2024",
+     "change": "Eurobank term deposit of €1,630,000 from the property sale; total deposits above €1.65m; Alpha Bank mortgage balance €140,156.10 (50% liability)",
+     "explanation_given": "None reported beyond the declaration",
+     "source": "https://www.documentonews.gr/article/pothen-esches-taki-theodorikakou-katatheseis-e1-650-000-ekat-apo-polisi-akiniton-trion-akiniton/",
+     "tier": "L3"
+    },
+    {
+     "period": "2024",
+     "change": "Commentary questioning why the land was declared as pasture (low tax base) given its sale value",
+     "explanation_given": "Opinion only",
+     "source": "https://www.ksipnistere.com/2026/05/%CE%B2%CE%BF%CF%83%CE%BA%CE%BF%CF%84%CE%BF%CF%80%CE%BF%CE%B9-%CF%80%CE%BF%CF%85-%CE%B1%CE%BE%CE%B9%CE%B6%CE%BF%CF%85%CE%BD-1-614-000-%CE%B5%CF%85%CF%81%CF%89-%CF%84%CE%B1-%CF%87%CF%81%CF%85%CF%83.html",
+     "tier": "L4"
+    }
+   ],
+   "notes": "In the declaration the jump is fully attributed to a property sale (a conversion of an existing asset to cash), not to new income. The 'inherited' wording above is not confirmed: the declaration only says 'πώληση τριών ακινήτων'."
+  }
+ ],
+ "published_analyses": [
+  {
+   "title": "Οι αλλαγές στα πόθεν έσχες 2025: Τι αγόρασαν, τι πούλησαν και τι κληρονόμησαν υπουργοί και βουλευτές",
+   "outlet": "Protothema",
+   "date": "2026-05-11",
+   "finding": "Year-on-year roundup of 2025 declarations (χρήση 2024): Theodorikakos land sale €1.614m, Mitsotakis T-bill sale, Kikilias, Kerameus, Tsipras, Staikouras and others. Changes are mostly property sales, inheritances and parental gifts.",
+   "url": "https://www.protothema.gr/greece/article/1816778/metavoles-pothen-eshes/"
+  },
+  {
+   "title": "Τι έδειξαν οι 3.406 δηλώσεις πόθεν έσχες: οι μεγάλες μεταβολές του 2024",
+   "outlet": "Protothema",
+   "date": "2025-09-30",
+   "finding": "Covers the 2023+2024 batch: Sarakis income about €18.44m (Novartis witness counsel fees), Voridis €134k bonds + €900k funds, Avgenakis €580k, Dendias London flat, Mitsotakis T-bills",
+   "url": "https://www.protothema.gr/politics/article/1703281/anelegtes-opos-katatethikan-apo-ti-vouli-oi-3406-diloseis-pothen-eshes-oi-megales-allages-tou-2024/"
+  },
+  {
+   "title": "Πόθεν έσχες: Ποιες αλλαγές είχαν στην περιουσιακή τους κατάσταση υπουργοί και βουλευτές",
+   "outlet": "CNN Greece",
+   "date": "2025-09-29",
+   "finding": "Changes during financial year 2023, incl. Voridis bond and fund purchases",
+   "url": "https://www.cnn.gr/politiki/story/497793/pothen-esxes-poies-allages-eixan-stin-periousiaki-tous-katastasi-ypourgoi-kai-vouleftes"
+  },
+  {
+   "title": "Πόθεν έσχες: Οι πλούσιοι, οι κληρονομιές, οι αγοραπωλησίες και οι... προίκες",
+   "outlet": "CNN Greece",
+   "date": "2023-11-06",
+   "finding": "Changes during 2021: Voridis €1.217m inheritance, K.A. Karamanlis €150k bonds",
+   "url": "https://www.cnn.gr/politiki/story/390346/vouli-apanthisma-apo-ta-pothen-esxes-oi-ploysioi-apo-klironomies-agorapolisies-kai-proikes"
+  },
+  {
+   "title": "Series of per-person articles on 2025 declarations (Georgiadis, Avgenakis, Theodorikakos, Karamanlis)",
+   "outlet": "Documento",
+   "date": "2025-09-29 / 2026-05-11",
+   "finding": "Per-person year-on-year comparisons (income, deposits, loans). Generally critical/opposition-leaning framing, with no politician responses included.",
+   "url": "https://www.documentonews.gr/article/pothen-esches-georgiadi-chrosta-miso-ekat-evro-diplasiastikan-ta-eisodimata-tou/"
+  },
+  {
+   "title": "Αίτημα παροχής πληροφοριών σχετικά με τη δημοσίευση Δηλώσεων Περιουσιακής Κατάστασης",
+   "outlet": "Vouliwatch",
+   "date": "2025-09-05",
+   "finding": "Asked the Audit Committee why the 2023/2024 declarations were unpublished despite the Art. 32 three-month rule. The declarations were posted on 29 Sep 2025.",
+   "url": "https://vouliwatch.gr/resources/file/2025/9/10/4ce09e20-b233-4e1f-bf62-cbf365caeb29.pdf"
+  },
+  {
+   "title": "Struggle for Accountability: The State of the Rule of Law in Greece (joint CSO submission incl. Vouliwatch, Reporters United, Solomon)",
+   "outlet": "GCR/HIAS/RSA/Vouliwatch et al.",
+   "date": "2025-01",
+   "finding": "Deadline extensions are routine; political advisors' declarations are unpublished; audit delays",
+   "url": "https://gcr.gr/wp-content/uploads/RoL2025_JointSubmission_CSO_Greece-3.pdf"
+  },
+  {
+   "title": "This is not the time to comment on legality: Rule of Law in Greece, Addendum",
+   "outlet": "HIAS/RSA/Vouliwatch",
+   "date": "2026-02",
+   "finding": "2025 declarations still unpublished at end Feb 2026; Art. 32(1) breached",
+   "url": "https://vouliwatch.gr/resources/file/2026/3/3/5960a023-feef-4db8-ba49-33c84db5fec4.pdf"
+  },
+  {
+   "title": "GRECO Fifth Round Evaluation Report, Greece (PTEFs)",
+   "outlet": "Council of Europe GRECO",
+   "date": "2022-03-03 (adopted 2021-12-03)",
+   "finding": "Recommendation viii: streamline/strengthen oversight. Political advisors' disclosure gaps. Split oversight bodies.",
+   "url": "https://rm.coe.int/fifth-evaluation-round-preventing-corruption-and-promoting-integrity-i/1680a5a148"
+  },
+  {
+   "title": "GRECO Fifth Round Second Compliance Report, Greece",
+   "outlet": "Council of Europe GRECO",
+   "date": "2026-05-26 (adopted 2026-03-27)",
+   "finding": "Oversight recommendation viii now implemented satisfactorily (audit rates 6-7%, e-pothen bank interconnection). Political advisors' declarations still unpublished. Greece overall not in sufficient compliance.",
+   "url": "https://rm.coe.int/grecorc5-2026-1-final-eng-2nd-compliance-report-greece-public/48802be9e1"
+  },
+  {
+   "title": "100 πόθεν έσχες αιρετών με παραλείψεις αλλά ο έλεγχος καθυστερεί (InsideStory/Vouliwatch, pre-2019 context)",
+   "outlet": "Athens Voice / InsideStory",
+   "date": "2018-09-07",
+   "finding": ">100 declarations for 2016 had omissions; published before audit; audits delayed",
+   "url": "https://www.athensvoice.gr/politics/474002_100-pothen-eshes-aireton-me-paraleipseis-alla-o-eleghos-kathysterei"
+  }
+ ],
+ "open_questions": [
+  "No systematic multi-year (2019-2026) dataset or investigative analysis of wealth jumps across all ministers/MPs was found. Coverage is per-batch press roundups. Searches for Reporters United, Solomon and Inside Story pieces from 2019-2026 returned nothing specific, and the web-search budget ran out before exhaustive checks.",
+  "Declarations for 2019-2021 (χρήσεις 2018-2020) are no longer downloadable from the Parliament site. Are there archived copies (web archives, Vouliwatch tool) to fill the series?",
+  "Outcome of Kasselakis's Sept 2025 EPPO complaint about Avgenakis, and whether the Audit Committee audited the 2024/2025 Avgenakis declarations.",
+  "What was sold behind Skrekas's 2025 capital-gains (€90,552) and disposal (€110,880) entries? This needs parsing of his asset tables.",
+  "Source of Kostas Bakoyannis's €250,023.09 dividends/interest in the 2025 declaration. No explanation has been published.",
+  "Grigoris Dimitriadis: his declarations are not public. Only the Audit Committee or Unit C of the AML Authority could confirm filing or audit status.",
+  "Audit Committee annual activity reports (linked from the committee page) may list referrals; not reviewed here.",
+  "2026 declarations (χρήση 2025): the filing window opened 3 Aug 2026. Publication date unknown; based on past practice, probably 2027.",
+  "Retention: 2022 declarations (published Nov 2023) are still online in Dec 2026, so it is unclear how the 3-year retention is counted."
+ ]
+}
