@@ -55,13 +55,16 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 #panel .x{position:sticky;top:0;float:right;z-index:2}
 #panel a{color:#7cc4ff;word-break:break-all}
 .src{font-size:12px}
-.row{padding:8px 0;border-bottom:1px solid #1a2130}
+.row{padding:8px 0;border-bottom:1px solid #1a2130;min-width:0;overflow-wrap:anywhere}
+.row > *{max-width:100%}
+#panel{overflow-x:hidden}
+#panel .gtag,#panel .tag{white-space:normal}
 .click{cursor:pointer} .click:hover{background:#ffffff08}
 .gtag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:99px;border:1px solid #5a6578;color:#aeb7c6;white-space:nowrap;font-weight:600}
 .gtag.old{border-color:#e0b34a;color:#f0c75e;background:rgba(224,179,74,.12)}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;color:#000;white-space:nowrap}
 .T1{background:var(--t1)}.T2{background:var(--t2)}.L1{background:var(--l1)}.L2{background:var(--l2)}.L3{background:var(--l3)}.L4{background:var(--l4)}
-.contra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.contra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0}
 .contra>div{background:#121a26;border-radius:8px;padding:8px;font-size:12.5px}
 .who{font-size:11px;color:var(--mute);margin-top:4px}
 .hard{background:#0f2219;border:1px solid #1f5a3d;border-radius:8px;padding:8px;font-size:12.5px}
@@ -75,7 +78,7 @@ ol{margin:6px 0;padding-left:20px}
 #intro .box{max-width:700px;padding:24px 28px;max-height:92vh;overflow:auto}
 #intro h1{margin:0 0 6px;font-size:28px}
 #intro p,#intro li{color:#c5ccd6}
-.tiers{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:10px 0;font-size:13px;align-items:start}
+.tiers{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;margin:10px 0;font-size:13px;align-items:start}
 body{--pw:0px}
 #time{right:calc(14px + var(--pw))!important}
 @media (min-width:701px){#top{right:calc(14px + var(--pw))}}
@@ -94,9 +97,9 @@ body.po #now{display:none}
 .ph{float:left;width:84px;height:84px;object-fit:cover;border-radius:10px;margin:0 12px 6px 0}
 #panel{font-size:14.5px;line-height:1.55}
 .hero{width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin:6px 0}
-.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
-.glance div{background:#121a26;border-radius:8px;padding:6px 8px;font-size:11px;color:var(--mute)}
-.glance b{display:block;font-size:17px;color:var(--ink)}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;margin:10px 0}
+.glance div{background:#121a26;border-radius:8px;padding:6px 8px;font-size:11px;color:var(--mute);min-width:0;overflow-wrap:anywhere}
+.glance b{display:block;font-size:clamp(13px,1.5vw,17px);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lead{font-size:15px;margin:10px 0}
 .bars{display:grid;gap:5px;margin:4px 0 8px}
 .br{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12.5px}
@@ -123,7 +126,7 @@ details.sec summary::-webkit-details-marker{display:none}
 @media (max-width:1100px){#title small{display:none}#title{font-size:15px;padding:8px 10px}#top button{padding:6px 8px;font-size:11.5px}}
 @media (max-width:900px){#legend.open{width:auto;right:14px}#search{width:130px}}
 @media (max-width:700px){
-  #top{left:8px;right:8px;top:8px;gap:6px}#title{display:none}#search{flex:1 1 100%;width:auto;font-size:16px;order:-1}
+  #top{left:8px;right:8px;top:8px;gap:6px}#title{display:none}#search{flex:1 1 100%;width:auto;font-size:16px;order:-1}#top .spacer{display:none}#top>button,#top>.btn{flex:1 1 auto}
   #top button{padding:8px 9px;font-size:12px}#bPothen,#bSpin{display:none}
   #focus{top:auto;bottom:86px;left:8px;right:8px;transform:none;max-width:none;padding:8px 10px}
   #focus .fh{display:none}#focus b{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -592,6 +595,15 @@ cv.addEventListener('wheel', e => { e.preventDefault(); goal.dist = Math.max(250
 cv.addEventListener('dblclick', e => { const n = pick(e.clientX, e.clientY); if (n) flyTo(n); });
 function flyTo(n){ goal.tx=n.x; goal.ty=n.y; goal.tz=n.z; goal.dist = n.type==='case'? 900 : 650; }
 const tip = document.getElementById('hover');
+// Why is this person in this case? The researched reason first; failing that, the events in the case that name them; failing that, their role then.
+function whyOf(p, ci){
+  if (p && p.relation && p.relation.trim()) return esc(p.relation);
+  const name = p?.name || p?.full || '';
+  const ev = events.filter(e => e._c===ci && (e.persons||[]).some(n=>personKey(n)===personKey(name))).sort((a,b)=>a._t-b._t);
+  if (ev.length) return 'Κατονομάζεται ' + (ev.length>1?`σε ${ev.length} γεγονότα της υπόθεσης, π.χ. `:'στο γεγονός ') + ev.slice(0,2).map(e=>`«${esc(e.title)}» (${fmt(e.date)})`).join(' και ') + '.';
+  if (p?.role_at_time) return `Εμφανίζεται στις πηγές της υπόθεσης με την ιδιότητα: ${esc(p.role_at_time)}.`;
+  return 'Αναφέρεται στις πηγές της υπόθεσης.';
+}
 function photoOf(name){ const k = personKey(name); return (IMG.person_images||[]).find(i => personKey(i.name)===k && safeUrl(i.url)); }
 // Why does a relation matter here? Show the cases where the other person appears, and which are shared.
 function relWhy(n, o){
@@ -601,7 +613,7 @@ function relWhy(n, o){
   let h = '<div style="margin:4px 0 2px;font-size:12.5px"><b>Γιατί εμφανίζεται εδώ:</b> ';
   if (shared.length) h += `και οι δύο εμφανίζονται στην υπόθεση ${shared.map(lnk).join(' ')}. `;
   if (other.length) h += `${esc(o.full)} εμφανίζεται ${shared.length?'επίσης ':''}στην υπόθεση ${other.map(lnk).join(' ')}. `;
-  if (!theirs.length) h += `${esc(o.full)} δεν εμφανίζεται σε υπόθεση· είναι πληροφορία πλαισίου. `;
+  if (!theirs.length) h += `Η σχέση μπαίνει ως πλαίσιο, για να φαίνεται ποιος ελέγχει ή συνδέεται με τι. ${esc(o.full)} δεν συνδέεται με καμία από τις υποθέσεις του χάρτη. `;
   return h + '<span class="muted">Η σχέση από μόνη της δεν σημαίνει κάτι μεμπτό.</span></div>';
 }
 function relRows(n){ const rs = edges.filter(e=>e.status==='rel' && (e.a===n||e.b===n)); if (!rs.length) return '';
@@ -836,7 +848,7 @@ function caseHTML(ci){
   const L = a => (a||[]).length;
   const img = (c.images||[]).find(i=>safeUrl(i.url));
   const pRow = p=>{const pn=byKey.get(personKey(p.name)); const ph = photoOf(p.name); const lr = LROLE[linkRole(p, c)];
-    return `<div class="row click prow" data-node="${pn?.id||''}" style="border-left:3px solid ${lr.col};padding-left:8px">${ph?`<img src="${esc(imgSrc(ph.url))}" alt="" onerror="this.remove()">`:`<span class="pav" style="background:${GROUPS[pn?.group]?.col||'#556'}">${esc((p.name||'?')[0])}</span>`}<div><b>${esc(p.name)}</b><br><span class="muted">${esc(p.role_at_time)}</span><div style="margin-top:3px"><span class="muted">Γιατί είναι εδώ:</span> ${esc(p.relation||'—')}</div></div></div>`};
+    return `<div class="row click prow" data-node="${pn?.id||''}" style="border-left:3px solid ${lr.col};padding-left:8px">${ph?`<img src="${esc(imgSrc(ph.url))}" alt="" onerror="this.remove()">`:`<span class="pav" style="background:${GROUPS[pn?.group]?.col||'#556'}">${esc((p.name||'?')[0])}</span>`}<div><b>${esc(p.name)}</b><br><span class="muted">${esc(p.role_at_time)}</span><div style="margin-top:3px"><span class="muted">Γιατί είναι εδώ:</span> ${whyOf(p, ci)}</div></div></div>`};
   const pg = {}; (c.persons||[]).forEach(p => { const k = linkRole(p, c); (pg[k] = pg[k]||[]).push(p); });
   const ppl = (c.persons||[]).length ? `<p class="muted" style="font-size:12.5px;margin:2px 0 8px">Ο λόγος γράφεται κάτω από κάθε όνομα. Νομική εμπλοκή έχουν μόνο όσοι είναι στις ομάδες «Κατηγορείται» ή «Καταδικάστηκε». Το «Υπό έρευνα» σημαίνει ότι γίνεται έρευνα ή ζητήθηκε άρση ασυλίας, χωρίς να έχει ασκηθεί κατηγορία.</p>`
     + Object.keys(pg).sort((a,b)=>LROLE[a].o-LROLE[b].o).map(k=>`<div style="margin:10px 0 4px;font-weight:700;color:${LROLE[k].col}">● ${esc(LROLE[k].n)} <span class="muted">(${pg[k].length})</span></div>` + pg[k].map(pRow).join('')).join('') : '';
@@ -870,7 +882,7 @@ function personHTML(p){
   const ph = photoOf(p.full);
   return `<div style="overflow:hidden">${ph?`<img class="ph" src="${esc(imgSrc(ph.url))}" alt="" onerror="this.remove()">`:''}<div class="muted">${esc(GROUPS[p.group].n)}</div><h2>${esc(p.full)}</h2>
   <div class="muted">${p.roles.map(esc).join('<br>')}</div>${ph?`<div class="muted" style="font-size:10.5px;clear:both">Φωτ.: ${esc(ph.license)} · ${esc(ph.author||'')}</div>`:''}</div>
-  ${sec('Υποθέσεις όπου εμφανίζεται', p.cases.size, [...p.cases.keys()].map(ci=>{ const lk = caseLink(p, ci), lr = LROLE[linkRole(lk, cases[ci])]; return `<div class="row click" data-node="c${ci}" style="border-left:3px solid ${lr.col};padding-left:8px"><b>${esc(cases[ci].title)}</b><br><span style="color:${lr.col};font-weight:700">● ${esc(lr.n)}</span>${lk?.relation?`<div><span class="muted">Γιατί είναι εδώ:</span> ${esc(lk.relation)}</div>`:''}</div>`; }).join(''), true)}
+  ${sec('Υποθέσεις όπου εμφανίζεται', p.cases.size, [...p.cases.keys()].map(ci=>{ const lk = caseLink(p, ci), lr = LROLE[linkRole(lk, cases[ci])]; return `<div class="row click" data-node="c${ci}" style="border-left:3px solid ${lr.col};padding-left:8px"><b>${esc(cases[ci].title)}</b><br><span style="color:${lr.col};font-weight:700">● ${esc(lr.n)}</span><div><span class="muted">Γιατί είναι εδώ:</span> ${whyOf(lk || {name:p.full}, ci)}</div></div>`; }).join(''), true)}
   ${sec('Σχέσεις', edges.filter(e=>e.status==='rel'&&(e.a===p||e.b===p)).length, relRows(p).replace(/^<h3>.*?<\/h3>/,''), true)}
   ${po?sec('Πόθεν έσχες', null, pothenPersonHTML(po).replace(/^<h3>.*?<\/h3>/,'')):''}
   ${sec('Γεγονότα όπου κατονομάζεται', ev.length, ev.map(evRow).join(''))}
@@ -984,7 +996,7 @@ renderFocus();
 (function(){ const top = document.getElementById('top'), f = document.getElementById('focus');
   const place = () => { if (innerWidth > 700) { const b = [...top.children].filter(c=>c.offsetParent).reduce((m,c)=>Math.max(m, c.getBoundingClientRect().bottom), 0); f.style.top = Math.round(b + 8) + 'px'; legend.style.top = Math.round(b + 8) + 'px'; } else { f.style.top = ''; legend.style.top = ''; } };
   const ro = new ResizeObserver(() => { place(); fitIso(); }); ro.observe(top); ro.observe(f); addEventListener('resize', () => { place(); fitIso(); }); place(); })();
-window.__web = {nodes, edges, cases, isolate, unisolate};
+window.__web = {nodes, edges, cases, isolate, unisolate, select};
 requestAnimationFrame(draw);
 })();
 </script>
