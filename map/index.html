@@ -574,6 +574,7 @@ function draw(){
   // labels last, most important first; a label that would overlap one already drawn is skipped (hover shows it)
   labelHits = [];
   labs.forEach(L => { if (L.n._lshow) L.pri += 5e4; }); labs.sort((a,b)=>b.pri-a.pri); const placed = []; const drawn = new Set();
+  if (typeof tourCap !== 'undefined' && tourCap.classList.contains('show')) { if (innerWidth > 700 && tourCap._w && tourCap._x != null) placed.push([tourCap._x-4, tourCap._y-4, tourCap._x+tourCap._w+4, tourCap._y+tourCap._h+4]); else if (!(frameN % 15)) tourCap._r = tourCap.getBoundingClientRect(); const r = tourCap._r; if (innerWidth <= 700 && r) placed.push([r.left-4, r.top-4, r.right+4, r.bottom+4]); }   // names never hide under the tour card
   const hit = (x0,y0,x1,y1) => placed.some(q => x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1]);
   g.lineWidth = 4; g.strokeStyle = '#06080c'; g.lineJoin='round';
   for (const n of nodes) if (n._la && !labs.some(L=>L.n===n)) { n._la = 0; n._lshow = false; }
@@ -845,11 +846,30 @@ strip.addEventListener('pointerup', () => stripDrag = false);
 let playing = false; const bPlay = document.getElementById('bPlay'), bSpeed = document.getElementById('bSpeed'), tourCap = document.getElementById('tourCap');
 // Tour stops: consecutive events of the same case within ~2 months become one stop, so a busy case is told once, not 100 times.
 const TIER_RANK = {T1:0, T2:1, L1:2, L2:3, L3:4, L4:5};
-const tourEv = (() => { const ev = events.filter(e => isFinite(e._t) && e._t >= T_MIN && e._c!=null).sort((a,b)=>a._t-b._t), out = [];
-  for (const e of ev) { const last = out[out.length-1];
-    if (last && +last.c === +e._c && e._t - last.evs[last.evs.length-1]._t < 62*864e5) last.evs.push(e); else out.push({c:+e._c, evs:[e]}); }
-  out.forEach(st => st.lead = [...st.evs].sort((a,b)=>(TIER_RANK[a._tier]??9)-(TIER_RANK[b._tier]??9) || (b.persons||[]).length-(a.persons||[]).length)[0]);
-  return out; })();   // the web starts in 2019; older background events stay in each case's own timeline
+// The tour visits the cases, not every event: one stop per case, at the moment it becomes part of the 2019+ story,
+// plus 1–2 key moments for the heaviest ones. Weight comes from the evidence: accused/convicted people, court rulings,
+// official probes, documents, money and size; statements and plain reports count least.
+const TW = {T1:3, T2:5, L1:4, L2:1, L3:1, L4:0};
+const caseWeight = ci => { const c = cases[ci], ev = events.filter(e => +e._c===ci && e._t >= T_MIN);
+  const acc = (c.persons||[]).filter(p => /κατηγορ|καταδικ/i.test(p.legal_status||'')).length;
+  const money = Math.max(0, ...ev.map(e => +e.amount_eur || 0));
+  // lives lost weigh most; a big pile of events alone does not make a scandal (capped)
+  const txt = `${c.title} ${c.summary||''}`; let dead = 0;
+  for (const m of txt.matchAll(/(\d{2,4})\s*(?:νεκρ|θύματ|σορο|άνθρωποι (?:σκοτώθηκαν|έχασαν)|αγνοούμεν)/g)) dead = Math.max(dead, Math.min(3000, +m[1]));
+  if (/εκατοντάδες αγνοο/.test(txt)) dead = Math.max(dead, 500);   // Pylos: 82 bodies, hundreds missing
+  const stats = /^Στατιστικά|Εκθέσεις|αξιολογήσεις/i.test(c.title) ? .5 : 1;
+  return stats * (Math.min(60, ev.reduce((s,e)=>s + (TW[e._tier]??1), 0)) + acc*6 + Math.min(20, (c.persons||[]).length) + (money ? Math.log10(money)*2 : 0) + (dead ? 18*Math.log10(dead+1) : 0)); };
+const evScore = e => (TW[e._tier]??1)*3 + (e.persons||[]).length + (+e.amount_eur>0 ? 3 : 0);
+const tourEv = (() => { const out = []; const W = cases.map((c,ci) => caseWeight(ci)), sorted = [...W].sort((a,b)=>b-a);
+  const big = sorted[Math.min(9, sorted.length-1)], mid = sorted[Math.min(24, sorted.length-1)];
+  cases.forEach((c, ci) => { const ev = events.filter(e => +e._c===ci && isFinite(e._t) && e._t >= T_MIN).sort((a,b)=>a._t-b._t); if (!ev.length) return;
+    const w = W[ci], rank = w >= big ? 2 : w >= mid ? 1 : 0;
+    const start = ev.find(e => TW[e._tier] >= 3) || ev[0];
+    out.push({c:ci, evs:[start], lead:start, intro:true, rank, w});
+    const rest = ev.filter(e => e !== start && e._t > start._t + 30*864e5).sort((a,b)=>evScore(b)-evScore(a));
+    const picks = []; for (const e of rest) { if (picks.length >= rank) break; if (picks.every(p => Math.abs(p._t - e._t) > 120*864e5)) picks.push(e); }
+    picks.forEach(e => out.push({c:ci, evs:[e], lead:e, intro:false, rank, w})); });
+  return out.sort((a,b)=>a.lead._t-b.lead._t); })();
 let tourDur = 4000, tourI = 0, tourNext = 0, cutGoal = T_MIN, tourSpeed = 1, tourCase = -1; const tourSeen = new Set();
 const TOUR_MS = () => tourDur / tourSpeed;   // set per stop from its word count
 function setPlayBtn(){ bPlay.querySelector('.pi').textContent = playing ? '❚❚' : '▶'; bPlay.querySelector('.pl').textContent = playing ? ' Παύση' : (tourI>0 && tourI<tourEv.length ? ' Συνέχεια' : ' Αναπαραγωγή'); bSpeed.style.display = (playing || (tourI>0 && tourI<tourEv.length)) ? '' : 'none'; }
@@ -872,7 +892,7 @@ function tourStop(st){
   const e = st.lead, last = st.evs[st.evs.length-1], ci = st.c, c = cases[ci];
   cutGoal = last._t; const cn = caseNodes.find(x => x.ci===ci);
   if (cn) { const newCase = ci !== tourCase; tourCase = ci;
-    if (newCase) { goal.dist = Math.max(goal.dist, 1500); setTimeout(() => { if (playing && tourCase===ci) { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist = innerWidth<=700 ? 1100 : 850; } }, 700/tourSpeed); }
+    if (newCase) { goal.dist = Math.max(goal.dist, 1500); setTimeout(() => { if (playing && tourCase===ci) { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist = (innerWidth<=700 ? 1100 : 850) * (st.rank===2 ? .8 : 1); } }, 700/tourSpeed); }
     else { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist *= 1.18; setTimeout(() => { if (playing) goal.dist /= 1.18; }, 900/tourSpeed); goal.yaw += 0.12; } }
   // light up who these events name, and any other case those people also appear in
   tourP = [...new Set(st.evs.flatMap(x => (x.persons||[]).map(n => byKey.get(personKey(n)))).filter(Boolean))];
@@ -884,11 +904,13 @@ function tourStop(st){
   // what the case is (first time we visit it) and what this moment means
   const first = !tourSeen.has(ci); tourSeen.add(ci);
   // one short phrase only: people read ~3 words a second while the picture moves
-  const line3 = first ? `<div class="ab">${esc(gist(c.summary, 95))}</div>` : lk ? `<div class="cs" style="color:#a0c4ff">🔗 ${esc(lk[0].label)} · και στην υπόθεση «${esc(ttl(lk[1]))}»</div>` : '';
-  tourCap.innerHTML = `<div class="cs" style="margin:0 0 3px">◆ <b style="color:var(--ink)">${esc(ttl(cn))}</b>${first?' · <span style="color:#ffd166">νέα υπόθεση</span>':''} · ${fmt(e.date)}</div>`
-    + `<div style="font-weight:700;font-size:14.5px;line-height:1.35">${esc(e.title)}</div>` + line3
-    + `<div class="hint">πάτα για λεπτομέρειες${st.evs.length>1?` · ${st.evs.length} γεγονότα εδώ`:''} · ${tourI+1}/${tourEv.length}</div>`;
-  tourDur = Math.max(4000, 1200 + tourCap.innerText.replace(/πάτα για λεπτομέρειες.*$/s,'').split(/\s+/).length * 330);
+  const big = st.rank===2 ? ' <span style="color:#ff6b6b">· μεγάλη υπόθεση</span>' : '';
+  const head = `<div class="cs" style="margin:0 0 3px">${fmt(e.date)}${String(e.date).length > 4 ? govTag(e.date) : ''}</div>`;
+  const body = st.intro
+    ? `<div style="font-weight:800;font-size:15px;line-height:1.3">◆ ${esc(ttl(cn))}${big}</div><div class="ab">${esc(gist(c.summary, 95))}</div>`
+    : `<div class="cs">◆ ${esc(ttl(cn))}${big} · κρίσιμη στιγμή</div><div style="font-weight:700;font-size:14.5px;line-height:1.35;margin-top:2px">${esc(e.title)}</div>${lk ? `<div class="cs" style="color:#a0c4ff">🔗 ${esc(lk[0].label)} · και στην υπόθεση «${esc(ttl(lk[1]))}»</div>` : ''}`;
+  tourCap.innerHTML = head + body + `<div class="hint">πάτα για λεπτομέρειες · ${tourI+1}/${tourEv.length}</div>`;
+  tourDur = Math.max(4000, 1200 + tourCap.innerText.replace(/πάτα για λεπτομέρειες.*$/s,'').split(/\s+/).length * 330) * (st.rank===2 ? 1.35 : st.rank===1 ? 1.15 : 1);
   tourCap.dataset.ev = events.indexOf(e); tourCap.classList.remove('show'); void tourCap.offsetWidth; tourCap.classList.add('show'); tourCap._w = tourCap._h = 0; FA = null; placeCap();
 }
 tourCap.onclick = () => { pauseTour(); open(eventHTML(+tourCap.dataset.ev)); };
@@ -1099,7 +1121,7 @@ renderFocus();
 (function(){ const top = document.getElementById('top'), f = document.getElementById('focus');
   const place = () => { if (innerWidth > 700) { const b = [...top.children].filter(c=>c.offsetParent).reduce((m,c)=>Math.max(m, c.getBoundingClientRect().bottom), 0); f.style.top = Math.round(b + 8) + 'px'; legend.style.top = Math.round(b + 8) + 'px'; } else { f.style.top = ''; legend.style.top = ''; } };
   const ro = new ResizeObserver(() => { place(); fitIso(); }); ro.observe(top); ro.observe(f); addEventListener('resize', () => { place(); fitIso(); }); place(); })();
-window.__web = {nodes, edges, cases, events, isolate, unisolate, select};
+window.__web = {tourPreview: i => { tourI = i; tourStop(tourEv[i]); }, tourEv, nodes, edges, cases, events, isolate, unisolate, select};
 requestAnimationFrame(draw);
 })();
 </script>
