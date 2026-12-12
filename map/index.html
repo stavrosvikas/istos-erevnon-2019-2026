@@ -571,7 +571,7 @@ function hoverTip(n, x, y){
   else if (n.type==='case') { const c = cases[n.ci]; h = `<b>${esc(c.title)}</b><br><span class="muted">${esc(CATS[n.cat].n)} · ${n.nev} γεγονότα · ${n.deg} πρόσωπα · ${(c.contradictions||[]).length} αντιφάσεις</span>`; }
   else if (iso && iso.type==='case' && caseLink(n, iso.ci)) { const lk = caseLink(n, iso.ci), lr = LROLE[linkRole(lk, cases[iso.ci])];
     h = (photoOf(n.full)?`<img src="${esc(imgSrc(photoOf(n.full).url))}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;float:left;margin:0 8px 4px 0">`:'') + `<b>${esc(n.full)}</b><br><span class="muted">${esc(lk.role_at_time||'')}</span><br><span style="color:${lr.col};font-weight:700">● ${esc(lr.n)}</span><div style="clear:both;margin-top:4px"><b>Γιατί είναι εδώ:</b> ${esc(lk.relation||'—')}</div>`; }
-  else h = (photoOf(n.full)?`<img src="${esc(photoOf(n.full).url)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;float:left;margin:0 8px 4px 0">`:'') + `<b>${esc(n.full)}</b><br><span class="muted">${esc(n.roles[0]||GROUPS[n.group].n)}</span><br>${edges.filter(e=>e.status==='rel'&&(e.a===n||e.b===n)).slice(0,5).map(e=>{const o=e.a===n?e.b:e.a; return `<span style="color:${RTYPES[e.rtype]?.col||'#a0c4ff'}">┅</span> ${esc(RTYPES[e.rtype]?.n||e.rtype)}: ${esc(o.full)}`}).join('<br>')}${edges.some(e=>e.status==='rel'&&(e.a===n||e.b===n))?'<br>':''}${[...n.cases.entries()].map(([ci,v])=>`<span style="color:${STATUS[v.status]?.col}">●</span> ${esc(shortTitle(cases[ci].title))} <span class="muted">(${esc(STATUS[v.status]?.n||v.status)})</span>`).join('<br>')}`;
+  else h = (photoOf(n.full)?`<img src="${esc(photoOf(n.full).url)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;float:left;margin:0 8px 4px 0">`:'') + `<b>${esc(n.full)}</b><br><span class="muted">${esc(n.roles[0]||GROUPS[n.group].n)}</span><br>${edges.filter(e=>e.status==='rel'&&(e.a===n||e.b===n)).slice(0,5).map(e=>{const o=e.a===n?e.b:e.a; return `<span style="color:${RTYPES[e.rtype]?.col||'#a0c4ff'}">┅</span> ${esc(RTYPES[e.rtype]?.n||e.rtype)}: ${esc(o.full)}`}).join('<br>')}${edges.some(e=>e.status==='rel'&&(e.a===n||e.b===n))?'<br>':''}${[...n.cases.keys()].map(ci=>{ const lr = LROLE[linkRole(caseLink(n, ci), cases[ci])]; return `<span style="color:${lr.col}">●</span> ${esc(shortTitle(cases[ci].title))} <span class="muted">(${esc(lr.n)})</span>`; }).join('<br>')}`;
   tip.innerHTML = h + `<div class="muted" style="margin-top:4px;font-size:11px">κλικ για λεπτομέρειες · διπλό κλικ για να πας κοντά</div>`;
   tip.style.display='block'; tip.style.left = Math.min(x+16, innerWidth-320)+'px'; tip.style.top = Math.min(y+16, innerHeight-160)+'px';
 }
@@ -739,7 +739,24 @@ function hubHTML(){
   <p>Τα πρόσωπα της κυβέρνησης και της ΝΔ που εμφανίζονται στις υποθέσεις του χάρτη, ταξινομημένα κατά αριθμό υποθέσεων. Η εμφάνιση δεν σημαίνει ενοχή· δες την ιδιότητα σε κάθε υπόθεση.</p>
   <h3>Πρόσωπα (${gov.length})</h3>${gov.map(p=>`<div class="row click" data-node="${p.id}"><b>${esc(p.full)}</b> <span class="muted">· ${p.cases.size} υπόθ.</span><br><span class="muted">${esc(p.roles[0]||'')}</span></div>`).join('')}`;
 }
-const sec = (title, count, body, openIt) => body ? `<details class="sec"${openIt?' open':''}><summary>${title}${count!=null?` <span class="cnt">${count}</span>`:''}</summary><div class="secb">${body}</div></details>` : '';
+// one plain line under each heading: what this section is and why it is shown
+const SEC_WHY = {
+  'Ποιος λέει τι — και τι δείχνουν τα έγγραφα':'Αντιπαραβάλλουμε δηλώσεις με έγγραφα ή αποφάσεις. Όπου δεν ταιριάζουν, είναι «αντίφαση».',
+  'Πρόσωπα':'Ποιοι εμπλέκονται και με ποιον ρόλο. Η εμφάνιση εδώ δεν σημαίνει ενοχή.',
+  'Συμπεράσματα: ένα και ένα κάνουν δύο':'Τι προκύπτει αν βάλεις δίπλα δίπλα τα τεκμηριωμένα γεγονότα. Είναι συλλογισμός, όχι δικαστική κρίση.',
+  'Χρονολόγιο':'Τα γεγονότα με τη σειρά, με πηγή και βαθμό τεκμηρίωσης. Η ετικέτα δείχνει ποια κυβέρνηση ήταν τότε.',
+  'Αλυσίδα υπογραφών':'Ποιος υπέγραψε κάθε έγγραφο και ποιος ήταν ο αρμόδιος υπουργός. Δείχνει πού βρίσκεται η θεσμική ευθύνη.',
+  'Τι απαντούν οι εμπλεκόμενοι':'Οι δημόσιες απαντήσεις των προσώπων, για να ακούγεται και η άλλη πλευρά.',
+  'Φωτογραφίες':'Ελεύθερες εικόνες, με τον δημιουργό τους.',
+  'Μέσα ενημέρωσης: ιδιοκτήτες και κρατικό χρήμα':'Ποια μέσα κάλυψαν την υπόθεση, ποιος τα έχει και αν πήραν κρατικό χρήμα. Βοηθά να κρίνεις την πηγή.',
+  'Ίχνη προς έλεγχο (social, ανεξάρτητα μέσα, Βουλή)':'Αναρτήσεις και αναφορές που αξίζει να ελεγχθούν. Δεν είναι επιβεβαιωμένα γεγονότα.',
+  'Ανοιχτά ερωτήματα':'Τι δεν έχει απαντηθεί ακόμα από τα διαθέσιμα στοιχεία.',
+  'Υποθέσεις όπου εμφανίζεται':'Σε ποιες υποθέσεις αναφέρεται το πρόσωπο και για ποιο λόγο.',
+  'Σχέσεις':'Συγγένειες, συνεργασίες, διορισμοί. Για κάθε σχέση γράφουμε σε ποια υπόθεση γίνεται σημαντική.',
+  'Πόθεν έσχες':'Στοιχεία από τις δηλώσεις περιουσίας. Αφορούν τη δημόσια θέση του προσώπου.',
+  'Γεγονότα όπου κατονομάζεται':'Γεγονότα με πηγή στα οποία αναφέρεται το όνομά του.',
+};
+const sec = (title, count, body, openIt) => body ? `<details class="sec"${openIt?' open':''}><summary>${title}${count!=null?` <span class="cnt">${count}</span>`:''}</summary><div class="secb">${SEC_WHY[title]?`<p class="muted" style="font-size:12px;margin:0 0 8px">${SEC_WHY[title]}</p>`:''}${body}</div></details>` : '';
 function caseHTML(ci){
   const c = cases[ci], ev = events.filter(e => e._c===ci).sort((a,b)=>a._t-b._t), n = caseNodes.find(x=>x.ci===ci);
   const counts = Object.keys(TIERS).map(k => [k, ev.filter(e=>e._tier===k).length]).filter(x=>x[1]);
@@ -748,7 +765,7 @@ function caseHTML(ci){
   const pRow = p=>{const pn=byKey.get(personKey(p.name)); const ph = photoOf(p.name); const lr = LROLE[linkRole(p, c)];
     return `<div class="row click prow" data-node="${pn?.id||''}" style="border-left:3px solid ${lr.col};padding-left:8px">${ph?`<img src="${esc(imgSrc(ph.url))}" alt="" onerror="this.remove()">`:`<span class="pav" style="background:${GROUPS[pn?.group]?.col||'#556'}">${esc((p.name||'?')[0])}</span>`}<div><b>${esc(p.name)}</b><br><span class="muted">${esc(p.role_at_time)}</span><div style="margin-top:3px"><span class="muted">Γιατί είναι εδώ:</span> ${esc(p.relation||'—')}</div></div></div>`};
   const pg = {}; (c.persons||[]).forEach(p => { const k = linkRole(p, c); (pg[k] = pg[k]||[]).push(p); });
-  const ppl = (c.persons||[]).length ? `<p class="muted" style="font-size:12.5px;margin:2px 0 8px">Κάθε πρόσωπο εμφανίζεται για συγκεκριμένο λόγο, που γράφεται κάτω από το όνομα. Νομική εμπλοκή έχουν μόνο όσοι είναι στις ομάδες «Κατηγορείται» ή «Καταδικάστηκε». Το «Υπό έρευνα» σημαίνει ότι γίνεται έρευνα ή ζητήθηκε άρση ασυλίας, χωρίς να έχει ασκηθεί κατηγορία.</p>`
+  const ppl = (c.persons||[]).length ? `<p class="muted" style="font-size:12.5px;margin:2px 0 8px">Ο λόγος γράφεται κάτω από κάθε όνομα. Νομική εμπλοκή έχουν μόνο όσοι είναι στις ομάδες «Κατηγορείται» ή «Καταδικάστηκε». Το «Υπό έρευνα» σημαίνει ότι γίνεται έρευνα ή ζητήθηκε άρση ασυλίας, χωρίς να έχει ασκηθεί κατηγορία.</p>`
     + Object.keys(pg).sort((a,b)=>LROLE[a].o-LROLE[b].o).map(k=>`<div style="margin:10px 0 4px;font-weight:700;color:${LROLE[k].col}">● ${esc(LROLE[k].n)} <span class="muted">(${pg[k].length})</span></div>` + pg[k].map(pRow).join('')).join('') : '';
   return `<div class="muted">${esc(CATS[n.cat].n)}</div><h2>${esc(c.title)}</h2>
   ${img?`<img class="hero" src="${esc(imgSrc(img.url))}" alt="" onerror="this.remove()">`:''}
