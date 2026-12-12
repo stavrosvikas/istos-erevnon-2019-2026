@@ -821,7 +821,7 @@ strip.addEventListener('pointerup', () => stripDrag = false);
 // Playback as a tour: step through the events in date order; the camera eases to the case of each one and a small card says what happened.
 // Pause at any time (button, tap on the web, open something) and press play again to carry on from the same event.
 let playing = false; const bPlay = document.getElementById('bPlay'), bSpeed = document.getElementById('bSpeed'), tourCap = document.getElementById('tourCap');
-const tourEv = events.filter(e => isFinite(e._t) && e._c!=null).sort((a,b)=>a._t-b._t);
+const tourEv = events.filter(e => isFinite(e._t) && e._t >= T_MIN && e._c!=null).sort((a,b)=>a._t-b._t);   // the web starts in 2019; older background events stay in each case's own timeline
 let tourI = 0, tourNext = 0, cutGoal = T_MIN, tourSpeed = 1, tourCase = -1;
 const TOUR_MS = () => (innerWidth <= 700 ? 3200 : 3000) / tourSpeed;
 function setPlayBtn(){ bPlay.querySelector('.pi').textContent = playing ? '❚❚' : '▶'; bPlay.querySelector('.pl').textContent = playing ? ' Παύση' : (tourI>0 && tourI<tourEv.length ? ' Συνέχεια' : ' Αναπαραγωγή'); bSpeed.style.display = (playing || (tourI>0 && tourI<tourEv.length)) ? '' : 'none'; }
@@ -833,7 +833,7 @@ function tourStop(e){
   cutGoal = e._t; const cn = caseNodes.find(x => x.ci===e._c);
   if (cn) { const newCase = e._c !== tourCase; tourCase = e._c;
     if (newCase) { goal.dist = Math.max(goal.dist, 1500); setTimeout(() => { if (playing && tourCase===e._c) { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist = innerWidth<=700 ? 1100 : 850; } }, 700/tourSpeed); }
-    else { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; } }
+    else { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist *= 1.18; setTimeout(() => { if (playing) goal.dist /= 1.18; }, 900/tourSpeed); goal.yaw += 0.12; } }
   const ei = events.indexOf(e);
   tourCap.innerHTML = `<span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> <b>${fmt(e.date)}</b>${govTag(e.date)}<div style="margin-top:4px">${esc(e.title)}</div><div class="cs">◆ ${esc(shortTitle(cases[e._c].title))}</div><div class="hint">πάτα την κάρτα για λεπτομέρειες · ${tourI+1}/${tourEv.length}</div>`;
   tourCap.dataset.ev = ei; tourCap.classList.remove('show'); void tourCap.offsetWidth; placeCap(); tourCap.classList.add('show');
