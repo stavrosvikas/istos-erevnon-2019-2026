@@ -23,6 +23,14 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 #legend{position:fixed;left:14px;top:74px;width:300px;max-height:calc(100% - 200px);overflow:auto;z-index:9;font-size:12.5px;display:none;box-shadow:0 12px 40px #000c}
 #legend.open{display:block}
 #legend .lhd{position:sticky;top:-12px;margin:-12px -12px 8px;padding:10px 12px;background:#10141c;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff14;z-index:1}
+#sugg{position:fixed;z-index:20;display:none;background:#10141c;border:1px solid #2a3446;border-radius:10px;box-shadow:0 14px 40px #000d;max-height:60vh;overflow:auto;padding:4px}
+#sugg.open{display:block}
+#sugg .s{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer}
+#sugg .s:hover,#sugg .s.on{background:#1b2230}
+#sugg .s img,#sugg .s .ic{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;color:#000}
+#sugg .s .ic.d{border-radius:6px;transform:rotate(45deg) scale(.72)}
+#sugg .s b{display:block;font-size:13.5px}#sugg .s small{color:var(--mute);font-size:12px}
+#sugg .none{padding:10px;color:var(--mute);font-size:13px}
 #legend h4{margin:10px 0 6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 #legend h4:first-child{margin-top:0}
 .li{display:flex;align-items:center;gap:8px;padding:3px 4px;border-radius:6px;cursor:pointer;user-select:none}
@@ -134,7 +142,7 @@ details.sec summary::-webkit-details-marker{display:none}
 
 <div id="top">
   <div class="box" id="title">Ο ιστός<small>Κυβέρνηση στο κέντρο · πρόσωπα · υποθέσεις · 2019–2026</small></div>
-  <input id="search" placeholder="Βρες πρόσωπο ή υπόθεση…">
+  <input id="search" placeholder="Βρες πρόσωπο ή υπόθεση…" autocomplete="off">
   <div class="spacer"></div>
   <button id="bLegend">Υπόμνημα</button>
   <button id="bSpin" title="Αυτόματη αργή περιστροφή (κλειστή από προεπιλογή)">⟳ Περιστροφή</button>
@@ -147,6 +155,7 @@ details.sec summary::-webkit-details-marker{display:none}
 </div>
 
 <div class="box" id="legend"></div>
+<div id="sugg" role="listbox"></div>
 <div class="box" id="focus"></div>
 <div class="box" id="hover"></div>
 
@@ -485,7 +494,7 @@ function draw(){
   for (const n of N) {
     const on = !F || F.has(n);
     const ringPx = isoFitP ? isoFitP.R1 * cam.F / cam.dist : 200;
-    const isoR = n===iso ? Math.min(46, Math.max(18, ringPx*.3)) : isoNodeR;          // on-screen sizes in the flat view; centre shrinks with the ring
+    const isoR = n===iso ? Math.min(46, Math.max(18, ringPx*.24)) : isoNodeR;          // on-screen sizes in the flat view; centre shrinks with the ring
     const r = iso ? (n===iso ? isoR : isoR * Math.min(1.6, Math.max(.55, n.ss / (cam.F/cam.dist)))) : Math.max(1.5, n.size*n.ss);
     n.sr = r;
     const col = n.type==='case' ? CATS[n.cat].col : GROUPS[n.group].col;
@@ -524,9 +533,10 @@ function draw(){
     }
   }
   // labels last, most important first; a label that would overlap one already drawn is skipped (hover shows it)
-  labs.sort((a,b)=>b.pri-a.pri); const placed = [];
+  labs.forEach(L => { if (L.n._lshow) L.pri += 5e4; }); labs.sort((a,b)=>b.pri-a.pri); const placed = []; const drawn = new Set();
   const hit = (x0,y0,x1,y1) => placed.some(q => x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1]);
   g.lineWidth = 4; g.strokeStyle = '#06080c'; g.lineJoin='round';
+  for (const n of nodes) if (n._la && !labs.some(L=>L.n===n)) { n._la = 0; n._lshow = false; }
   for (const L of labs) {
     const n = L.n;
     g.font = `${n.type==='person'?600:700} ${L.fs}px system-ui,Segoe UI,sans-serif`;
@@ -538,11 +548,13 @@ function draw(){
       L.align = 'center'; L.lx = n.sx; L.ty = n.sy - (n.sr||8) - 6 - (L.role ? L.fs : 0); x0 = L.lx - w/2; y0 = L.ty - L.fs; y1 = L.ty + (L.role ? L.fs : 0) + 4; }
     const sh = x0 < 6 ? 6 - x0 : x0 + w > xmax ? xmax - (x0 + w) : 0;   // keep labels on screen
     if (sh) { x0 += sh; L.lx += sh; }
-    if (L.pri < 8e5 && hit(x0-3, y0, x0+w+3, y1)) continue;
-    placed.push([x0-3, y0, x0+w+3, y1]);
-    g.textAlign = L.align; g.globalAlpha = L.alpha;
+    const blocked = L.pri < 8e5 && hit(x0-3, y0, x0+w+3, y1);
+    n._lshow = !blocked; n._la = (n._la ?? 0) + ((blocked ? 0 : 1) - (n._la ?? 0)) * 0.18;   // fade in/out instead of blinking
+    if (n._la < 0.04) continue;
+    if (!blocked) placed.push([x0-3, y0, x0+w+3, y1]);
+    drawn.add(n); g.textAlign = L.align; g.globalAlpha = L.alpha * n._la;
     g.strokeText(L.lab, L.lx, L.ty); g.fillStyle = n.type==='case' ? CATS[n.cat].col : '#f1f4f8'; g.fillText(L.lab, L.lx, L.ty);
-    if (L.role) { g.font = rf; g.globalAlpha = L.on ? .85 : .15; g.strokeText(L.role, L.lx, L.ty+L.fs+1); g.fillStyle = L.roleCol; g.fillText(L.role, L.lx, L.ty+L.fs+1); }
+    if (L.role) { g.font = rf; g.globalAlpha = (L.on ? .85 : .15) * n._la; g.strokeText(L.role, L.lx, L.ty+L.fs+1); g.fillStyle = L.roleCol; g.fillText(L.role, L.lx, L.ty+L.fs+1); }
   }
   g.setLineDash([]); g.globalAlpha = 1;
   drawStrip(); requestAnimationFrame(draw);
@@ -662,6 +674,30 @@ function renderFocus(){
   bPlay.style.display = 'none';
 }
 focusEl.addEventListener('click', e => { if (e.target.id==='fClose') unisolate(); if (e.target.id==='fInfo' && iso) select(iso, true); });
+// search suggestions: type a name or a word, pick one, it opens straight away
+const sIn = document.getElementById('search'), sBox = document.getElementById('sugg'); let sList = [], sIdx = 0;
+function suggest(){
+  const q = norm(sIn.value.trim()); if (q.length < 2) { sBox.classList.remove('open'); return; }
+  const score = n => { const t = norm(n.full||n.label); const i = t.indexOf(q); if (i < 0) return -1;
+    return (i===0 || t[i-1]===' ' ? 1000 : 0) + (n.type==='case' ? 300 : 0) + (n.deg||0); };
+  sList = nodes.filter(n => n.type==='case' || n.type==='person').map(n => [n, score(n)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+  sIdx = 0;
+  const r = sIn.getBoundingClientRect(); sBox.style.left = r.left+'px'; sBox.style.top = (r.bottom+6)+'px'; sBox.style.width = Math.max(r.width, Math.min(380, innerWidth-2*r.left))+'px';
+  sBox.innerHTML = sList.length ? sList.map((n,i) => { const ph = n.type==='person' ? photoOf(n.full) : (cases[n.ci].images||[])[0];
+    const ic = ph ? `<img src="${esc(imgSrc(ph.url))}" alt="">` : n.type==='case' ? `<span class="ic d" style="background:${CATS[n.cat].col}"></span>` : `<span class="ic" style="background:${GROUPS[n.group].col}">${esc(n.full[0])}</span>`;
+    const sub = n.type==='case' ? `Υπόθεση · ${esc(CATS[n.cat].n)} · ${n.deg} πρόσωπα` : `${esc((n.roles[0]||GROUPS[n.group].n).split(/[,(;]/)[0].slice(0,48))} · ${n.cases.size} ${n.cases.size===1?'υπόθεση':'υποθέσεις'}`;
+    return `<div class="s${i===0?' on':''}" data-i="${i}">${ic}<div><b>${esc(n.type==='case' ? shortTitle(n.full) : n.full)}</b><small>${sub}</small></div></div>`; }).join('')
+    : `<div class="none">Δεν βρέθηκε κάτι για «${esc(sIn.value.trim())}».</div>`;
+  sBox.classList.add('open');
+}
+function pickSugg(i){ const n = sList[i]; if (!n) return; sBox.classList.remove('open'); sIn.value = ''; sIn.dispatchEvent(new Event('input')); sIn.blur(); select(n, innerWidth > 700); }
+sIn.addEventListener('input', suggest);
+sIn.addEventListener('focus', suggest);
+sIn.addEventListener('keydown', e => { if (!sBox.classList.contains('open')) return;
+  if (e.key==='ArrowDown'||e.key==='ArrowUp') { e.preventDefault(); sIdx = (sIdx + (e.key==='ArrowDown'?1:-1) + sList.length) % Math.max(1,sList.length); sBox.querySelectorAll('.s').forEach((x,i)=>x.classList.toggle('on', i===sIdx)); }
+  else if (e.key==='Enter') { e.preventDefault(); pickSugg(sIdx); } else if (e.key==='Escape') { sBox.classList.remove('open'); sIn.blur(); } });
+sBox.addEventListener('pointerdown', e => { const s = e.target.closest('.s'); if (s) { e.preventDefault(); pickSugg(+s.dataset.i); } });
+sIn.addEventListener('blur', () => setTimeout(()=>sBox.classList.remove('open'), 150));
 document.getElementById('search').addEventListener('input', e => { query = norm(e.target.value);
   nodes.forEach(n => n._match = !!query && norm(n.full||n.label).includes(query));
   if (query) { // keep neighbours of matches visible too
