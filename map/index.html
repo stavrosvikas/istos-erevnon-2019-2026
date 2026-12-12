@@ -20,7 +20,9 @@ canvas#g.drag{cursor:grabbing}
 button{background:#18202d;color:var(--ink);border:1px solid #2a3446;border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
 button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 .spacer{flex:1}
-#legend{position:fixed;left:14px;top:74px;width:290px;max-height:calc(100% - 190px);overflow:auto;z-index:5;font-size:12.5px}
+#legend{position:fixed;left:14px;top:74px;width:300px;max-height:calc(100% - 200px);overflow:auto;z-index:9;font-size:12.5px;display:none;box-shadow:0 12px 40px #000c}
+#legend.open{display:block}
+#legend .lhd{position:sticky;top:-12px;margin:-12px -12px 8px;padding:10px 12px;background:#10141c;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff14;z-index:1}
 #legend h4{margin:10px 0 6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 #legend h4:first-child{margin-top:0}
 .li{display:flex;align-items:center;gap:8px;padding:3px 4px;border-radius:6px;cursor:pointer;user-select:none}
@@ -111,7 +113,7 @@ details.sec summary::-webkit-details-marker{display:none}
 .prow img,.pav{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
 .pav{display:grid;place-items:center;font-weight:800;color:#000}
 @media (max-width:1100px){#title small{display:none}#title{font-size:15px;padding:8px 10px}#top button{padding:6px 8px;font-size:11.5px}}
-@media (max-width:900px){#legend{display:none}#legend.open{display:block;width:auto;right:14px}#search{width:130px}}
+@media (max-width:900px){#legend.open{width:auto;right:14px}#search{width:130px}}
 @media (max-width:700px){
   #top{left:8px;right:8px;top:8px;gap:6px}#title{display:none}#search{flex:1 1 100%;width:auto;font-size:16px;order:-1}
   #top button{padding:8px 9px;font-size:12px}#bPothen,#bSpin{display:none}
@@ -471,6 +473,7 @@ function draw(){
   g.setLineDash([]);
   // nodes back-to-front
   const N = nodes.filter(visible).sort((a,b)=>b.sz-a.sz);
+  const labs = [];
   for (const n of N) {
     const on = !F || F.has(n);
     const isoR = n===iso ? 46 : isoNodeR;          // fixed on-screen sizes in the flat view
@@ -493,25 +496,41 @@ function draw(){
     // labels
     const front = n.sz < cam.dist + 150;
     const crowded = iso && isoSet.size > 40;
-    const showLab = (iso && (n===iso || n===selN || n===hoverN || (n._isoLab && (!crowded || adj.get(iso).has(n))))) || n.type==='hub' || (n.type==='case' && (front || (F && on))) || n===hoverN || n===selN || (F && on) || (n.type==='person' && front && n.group==='gov' && n.deg>=4) || n.ss > 1.5 || (query && n._match);
+    const showLab = (iso && isoSet.has(n)) || n.type==='hub' || (n.type==='case' && (front || (F && on))) || n===hoverN || n===selN || (F && on) || (n.type==='person' && front && n.group==='gov' && n.deg>=4) || n.ss > 1.5 || (query && n._match);
     if (showLab && (on || !F)) {
       const fs = iso ? (n===iso ? 18 : 14) : n.type==='hub' ? 17 : n.type==='case' ? 13.5 : 12.5;
-      g.font = `${n.type==='person'?600:700} ${fs}px system-ui,Segoe UI,sans-serif`; g.textAlign='center';
-      g.globalAlpha = on ? (iso ? 1 : Math.min(1, .5 + 1500/n.sz*.45)) : .18;
-      g.lineWidth = 4; g.strokeStyle = '#06080c'; g.lineJoin='round';
-      let lx = n.sx, ty = n.sy + r + fs + 3;
+      let lx = n.sx, ty = n.sy + r + fs + 3, align = 'center';
       if (iso && n!==iso && n.ia!=null && isoK > .5) {               // labels point outward from the centre
         const c = Math.cos(n.ia), s = Math.sin(n.ia);
-        g.textAlign = c > .25 ? 'left' : c < -.25 ? 'right' : 'center';
+        align = c > .25 ? 'left' : c < -.25 ? 'right' : 'center';
         lx = n.sx + c*(r+6); ty = n.sy + s*(r+6) + (Math.abs(c) <= .25 ? (s>0 ? fs : -fs*.3 - (n.type==='person'?fs:0)) : fs*.35 - (n.type==='person'?fs*.45:0));
       }
       const lab = iso && n===iso ? shortTitle(n.full).replace('…','') : n.label;
-      g.strokeText(lab, lx, ty); g.fillStyle = n.type==='case' ? CATS[n.cat].col : '#f1f4f8'; g.fillText(lab, lx, ty);
-      if (iso && n!==iso && n.type==='person' && (on && F || isoSet.size < 40)) { g.font = `500 ${fs-2.5}px system-ui,Segoe UI,sans-serif`; g.globalAlpha = on ? .75 : .15;
+      let role = null, roleCol = '#aab3c0';
+      if (iso && n!==iso && n.type==='person') {
         const lk = iso.type==='case' ? caseLink(n, iso.ci) : null, lr = lk ? LROLE[linkRole(lk, cases[iso.ci])] : null;
-        const role = lr ? lr.n.replace(/ \(.*\)/,'') : (n.roles[0]||GROUPS[n.group].n).split(/[,(·;]/)[0].slice(0,34);
-        g.strokeText(role, lx, ty+fs+1); g.fillStyle = lr ? lr.col : '#aab3c0'; g.fillText(role, lx, ty+fs+1); }
+        role = lr ? lr.n.replace(/ \(.*\)/,'') : (n.roles[0]||GROUPS[n.group].n).split(/[,(·;]/)[0].slice(0,34); if (lr) roleCol = lr.col; }
+      const pri = n===hoverN ? 1e6 : n===selN ? 9e5 : n===iso ? 8e5 : (query && n._match) ? 7e5 : n.type==='hub' ? 6e5 : n.type==='case' ? 5e5 + n.nev : (n.group==='gov' ? 3e5 : 0) + n.deg*100 - n.sz*.01;
+      labs.push({n, on, fs, lx, ty, align, lab, role, roleCol, pri, alpha: on ? (iso ? 1 : Math.min(1, .5 + 1500/n.sz*.45)) : .18});
     }
+  }
+  // labels last, most important first; a label that would overlap one already drawn is skipped (hover shows it)
+  labs.sort((a,b)=>b.pri-a.pri); const placed = [];
+  const hit = (x0,y0,x1,y1) => placed.some(q => x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1]);
+  g.lineWidth = 4; g.strokeStyle = '#06080c'; g.lineJoin='round';
+  for (const L of labs) {
+    const n = L.n;
+    g.font = `${n.type==='person'?600:700} ${L.fs}px system-ui,Segoe UI,sans-serif`;
+    let w = g.measureText(L.lab).width; const rf = `500 ${L.fs-2.5}px system-ui,Segoe UI,sans-serif`;
+    if (L.role) { g.font = rf; w = Math.max(w, g.measureText(L.role).width); g.font = `${n.type==='person'?600:700} ${L.fs}px system-ui,Segoe UI,sans-serif`; }
+    let x0 = L.align==='left' ? L.lx : L.align==='right' ? L.lx - w : L.lx - w/2; const y0 = L.ty - L.fs, y1 = L.ty + (L.role ? L.fs : 0) + 4;
+    const xmax = W - (innerWidth > 700 ? panelW() : 0) - 6, sh = x0 < 6 ? 6 - x0 : x0 + w > xmax ? xmax - (x0 + w) : 0;   // keep labels on screen
+    if (sh) { x0 += sh; L.lx += sh; }
+    if (L.pri < 8e5 && hit(x0-3, y0, x0+w+3, y1)) continue;
+    placed.push([x0-3, y0, x0+w+3, y1]);
+    g.textAlign = L.align; g.globalAlpha = L.alpha;
+    g.strokeText(L.lab, L.lx, L.ty); g.fillStyle = n.type==='case' ? CATS[n.cat].col : '#f1f4f8'; g.fillText(L.lab, L.lx, L.ty);
+    if (L.role) { g.font = rf; g.globalAlpha = L.on ? .85 : .15; g.strokeText(L.role, L.lx, L.ty+L.fs+1); g.fillStyle = L.roleCol; g.fillText(L.role, L.lx, L.ty+L.fs+1); }
   }
   g.setLineDash([]); g.globalAlpha = 1;
   drawStrip(); requestAnimationFrame(draw);
@@ -608,12 +627,12 @@ function isolate(n){
   goal.yaw = Math.round(cam.yaw/(2*Math.PI))*2*Math.PI; goal.pitch = 0;
   goal.tx=n.x; goal.ty=n.y; goal.tz=n.z;
   isoFitP = {outer, R1, n1: ring1.length, two}; fitIso();
-  if (innerWidth > 900) legend.style.display = 'none';
+  setLegend(false);
   renderFocus();
 }
 const panelW = () => (panel.classList.contains('open') && innerWidth > 700) ? panel.offsetWidth : 0;
 let isoNodeR = 22;
-function unisolate(){ if (innerWidth > 900) legend.style.display = ''; iso = null; isoSet = null; isoEvents = null; selN = null; closePanel();
+function unisolate(){ iso = null; isoSet = null; isoEvents = null; selN = null; closePanel();
   Object.assign(goal, {pitch:-.25, dist:D0(), tx:0,ty:0,tz:0}); renderFocus(); }
 function renderFocus(){
   document.body.classList.toggle('iso', !!iso);
@@ -642,12 +661,14 @@ document.getElementById('search').addEventListener('input', e => { query = norm(
 const legend = document.getElementById('legend');
 function buildLegend(){
   const cnt = g => nodes.filter(n=>n.group===g).length;
-  legend.innerHTML = `<div id="help"><b>Σύρε</b> = περιστροφή · <b>ροδέλα</b> = ζουμ · <b>δεξί κλικ</b> = μετακίνηση · <b>κλικ</b> σε κόμβο = λεπτομέρειες · <b>διπλό κλικ</b> = πήγαινε κοντά</div>
+  legend.innerHTML = `<div class="lhd"><b>Υπόμνημα</b><button id="lClose">Κλείσιμο ✕</button></div><div id="help"><b>Σύρε</b> = περιστροφή · <b>ροδέλα</b> = ζουμ · <b>δεξί κλικ</b> = μετακίνηση · <b>κλικ</b> σε κόμβο = λεπτομέρειες · <b>διπλό κλικ</b> = πήγαινε κοντά</div>
   <h4>Κύκλοι = πρόσωπα (πάτα για να κρύψεις/δείξεις)</h4>
   ${Object.entries(GROUPS).map(([k,v])=>`<div class="li" data-g="${k}"><span class="dot" style="background:${v.col}${k==='hub'?';box-shadow:0 0 10px '+v.col:''}"></span>${esc(v.n)}<span class="c">${k==='hub'?'':cnt(k)}</span></div>`).join('')}
   <h4>Ρόμβοι = υποθέσεις, ανά θέμα</h4>
   ${CATS.map((c,i)=>{const n=caseNodes.filter(x=>x.cat===i).length; return n?`<div class="li" data-cat="${i}"><span class="dia" style="background:${c.col}"></span>${esc(c.n)}<span class="c">${n}</span></div>`:''}).join('')}
-  <h4>Κλωστές = με ποια ιδιότητα εμφανίζεται το πρόσωπο</h4>
+  <h4>Μέσα σε μια υπόθεση: χρώμα = ρόλος του προσώπου</h4>
+  ${Object.values(LROLE).map(s=>`<div class="li"><span class="ln" style="background:${s.col}"></span>${esc(s.n)}</div>`).join('')}
+  <h4>Στον γενικό ιστό: κλωστές</h4>
   <div class="li"><span class="ln" style="background:#ffd166"></span>Ανήκει στην κυβέρνηση</div>
   ${Object.values(STATUS).map(s=>`<div class="li"><span class="ln" style="background:${s.col}"></span>${esc(s.n)}</div>`).join('')}
   <h4>Διακεκομμένες = σχέσεις ανάμεσα σε πρόσωπα / εταιρείες</h4>
@@ -660,7 +681,10 @@ buildLegend();
 legend.addEventListener('click', e => { const li = e.target.closest('.li'); if (!li) return;
   if (li.dataset.g && li.dataset.g!=='hub') { const k=li.dataset.g; hiddenGroups.has(k)? hiddenGroups.delete(k) : hiddenGroups.add(k); li.classList.toggle('off'); }
   if (li.dataset.cat) { const k=+li.dataset.cat; hiddenCats.has(k)? hiddenCats.delete(k) : hiddenCats.add(k); li.classList.toggle('off'); } });
-document.getElementById('bLegend').onclick = e => { const v = getComputedStyle(legend).display !== 'none'; legend.style.display = v ? 'none' : 'block'; e.currentTarget.classList.toggle('on', !v); };
+function setLegend(open){ legend.classList.toggle('open', open); document.getElementById('bLegend').classList.toggle('on', open); }
+document.getElementById('bLegend').onclick = () => setLegend(!legend.classList.contains('open'));
+legend.addEventListener('click', e => { if (e.target.id==='lClose') setLegend(false); });
+cv.addEventListener('pointerdown', () => setLegend(false));
 document.getElementById('tierExplain').innerHTML = Object.entries(TIERS).map(([k,v])=>`<span class="tag ${k}">${esc(v.n)}</span><span class="muted">${esc(v.d)}</span>`).join('');
 
 // ================= timeline strip =================
@@ -721,7 +745,7 @@ function step(){ if (!playing) return; cutoff += (T_MAX-T_MIN)/(30*60); if (cuto
 
 // ================= side panel =================
 const panel = document.getElementById('panel');
-const open = h => { panel.innerHTML = `<button class="x" id="px">Κλείσιμο ✕</button>` + h; panel.classList.add('open'); panel.scrollTop = 0; };
+const open = h => { panel.innerHTML = `<button class="x" id="px">Κλείσιμο ✕</button>` + h; panel.classList.add('open'); panel.scrollTop = 0; setLegend(false); };
 function closePanel(){ panel.classList.remove('open'); }
 const evRow = e => `<div class="row click" data-ev="${events.indexOf(e)}"><span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> <b>${fmt(e.date)}</b>${govTag(e.date)} ${esc(e.title)}</div>`;
 function select(n, forceOpen){
@@ -909,7 +933,7 @@ addEventListener('keydown', e => { if (e.key==='Escape') { const intro = documen
 renderFocus();
 // keep the focus bar below the toolbar, however many rows the toolbar wraps into
 (function(){ const top = document.getElementById('top'), f = document.getElementById('focus');
-  const place = () => { if (innerWidth > 700) { const b = [...top.children].filter(c=>c.offsetParent).reduce((m,c)=>Math.max(m, c.getBoundingClientRect().bottom), 0); f.style.top = Math.round(b + 8) + 'px'; } else f.style.top = ''; };
+  const place = () => { if (innerWidth > 700) { const b = [...top.children].filter(c=>c.offsetParent).reduce((m,c)=>Math.max(m, c.getBoundingClientRect().bottom), 0); f.style.top = Math.round(b + 8) + 'px'; legend.style.top = Math.round(b + 8) + 'px'; } else { f.style.top = ''; legend.style.top = ''; } };
   new ResizeObserver(place).observe(top); addEventListener('resize', place); place(); })();
 window.__web = {nodes, edges, cases, isolate, unisolate};
 requestAnimationFrame(draw);
