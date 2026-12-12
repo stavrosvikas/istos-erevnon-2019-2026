@@ -35,10 +35,16 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 #sugg .s .ic.d{border-radius:6px;transform:rotate(45deg) scale(.72)}
 #sugg .s b{display:block;font-size:13.5px}#sugg .s small{color:var(--mute);font-size:12px}
 #sugg .none{padding:10px;color:var(--mute);font-size:13px}
-#tourCap{position:fixed;z-index:6;display:none;left:50%;transform:translateX(-50%);max-width:min(560px,calc(100vw - 28px));padding:10px 14px;font-size:13.5px;cursor:pointer;box-shadow:0 10px 30px #000c;animation:tc .5s ease}
-#tourCap.show{display:block}#tourCap .cs{color:var(--mute);font-size:12px;margin-top:3px}#tourCap .hint{color:var(--mute);font-size:11px;margin-top:4px}
-@keyframes tc{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1}}
+#tourCap{position:fixed;z-index:6;display:none;width:min(380px,calc(100vw - 28px));background:#0e131bee;padding:10px 14px;font-size:13.5px;cursor:pointer;box-shadow:0 10px 30px #000c;animation:tc .5s ease}
+#tourCap.show{display:block}#tourCap .wh{margin-top:5px;font-size:13px;line-height:1.45}#tourCap .ab{margin-top:6px;font-size:12.5px;line-height:1.45;color:#c9d3e0;border-left:2px solid #ffd166;padding-left:8px}#tourCap .cs{color:var(--mute);font-size:12px;margin-top:3px}#tourCap .hint{color:var(--mute);font-size:11px;margin-top:4px}
+@keyframes tc{from{opacity:0}to{opacity:1}}
+#tourSvg{position:fixed;inset:0;pointer-events:none;z-index:5;display:none}#tourSvg.on{display:block}
 @media (max-width:700px){@keyframes tc{from{opacity:0}to{opacity:1}}}
+#catbar{position:fixed;left:14px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;pointer-events:none}
+#catbar .k{pointer-events:auto;display:flex;align-items:center;gap:5px;background:#0e131bcc;border:1px solid #222b3a;border-radius:999px;padding:3px 9px 3px 7px;cursor:pointer;color:#cfd6e0;white-space:nowrap}
+#catbar .k i{width:9px;height:9px;transform:rotate(45deg);border-radius:2px;flex:none}
+#catbar .k.off{opacity:.35}#catbar .t{color:var(--mute);pointer-events:none;margin-right:2px}
+@media (max-width:700px){#catbar{left:8px;right:8px!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}#catbar::-webkit-scrollbar{display:none}#catbar .t{display:none}}
 #legend h4{margin:10px 0 6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 #legend h4:first-child{margin-top:0}
 .li{display:flex;align-items:center;gap:8px;padding:3px 4px;border-radius:6px;cursor:pointer;user-select:none}
@@ -174,7 +180,9 @@ details.sec summary::-webkit-details-marker{display:none}
 <div class="box" id="focus"></div>
 <div class="box" id="hover"></div>
 <div class="box" id="tourCap"></div>
+<svg id="tourSvg"><line id="tourLine" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/></svg>
 
+<div id="catbar" aria-label="Τι σημαίνει κάθε χρώμα"></div>
 <div id="time">
   <button id="bPlay" title="Ταξίδι: δες πώς χτίστηκε ο ιστός, γεγονός προς γεγονός"><span class="pi">▶</span><span class="pl"> Αναπαραγωγή</span></button>
   <button id="bSpeed" title="Ταχύτητα αναπαραγωγής" style="display:none">1×</button>
@@ -198,7 +206,7 @@ details.sec summary::-webkit-details-marker{display:none}
   <button id="go" class="on" style="font-size:14px;padding:10px 18px">Μπες στον ιστό</button>
 </div></div>
 
-<script src="data.js?v=202612122113"></script>
+<script src="data.js?v=202612122140"></script>
 <script>
 (() => {
 // ================= vocab (all Greek) =================
@@ -223,16 +231,17 @@ const GROUPS = {
   link:{n:'Πρόσωπα μόνο μέσω σχέσεων', col:'#8ecae6', r:1180},
 };
 const CATS = [
-  {n:'Παρακολουθήσεις', col:'#e63946', re:/predator|υποκλοπ|ΕΥΠ|παρακολ|κένταυρ|υπερίων|αποδήμ|ασημακοπ/i},
-  {n:'Τέμπη', col:'#ff9f1c', re:/tempi|τέμπ|717|hellenic train/i},
+  {n:'Δικαιοσύνη', col:'#e6e6e6', re:/^justice_|Δικαιοσύνη\//i},
+  {n:'Παρακολουθήσεις', col:'#b07cff', re:/predator|υποκλοπ|ΕΥΠ|παρακολ|κένταυρ|υπερίων|αποδήμ|ασημακοπ/i},
+  {n:'Τέμπη', col:'#ff3d3d', re:/tempi|τέμπ|717|hellenic train/i},
   {n:'Μεγάλα έργα / παραχωρήσεις', col:'#4d96ff', re:/metro_line4|ellinikon|golden_visa|concession|rrf_loans|superfund|Μεγάλα έργα|παραχώρ|Κράτος και επιχειρήσεις|tv_licences|novartis/i},
-  {n:'Πολιτική Προστασία / Σώματα ασφαλείας', col:'#ff6b6b', re:/Πολιτική Προστασία|Πυρόσβεσ|Σώματα ασφαλείας|πυρκαγ|πλημμύρ|Daniel/i},
+  {n:'Πολιτική Προστασία / Σώματα ασφαλείας', col:'#ff9f1c', re:/Πολιτική Προστασία|Πυρόσβεσ|Σώματα ασφαλείας|πυρκαγ|πλημμύρ|Daniel/i},
   {n:'Ευρωπαϊκά κονδύλια', col:'#ffd60a', re:/opekepe|ΟΠΕΚΕΠΕ|ευρωπαϊκ|recycl|ανακύκλ|eppo|ταμείο ανάκαμψης|eu_funds|LNG|υδρομετρ/i},
-  {n:'Φορολογικά / αθλητικά', col:'#80ed99', re:/tax|basket|pizza|χωριάτ|φορολογ|μπάσκετ/i},
-  {n:'Μεταναστευτικό / Λιμενικό', col:'#48cae4', re:/pylos|πύλ|pushback|επαναπροωθ|έβρ|μεταναστ|λιμενικ/i},
-  {n:'Τύπος / κράτος δικαίου', col:'#c77dff', re:/πέτσα|ΜΜΕ|τύπου|RSF|καραϊβάζ|κράτους δικαίου|rule|GRECO|ΕΡΤ|αστυνομικ/i},
-  {n:'Συμβάσεις / διορισμοί', col:'#f4a261', re:/συμβάσ|πανδημ|μετρό|λιγνάδ|διορισ/i},
-  {n:'Πρόσωπα / παραιτήσεις', col:'#adb5bd', re:/./},
+  {n:'Φορολογικά / αθλητικά', col:'#3ddc97', re:/tax|basket|pizza|χωριάτ|φορολογ|μπάσκετ/i},
+  {n:'Μεταναστευτικό / Λιμενικό', col:'#f15bb5', re:/pylos|πύλ|pushback|επαναπροωθ|έβρ|μεταναστ|λιμενικ/i},
+  {n:'Τύπος / κράτος δικαίου', col:'#00d1d1', re:/πέτσα|ΜΜΕ|τύπου|RSF|καραϊβάζ|κράτους δικαίου|rule|GRECO|ΕΡΤ|αστυνομικ/i},
+  {n:'Συμβάσεις / διορισμοί', col:'#c08552', re:/συμβάσ|πανδημ|μετρό|λιγνάδ|διορισ/i},
+  {n:'Πρόσωπα / παραιτήσεις', col:'#8d99ae', re:/./},
 ];
 const STATUS = {
   'καταδικασμένος':{n:'Καταδικασμένος', col:'#ff2e3b'},
@@ -260,7 +269,9 @@ const LROLE = {
 const ACC = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 // Why is a person in a case? Legal status first; then what the text says they did.
 // hand-checked corrections where the wording misleads the automatic grouping
-const LROLE_FIX = {'opekepe|Γιώργος Μυλωνάκης':'resp','tempi|Σωτήρης Μπακαΐμης':'inv','tempi|Γεώργιος Μαραγκός':'expert','tempi|Γιώργος Φλωρίδης':'resp',
+const LROLE_FIX = {
+  'justice_leadership_appointments|Κώστας Τσιάρας':'resp','justice_leadership_appointments|Γιώργος Φλωρίδης':'resp','justice_leadership_appointments|Ισίδωρος Ντογιάκος':'subj','justice_leadership_appointments|Ευαγγελία Νίκα':'subj','justice_leadership_appointments|Ιωάννα Κλάπα':'subj','justice_leadership_appointments|Γεωργία Αδειλίνη':'subj','justice_leadership_appointments|Κωνσταντίνος Τζαβέλλας':'subj','justice_leadership_appointments|Ευάγγελος Μπακέλας':'subj','justice_leadership_appointments|Παναγιώτης Λυμπερόπουλος':'subj','justice_leadership_appointments|Μιχάλης Πικραμμένος':'subj','justice_wiretaps|Ισίδωρος Ντογιάκος':'subj','justice_wiretaps|Γεωργία Αδειλίνη':'subj','justice_wiretaps|Αχιλλέας Ζήσης':'subj','justice_wiretaps|Κωνσταντίνος Τζαβέλλας':'subj','justice_wiretaps|Ευάγγελος Μπακέλας':'subj','justice_wiretaps|Βασιλική Βλάχου':'subj','justice_wiretaps|Ευδοκία Πούλου':'ment','justice_wiretaps|Χρήστος Ράμμος':'say','justice_art86_eppo|Λάουρα Κοβέσι':'say','justice_art86_eppo|Κώστας Αχ. Καραμανλής':'acc','justice_art86_eppo|Χρήστος Τριαντόπουλος':'acc','justice_art86_eppo|Χρήστος Σπίρτζης':'ment','justice_art86_eppo|Σωτήρης Μπακαΐμης':'inv','justice_art86_eppo|Ιωάννα Κλάπα':'say','justice_art86_eppo|Δημήτρης Μητρούλιας':'inv','justice_art86_eppo|Σπήλιος Λιβανός':'subj','justice_art86_eppo|Φωτεινή Αραμπατζή':'subj','justice_art86_eppo|Κώστας Τσιάρας':'probe','justice_art86_eppo|Κυριάκος Μητσοτάκης':'say','justice_eu_rule_of_law|Γιώργος Φλωρίδης':'resp','justice_eu_rule_of_law|Γεωργία Αδειλίνη':'ment','justice_eu_rule_of_law|Κωνσταντίνος Τζαβέλλας':'ment',
+  'opekepe|Γιώργος Μυλωνάκης':'resp','tempi|Σωτήρης Μπακαΐμης':'inv','tempi|Γεώργιος Μαραγκός':'expert','tempi|Γιώργος Φλωρίδης':'resp',
   'tempi|Νίκος Ανδρουλάκης':'say','media_ownership|Θεμιστοκλής Αλαφούζος':'biz','media_ownership|Θεόδωρος Κυριακού':'biz','opekepe|Λάουρα Κοβέσι':'inv',
   'tempi|Βασίλης Οικονόμου':'say','tempi|Μπαρτζόπουλος (πραγματογνώμονας)':'expert','rule_of_law_eu_coe|Παύλος Μαρινάκης':'say',
   'tempi|Ιωάννης Ξιφαράς':'ment','choriatiko_2026|Αλέξανδρος Κολιάδης':'ment','tempi|Δημήτρης Καρώνης':'expert'};
@@ -359,7 +370,7 @@ nodes.push(hub);
 const caseNodes = cases.map((c, ci) => {
   const ev = events.filter(e=>e._c===ci);
   const cat = CATS.findIndex(k => k.re.test(`${c.case_id} ${c.title} ${c.category}`));
-  const n = {id:'c'+ci, type:'case', ci, cat, label:shortTitle(c.title), full:c.title, t: ev.length? Math.max(ev[0]._t, T_MIN) : T_MIN, nev:ev.length, deg:0};
+  const n = {id:'c'+ci, type:'case', ci, cat, label:shortTitle(c.title), full:c.title, t: (() => { const ts = ev.map(e=>e._t).filter(t => t >= T_MIN); return ts.length ? Math.min(...ts) : T_MIN; })(), nev:ev.length, deg:0};
   nodes.push(n); return n;
 });
 const personKey = name => { const k = norm(name); const c = ALIAS.get(k); return c ? norm(c) : k; };
@@ -373,13 +384,13 @@ function person(name, role, status, ci){
 }
 cases.forEach((c, ci) => (c.persons||[]).forEach(p => p.name && person(p.name, p.role_at_time, p.legal_status, ci)));
 events.forEach(e => (e.persons||[]).forEach(n => { if(!n) return; const p = person(n, null, null, e._c); const pc = p.cases.get(e._c);
-  pc.n++; pc.t = Math.min(pc.t, e._t); p.nev++; p.t = Math.min(p.t, e._t); }));
+  pc.n++; if (e._t >= T_MIN) pc.t = Math.min(pc.t, e._t); p.nev++; }));
 // unnamed groups (e.g. "16 μέλη πληρώματος") stay; drop nodes with no case
 nodes.filter(n=>n.type==='person').forEach(p => {
   const sts = [...p.cases.values()].map(v=>v.status);
   const worst = ['καταδικασμένος','κατηγορούμενος','θύμα','μάρτυρας','αναφέρεται','κανένα'].find(s=>sts.includes(s)) || 'κανένα';
   p.group = classify(p.roles.join(' · '), worst);
-  p.cases.forEach((v, ci) => { const c = caseNodes[ci]; const t = v.t < T_MAX ? Math.max(v.t, T_MIN) : c.t;
+  p.cases.forEach((v, ci) => { const c = caseNodes[ci]; const t = Math.max(v.t < T_MAX ? v.t : c.t, c.t);   // never before its case
     edges.push({a:p, b:c, status:v.status, w:1+Math.min(v.n,6), t}); p.t = Math.min(p.t, t); p.deg++; c.deg++; });
   if (p.t >= T_MAX) p.t = T_MIN;
   if (p.group==='gov') { edges.push({a:hub, b:p, status:'hub', w:1, t:p.t}); hub.deg++; }
@@ -445,6 +456,10 @@ function photoImg(n){
   return n._img;
 }
 const hiddenGroups = new Set(), hiddenCats = new Set();
+{ const cb = document.getElementById('catbar'); const used = [...new Set(caseNodes.map(n=>n.cat))].sort((a,b)=>a-b);
+  cb.innerHTML = '<span class="t">Χρώμα ρόμβου = είδος υπόθεσης:</span>' + used.map(k => `<span class="k" data-cat="${k}" title="Πάτα για να κρύψεις/δείξεις"><i style="background:${CATS[k].col}"></i>${esc(CATS[k].n)}</span>`).join('');
+  cb.addEventListener('click', e => { const k = e.target.closest('.k'); if (!k) return; const c = +k.dataset.cat; hiddenCats.has(c) ? hiddenCats.delete(c) : hiddenCats.add(c); k.classList.toggle('off', hiddenCats.has(c));
+    document.querySelectorAll(`#legend [data-cat="${c}"]`).forEach(x => x.classList.toggle('off', hiddenCats.has(c))); }); }
 function resize(){ DPR = devicePixelRatio||1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W*DPR; cv.height = H*DPR; }
 addEventListener('resize', resize); resize();
 let iso = null, isoSet = null, isoEvents = null;
@@ -452,9 +467,14 @@ const visible = n => (iso ? isoSet.has(n) : ((n.t <= cutoff || (playing && n.typ
   && (!query || n===hub || n._match)));
 let isoK = 0, lastPW = -1;
 // The empty area between the top controls (toolbar + focus bar) and the bottom ones (time strip, or the focus bar on phones)
+let frameN = 0, FA = null; addEventListener('resize', () => { FA = null; if (typeof tourCap!=='undefined') tourCap._w = tourCap._h = 0; });
+function placeCatbar(){ const cb = document.getElementById('catbar'), t = document.getElementById('time').getBoundingClientRect(); if (!cb) return;
+  let top = t.top; const f = document.getElementById('focus').getBoundingClientRect(); if (f.height && f.top > innerHeight/2) top = Math.min(top, f.top);
+  cb.style.bottom = (innerHeight - top + 6) + 'px'; cb.style.right = (innerWidth > 700 ? 14 + panelW() : 8) + 'px';
+  cb.style.display = (iso || (playing && innerWidth <= 700)) ? 'none' : ''; }
 function freeArea(){
   const H0 = innerHeight; let top = 0, bot = H0;
-  const els = [...document.getElementById('top').children, document.getElementById('focus'), document.getElementById('time')];
+  const els = [...document.getElementById('top').children, document.getElementById('focus'), document.getElementById('time'), document.getElementById('catbar')];
   for (const el of els) { if (!el) continue; const r = el.getBoundingClientRect(); if (!r.height) continue;
     if (r.top + r.height/2 < H0/2) top = Math.max(top, r.bottom); else bot = Math.min(bot, r.top); }
   return {top: top + 8, bot: bot - 8};
@@ -474,10 +494,12 @@ function project(n){
   const zz = z + cam.dist; const s = cam.F/Math.max(zz, 40);
   n.sx = CX + x*s; n.sy = CY + y*s; n.sz = zz; n.ss = s;
 }
-const focusSet = () => { const f = hoverN || selN; if (!f) return null; const s = new Set([f, ...adj.get(f)]); return s; };
+let tourF = null, tourP = [];
+const focusSet = () => { if (playing && tourF && !hoverN) return tourF; const f = hoverN || selN; if (!f) return null; const s = new Set([f, ...adj.get(f)]); return s; };
 function draw(){
   for (const k of ['yaw','pitch','dist','tx','ty','tz']) cam[k] += (goal[k]-cam[k])*(playing ? 0.035 : 0.12);
   isoK += ((iso?1:0) - isoK) * 0.1;
+  if (!(frameN = (frameN+1) % 15)) { placeCatbar(); FA = null; } if (typeof tourCap !== 'undefined') { anchorCap(); document.getElementById('tourSvg').classList.toggle('on', tourCap.classList.contains('show') && innerWidth > 700 && !iso); }
   const pw = panelW(); if (pw !== lastPW) { lastPW = pw; fitIso(); document.body.style.setProperty('--pw', pw+'px'); document.body.classList.toggle('po', pw > 0 && innerWidth < 1200); } CX += ((W - pw)/2 - CX) * 0.15; if (iso) { const fa = freeArea(); CY += ((fa.top + fa.bot)/2 - CY) * 0.2; } else CY += (H/2 - CY) * 0.2;
   if (spin && !dragging && !iso) goal.yaw += 0.0008;
   g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
@@ -491,7 +513,7 @@ function draw(){
   const E = edges.filter(e => visible(e.a) && visible(e.b) && (iso || e.t <= cutoff));
   E.sort((p,q)=> (q.a.sz+q.b.sz)-(p.a.sz+p.b.sz));
   for (const e of E) {
-    const on = !F || (F.has(e.a) && F.has(e.b) && (e.a===hoverN||e.b===hoverN||e.a===selN||e.b===selN));
+    const on = !F || (F.has(e.a) && F.has(e.b) && (e.a===hoverN||e.b===hoverN||e.a===selN||e.b===selN || (playing && tourF && !hoverN && (tourP.includes(e.a)||tourP.includes(e.b)))));
     let col = e.status==='hub' ? '#ffd166' : e.status==='rel' ? (RTYPES[e.rtype]?.col || '#a0c4ff') : STATUS[e.status]?.col || '#4a5262';
     if (iso && iso.type==='case' && e.status!=='rel' && e.status!=='hub') { const pn = e.a===iso ? e.b : e.b===iso ? e.a : null; const lk = pn && caseLink(pn, iso.ci); if (lk) col = LROLE[linkRole(lk, cases[iso.ci])].col; }
     g.setLineDash(e.status==='rel' ? [7,5] : []);
@@ -821,28 +843,59 @@ strip.addEventListener('pointerup', () => stripDrag = false);
 // Playback as a tour: step through the events in date order; the camera eases to the case of each one and a small card says what happened.
 // Pause at any time (button, tap on the web, open something) and press play again to carry on from the same event.
 let playing = false; const bPlay = document.getElementById('bPlay'), bSpeed = document.getElementById('bSpeed'), tourCap = document.getElementById('tourCap');
-const tourEv = events.filter(e => isFinite(e._t) && e._t >= T_MIN && e._c!=null).sort((a,b)=>a._t-b._t);   // the web starts in 2019; older background events stay in each case's own timeline
-let tourI = 0, tourNext = 0, cutGoal = T_MIN, tourSpeed = 1, tourCase = -1;
-const TOUR_MS = () => (innerWidth <= 700 ? 3200 : 3000) / tourSpeed;
+// Tour stops: consecutive events of the same case within ~2 months become one stop, so a busy case is told once, not 100 times.
+const TIER_RANK = {T1:0, T2:1, L1:2, L2:3, L3:4, L4:5};
+const tourEv = (() => { const ev = events.filter(e => isFinite(e._t) && e._t >= T_MIN && e._c!=null).sort((a,b)=>a._t-b._t), out = [];
+  for (const e of ev) { const last = out[out.length-1];
+    if (last && +last.c === +e._c && e._t - last.evs[last.evs.length-1]._t < 62*864e5) last.evs.push(e); else out.push({c:+e._c, evs:[e]}); }
+  out.forEach(st => st.lead = [...st.evs].sort((a,b)=>(TIER_RANK[a._tier]??9)-(TIER_RANK[b._tier]??9) || (b.persons||[]).length-(a.persons||[]).length)[0]);
+  return out; })();   // the web starts in 2019; older background events stay in each case's own timeline
+let tourDur = 4000, tourI = 0, tourNext = 0, cutGoal = T_MIN, tourSpeed = 1, tourCase = -1; const tourSeen = new Set();
+const TOUR_MS = () => tourDur / tourSpeed;   // set per stop from its word count
 function setPlayBtn(){ bPlay.querySelector('.pi').textContent = playing ? '❚❚' : '▶'; bPlay.querySelector('.pl').textContent = playing ? ' Παύση' : (tourI>0 && tourI<tourEv.length ? ' Συνέχεια' : ' Αναπαραγωγή'); bSpeed.style.display = (playing || (tourI>0 && tourI<tourEv.length)) ? '' : 'none'; }
-function placeCap(){ const t = document.getElementById('time').getBoundingClientRect(); tourCap.style.bottom = (innerHeight - t.top + 8) + 'px';
-  if (innerWidth > 700) { const pw = panelW(); tourCap.style.left = ((innerWidth - pw)/2) + 'px'; } }
+function anchorCap(){
+  if (!tourCap.classList.contains('show') || innerWidth <= 700 || iso) return;
+  const cn = caseNodes.find(x => x.ci===tourCase); if (!cn || cn.sx==null) return;
+  const fa = FA || (FA = freeArea()), w = tourCap._w || (tourCap._w = tourCap.offsetWidth), h = tourCap._h || (tourCap._h = tourCap.offsetHeight), right = innerWidth - panelW() - 10, r = (cn.sr||10) + 26;
+  let x = cn.sx + r; if (x + w > right) x = cn.sx - r - w; x = Math.max(10, Math.min(right - w, x));
+  let y = cn.sy - h/2; y = Math.max(fa.top, Math.min(fa.bot - h, y));
+  const cx = tourCap._x ?? x, cy = tourCap._y ?? y; tourCap._x = cx + (x-cx)*.15; tourCap._y = cy + (y-cy)*.15;
+  tourCap.style.left = tourCap._x.toFixed(1) + 'px'; tourCap.style.top = tourCap._y.toFixed(1) + 'px'; tourCap.style.bottom = 'auto'; x = tourCap._x; y = tourCap._y;
+  const ln = document.getElementById('tourLine'); if (ln) { const ax = x > cn.sx ? x : x + w; ln.setAttribute('x1', cn.sx); ln.setAttribute('y1', cn.sy); ln.setAttribute('x2', ax); ln.setAttribute('y2', Math.max(y+14, Math.min(y+h-14, cn.sy))); }
+}
+function placeCap(){ if (innerWidth > 700) { anchorCap(); return; } let t = document.getElementById('time').getBoundingClientRect(); const f = document.getElementById('focus').getBoundingClientRect(); if (f.height && f.top > innerHeight/2) t = f; tourCap.style.top = 'auto'; tourCap.style.bottom = (innerHeight - t.top + 8) + 'px'; }
 function pauseTour(){ if (!playing) return; playing = false; setPlayBtn(); }
-function stopTour(){ playing = false; tourI = 0; tourCase = -1; tourCap.classList.remove('show'); cutoff = T_MAX; setPlayBtn(); }
-function tourStop(e){
-  cutGoal = e._t; const cn = caseNodes.find(x => x.ci===e._c);
-  if (cn) { const newCase = e._c !== tourCase; tourCase = e._c;
-    if (newCase) { goal.dist = Math.max(goal.dist, 1500); setTimeout(() => { if (playing && tourCase===e._c) { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist = innerWidth<=700 ? 1100 : 850; } }, 700/tourSpeed); }
+function stopTour(){ playing = false; tourI = 0; tourCase = -1; tourSeen.clear(); tourCap.classList.remove('show'); cutoff = T_MAX; setPlayBtn(); }
+// first sentence(s) of a text, cut to about n characters
+const gist = (t, n) => { t = String(t||'').replace(/\s+/g,' ').trim(); if (!t) return ''; let out = ''; for (const s of t.split(/(?<=[.;·!])\s+/)) { if ((out + ' ' + s).length > n && out) break; out += (out?' ':'') + s; } return out.length > n+10 ? out.slice(0, n).replace(/\s\S*$/,'')+'…' : out; };
+function tourStop(st){
+  const e = st.lead, last = st.evs[st.evs.length-1], ci = st.c, c = cases[ci];
+  cutGoal = last._t; const cn = caseNodes.find(x => x.ci===ci);
+  if (cn) { const newCase = ci !== tourCase; tourCase = ci;
+    if (newCase) { goal.dist = Math.max(goal.dist, 1500); setTimeout(() => { if (playing && tourCase===ci) { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist = innerWidth<=700 ? 1100 : 850; } }, 700/tourSpeed); }
     else { goal.tx=cn.x; goal.ty=cn.y; goal.tz=cn.z; goal.dist *= 1.18; setTimeout(() => { if (playing) goal.dist /= 1.18; }, 900/tourSpeed); goal.yaw += 0.12; } }
-  const ei = events.indexOf(e);
-  tourCap.innerHTML = `<span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> <b>${fmt(e.date)}</b>${govTag(e.date)}<div style="margin-top:4px">${esc(e.title)}</div><div class="cs">◆ ${esc(shortTitle(cases[e._c].title))}</div><div class="hint">πάτα την κάρτα για λεπτομέρειες · ${tourI+1}/${tourEv.length}</div>`;
-  tourCap.dataset.ev = ei; tourCap.classList.remove('show'); void tourCap.offsetWidth; placeCap(); tourCap.classList.add('show');
+  // light up who these events name, and any other case those people also appear in
+  tourP = [...new Set(st.evs.flatMap(x => (x.persons||[]).map(n => byKey.get(personKey(n)))).filter(Boolean))];
+  const links = []; tourP.forEach(p => p.cases.forEach((v, k) => { const kn = caseNodes.find(x => x.ci===+k); if (+k !== ci && kn && kn.t <= last._t) links.push([p, kn]); }));
+  tourF = cn ? new Set([cn, ...tourP, ...links.map(l=>l[1])]) : null;
+  const ttl = c => { const t = cases[c.ci].title.split(/[:–(]/)[0].trim(); return t.length > 70 ? t.slice(0,68)+'…' : t; };
+  const lk = links.sort((a,b)=> a[0].cases.size - b[0].cases.size || b[1].nev - a[1].nev)[0];   // rarer links say more than the PM's 30 cases
+  const conn = lk ? `<div class="cs" style="color:#a0c4ff">🔗 Σύνδεση: ${esc(lk[0].full)} εμφανίζεται και στην υπόθεση «${esc(ttl(lk[1]))}»${links.length>1?` (+${links.length-1} ακόμη)`:''}</div>` : '';
+  // what the case is (first time we visit it) and what this moment means
+  const first = !tourSeen.has(ci); tourSeen.add(ci);
+  // one short phrase only: people read ~3 words a second while the picture moves
+  const line3 = first ? `<div class="ab">${esc(gist(c.summary, 95))}</div>` : lk ? `<div class="cs" style="color:#a0c4ff">🔗 ${esc(lk[0].label)} · και στην υπόθεση «${esc(ttl(lk[1]))}»</div>` : '';
+  tourCap.innerHTML = `<div class="cs" style="margin:0 0 3px">◆ <b style="color:var(--ink)">${esc(ttl(cn))}</b>${first?' · <span style="color:#ffd166">νέα υπόθεση</span>':''} · ${fmt(e.date)}</div>`
+    + `<div style="font-weight:700;font-size:14.5px;line-height:1.35">${esc(e.title)}</div>` + line3
+    + `<div class="hint">πάτα για λεπτομέρειες${st.evs.length>1?` · ${st.evs.length} γεγονότα εδώ`:''} · ${tourI+1}/${tourEv.length}</div>`;
+  tourDur = Math.max(4000, 1200 + tourCap.innerText.replace(/πάτα για λεπτομέρειες.*$/s,'').split(/\s+/).length * 330);
+  tourCap.dataset.ev = events.indexOf(e); tourCap.classList.remove('show'); void tourCap.offsetWidth; tourCap.classList.add('show'); tourCap._w = tourCap._h = 0; FA = null; placeCap();
 }
 tourCap.onclick = () => { pauseTour(); open(eventHTML(+tourCap.dataset.ev)); };
 bSpeed.onclick = () => { tourSpeed = tourSpeed===1 ? 2 : tourSpeed===2 ? 4 : 1; bSpeed.textContent = tourSpeed+'×'; };
 bPlay.onclick = () => {
   if (playing) { pauseTour(); return; }
-  if (tourI===0 || tourI>=tourEv.length) { tourI = 0; tourCase = -1; cutoff = cutGoal = T_MIN; Object.assign(goal, {pitch:-.25}); }
+  if (tourI===0 || tourI>=tourEv.length) { tourI = 0; tourCase = -1; tourSeen.clear(); cutoff = cutGoal = T_MIN; Object.assign(goal, {pitch:-.25}); }
   playing = true; tourNext = 0; setPlayBtn(); requestAnimationFrame(step);
 };
 function step(ts){ if (!playing) return;
@@ -1046,7 +1099,7 @@ renderFocus();
 (function(){ const top = document.getElementById('top'), f = document.getElementById('focus');
   const place = () => { if (innerWidth > 700) { const b = [...top.children].filter(c=>c.offsetParent).reduce((m,c)=>Math.max(m, c.getBoundingClientRect().bottom), 0); f.style.top = Math.round(b + 8) + 'px'; legend.style.top = Math.round(b + 8) + 'px'; } else { f.style.top = ''; legend.style.top = ''; } };
   const ro = new ResizeObserver(() => { place(); fitIso(); }); ro.observe(top); ro.observe(f); addEventListener('resize', () => { place(); fitIso(); }); place(); })();
-window.__web = {nodes, edges, cases, isolate, unisolate, select};
+window.__web = {nodes, edges, cases, events, isolate, unisolate, select};
 requestAnimationFrame(draw);
 })();
 </script>
