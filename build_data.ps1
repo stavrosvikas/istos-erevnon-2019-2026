@@ -18,3 +18,6 @@ foreach ($f in Get-ChildItem "$res\*.json") {
 $js = "window.CASES = [`n" + ($cases -join ",`n") + "`n];`nwindow.POTHEN = $pothen;`nwindow.EXTRA = {`n" + ($extra -join ",`n") + "`n};`nwindow.BUILT = '" + (Get-Date -Format 'yyyy-MM-dd HH:mm') + "';"
 [IO.File]::WriteAllText($out, $js, (New-Object Text.UTF8Encoding $false))
 "Wrote $out ($([math]::Round((Get-Item $out).Length/1KB)) KB, $($cases.Count) case files, $($extra.Count) extra)"
+# bump the cache-busting version of data.js in the pages that load it
+$v = Get-Date -Format 'yyyyMMddHHmm'
+foreach ($p in 'index.html','timeline.html') { $fp = Join-Path $root "map\$p"; if (Test-Path $fp) { $h = [IO.File]::ReadAllText($fp); $h2 = [regex]::Replace($h, 'src="data\.js(\?v=\w+)?"', "src=`"data.js?v=$v`""); if ($h2 -ne $h) { [IO.File]::WriteAllText($fp, $h2, (New-Object Text.UTF8Encoding $false)) } } }

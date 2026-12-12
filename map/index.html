@@ -170,7 +170,7 @@ details.sec summary::-webkit-details-marker{display:none}
   <button id="go" class="on" style="font-size:14px;padding:10px 18px">Μπες στον ιστό</button>
 </div></div>
 
-<script src="data.js"></script>
+<script src="data.js?v=202612122102"></script>
 <script>
 (() => {
 // ================= vocab (all Greek) =================
@@ -762,6 +762,25 @@ panel.addEventListener('click', e => {
 const eur = v => v >= 1e9 ? `€${(v/1e9).toLocaleString('el-GR',{maximumFractionDigits:2})} δισ.` : v >= 1e6 ? `€${(v/1e6).toLocaleString('el-GR',{maximumFractionDigits:1})} εκ.` : `€${Math.round(v).toLocaleString('el-GR')}`;
 const bars = (rows, fmtv, col) => { const mx = Math.max(...rows.map(r=>r[1]||0), 1);
   return `<div class="bars">${rows.map(([k,v,c,note])=>`<div class="br"><span class="bk">${esc(k)}</span><span class="bt"><i style="width:${(v||0)/mx*100}%;background:${c||col||'#7cc4ff'}"></i></span><span class="bv">${v==null?'—':esc(fmtv?fmtv(v):v)}</span>${note?`<span class="bn">${esc(note)}</span>`:''}</div>`).join('')}</div>`; };
+function debtHTML(){
+  const D = EX.party_debt; if (!D) return '';
+  const pts = (D.party_debt||[]);
+  const val = r => +(r.total_debt_eur || r.bank_loans_eur || 0);
+  const PCOL = {'ΝΔ':'#4d96ff','ΠΑΣΟΚ':'#3ddc97','ΣΥΡΙΖΑ':'#ff8fab'};
+  const debtRows = pts.filter(val).sort((a,b)=>a.party.localeCompare(b.party)||a.year-b.year)
+    .map(r=>[`${r.party} ${r.year}`, val(r), PCOL[r.party]||'#aaa', r.total_debt_eur?'σύνολο υποχρεώσεων':'δάνεια τραπεζών']);
+  const fund = pts.filter(r=>+r.state_funding_eur>0).map(r=>[`${r.party} ${r.year}`, +r.state_funding_eur, PCOL[r.party]||'#aaa']);
+  const rows = pts.map(r=>`<div class="row"><b>${esc(r.party)} · ${esc(r.year)}</b> ${TIERS[r.tier]?`<span class="tag ${r.tier}">${esc(TIERS[r.tier].n)}</span>`:''}<br>${esc(r.note)}<div class="src">${link(r.source)}${r.source_date?` · ${fmt(r.source_date)}`:''}</div></div>`).join('');
+  const evs = (D.events||[]).map(e=>`<div class="row"><span class="tag ${e.tier}">${esc(TIERS[e.tier]?.n||e.tier)}</span> <b>${fmt(e.date)}</b>${govTag(e.date)} · ${esc(e.party)}: ${esc(e.title)}<br>${esc(e.detail)}<div class="src">${link(e.source)}</div></div>`).join('');
+  return sec('Χρέη κομμάτων προς τράπεζες', null,
+    `<p style="font-size:13px">Τα κόμματα δανείζονται από τράπεζες και παίρνουν κρατική χρηματοδότηση. Εδώ τα χρέη ανά έτος, όπως δημοσιεύτηκαν.</p>`
+    + bars(debtRows, eur) + (fund.length?`<p class="muted" style="font-size:12px">Ετήσια κρατική χρηματοδότηση:</p>`+bars(fund, eur):'')
+    + `<p class="muted" style="font-size:12px">Οι αριθμοί προέρχονται από ρεπορτάζ και δηλώσεις κομμάτων (ΣΥΡΙΖΑ, ΝΔ) που επικαλούνται τους ισολογισμούς. Δεν έχουν ελεγχθεί απευθείας στους ισολογισμούς της Επιτροπής Ελέγχου της Βουλής.</p>`
+    + `<details class="more"><summary>Ανά έτος, με πηγές (${pts.length})</summary>${rows}</details>`
+    + (evs?`<details class="more"><summary>Γεγονότα (${(D.events||[]).length})</summary>${evs}</details>`:'')
+    + ((D.caveats||[]).length?`<details class="more"><summary>Προσοχή</summary><ul>${D.caveats.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>`:'')
+    + ((D.gaps||[]).length?`<details class="more"><summary>Τι λείπει</summary><ul>${D.gaps.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></details>`:''), true);
+}
 function statsHTML(){
   const yrs = []; for (let y=2019; y<=2026; y++) yrs.push(y);
   const yOf = e => new Date(e._t).getUTCFullYear();
@@ -793,6 +812,7 @@ function statsHTML(){
   ${S ? sec('Η Ελλάδα στους διεθνείς δείκτες, με τα χρόνια', null, series + `<p class="muted" style="font-size:12px">Οι πιο έντονες στήλες είναι 2019 και μετά.</p>`, true) : sec('Σύγκριση με προηγούμενες κυβερνήσεις', null, '<p class="muted">Η συλλογή δεδομένων (δείκτες διαφθοράς, ελευθερίας Τύπου, εξεταστικές επιτροπές ανά κυβέρνηση από το 1974) είναι σε εξέλιξη.</p>', true)}
   ${gov ? sec('Εξεταστικές επιτροπές ανά κυβέρνηση από το 1974', null, gov) : ''}
   ${hist ? sec('Μέγεθος ιστορικών σκανδάλων (για σύγκριση)', null, hist) : ''}
+  ${debtHTML()}
   ${S && (S.caveats_el||[]).length ? sec('Προσοχή στις συγκρίσεις', null, `<ul>${S.caveats_el.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`) : ''}`;
 }
 document.getElementById('bStats').onclick = () => open(statsHTML());
@@ -803,6 +823,10 @@ document.getElementById('go').onclick = () => document.getElementById('intro').c
 addEventListener('keydown', e => { if (e.key==='Escape') { const intro = document.getElementById('intro');
   if (!intro.classList.contains('hide')) intro.classList.add('hide'); else if (panel.classList.contains('open')) { closePanel(); } else if (iso) unisolate(); } });
 renderFocus();
+// keep the focus bar below the toolbar, however many rows the toolbar wraps into
+(function(){ const top = document.getElementById('top'), f = document.getElementById('focus');
+  const place = () => { if (innerWidth > 700) { const b = [...top.children].filter(c=>c.offsetParent).reduce((m,c)=>Math.max(m, c.getBoundingClientRect().bottom), 0); f.style.top = Math.round(b + 8) + 'px'; } else f.style.top = ''; };
+  new ResizeObserver(place).observe(top); addEventListener('resize', place); place(); })();
 window.__web = {nodes, edges, cases, isolate, unisolate};
 requestAnimationFrame(draw);
 })();
