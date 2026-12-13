@@ -72,7 +72,7 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 .rk .hd{display:flex;gap:8px;align-items:baseline;min-width:0}.rk .nm{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk .sc{font-variant-numeric:tabular-nums;color:#ffd166;font-weight:700}
 .rk .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#1a2029;margin:5px 0 4px}.rk .bar i{display:block;height:100%}
-.rk .cs{font-size:11.5px;color:#9aa6b6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .cs{font-size:11.5px;color:#9aa6b6;line-height:1.4;overflow-wrap:anywhere}
 .rkl{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;margin:6px 0 10px}.rkl b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 .ph-row{display:flex;gap:9px;align-items:center;margin-bottom:6px;min-width:0}.ph-row>div{min-width:0}
 .ph-row img,.noph{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:#222a36;display:flex;align-items:center;justify-content:center}
@@ -236,7 +236,7 @@ details.sec summary::-webkit-details-marker{display:none}
   <button id="go" class="on" style="font-size:14px;padding:10px 18px">Μπες στον ιστό</button>
 </div></div>
 
-<script src="data.js?v=202612131934"></script>
+<script src="data.js?v=202612131943"></script>
 <script>
 (() => {
 // ================= vocab (all Greek) =================
@@ -1167,7 +1167,7 @@ function caseHTML(ci){
   const pg = {}; (c.persons||[]).forEach(p => { const k = linkRole(p, c); (pg[k] = pg[k]||[]).push(p); });
   const ppl = (c.persons||[]).length ? `<p class="muted" style="font-size:12.5px;margin:2px 0 8px">Ο λόγος γράφεται κάτω από κάθε όνομα. Νομική εμπλοκή έχουν μόνο όσοι είναι στις ομάδες «Κατηγορείται» ή «Καταδικάστηκε». Το «Υπό έρευνα» σημαίνει ότι γίνεται έρευνα ή ζητήθηκε άρση ασυλίας, χωρίς να έχει ασκηθεί κατηγορία.</p>`
     + Object.keys(pg).sort((a,b)=>LROLE[a].o-LROLE[b].o).map(k=>`<div style="margin:10px 0 4px;font-weight:700;color:${LROLE[k].col}">● ${esc(LROLE[k].n)} <span class="muted">(${pg[k].length})</span></div>` + pg[k].map(pRow).join('')).join('') : '';
-  return `<div class="muted">${esc(CATS[n.cat].n)}</div><h2>${esc(c.title)}</h2>${c.gov_link_el?`<div class="govlink"><b>${({minister_involved:'Εμπλέκεται μέλος της κυβέρνησης',gov_decision:'Απόφαση της κυβέρνησης',omission:'Παράλειψη',institutional:'Θεσμική ευθύνη'})[c.gov_link_type]||'Τι σχέση έχει η κυβέρνηση'}</b> · ${esc(c.gov_link_el)}</div>`:''}${c.level==='advanced'?`<div class="nowbox" style="border-color:#8d99ae"><b>Προχωρημένη προβολή</b><br>${esc(c.level_note_el||'Αμφιλεγόμενο θέμα: δεν υπάρχει επίσημο εύρημα παρανομίας (έγγραφο, απόφαση ή δίωξη). Καταγράφεται για την εικόνα.')}</div>`:''}
+  return `<div class="muted">${esc(CATS[n.cat].n)}</div><h2>${esc(c.title)}</h2>${c.gov_link_el?`<div class="govlink"><b>${({minister_involved:'Εμπλέκεται μέλος της κυβέρνησης',gov_decision:'Απόφαση της κυβέρνησης',omission:'Παράλειψη',institutional:'Θεσμική ευθύνη'})[c.gov_link_type]||'Τι σχέση έχει η κυβέρνηση'}</b> · ${esc(c.gov_link_el)}</div>`:''}${(() => { const g = caseGrav(n.ci); return `<div class="muted" style="margin:4px 0"><b>Βαρύτητα: ${GRAV_N[g.g]}</b> · ${esc(g.why)}</div>`; })()}${c.level==='advanced'?`<div class="nowbox" style="border-color:#8d99ae"><b>Προχωρημένη προβολή</b><br>${esc(c.level_note_el||'Αμφιλεγόμενο θέμα: δεν υπάρχει επίσημο εύρημα παρανομίας (έγγραφο, απόφαση ή δίωξη). Καταγράφεται για την εικόνα.')}</div>`:''}
   ${img?`<img class="hero" src="${esc(imgSrc(img.url))}" alt="" onerror="this.remove()">`:''}
   <div class="glance"><div><b>${ev.length}</b>γεγονότα</div><div><b>${L(c.persons)}</b>πρόσωπα</div><div><b>${L(c.contradictions)}</b>αντιφάσεις</div><div><b>${ev.length?fmt(ev[0].date).replace(/^\d+ /,''):'—'}</b>από</div></div>
   <div style="margin:6px 0 2px">${counts.map(([k,m])=>`<span class="tag ${k}">${esc(TIERS[k].n)}: ${m}</span>`).join(' ')}</div>
@@ -1371,6 +1371,13 @@ document.getElementById('bPothen').onclick = () => open(pothenHTML());
 const RK = {conv:{w:6,n:'Καταδικάστηκε (έστω πρωτόδικα)',c:'#ef476f'}, acc:{w:5,n:'Κατηγορείται / παραπέμφθηκε',c:'#ff7b54'}, probe:{w:4,n:'Ερευνάται',c:'#ffb703'},
   resp:{w:2,n:'Αποφάσισε / υπεύθυνος',c:'#ffd166'}, subj:{w:2,n:'Δική του πράξη ή απόφαση (χωρίς κατηγορία)',c:'#ffd166'}, shield:{w:4,n:'Η Βουλή δεν επέτρεψε τη δίωξη',c:'#ff9e6b'}, inst:{w:1,n:'Θεσμικά αρμόδιος',c:'#8fa3bf'}, order:{w:1,n:'Διέταξε έρευνα (αρμόδιος)',c:'#6f86a8'}, other:{w:0,n:'Αναφέρεται / δήλωσε',c:'#4a5668'}};
 const PM_RE = /Μητσοτάκης/;
+const GRAV = (EX.case_gravity && EX.case_gravity.cases) || {};
+const GRAV_N = {1:'Ελαφριά', 2:'Μεσαία', 3:'Βαριά'};
+// gravity of a case: set by hand in research/case_gravity.json; a new case gets an automatic first guess (lives lost → 3, ≥100 εκατ. € → 2) until it is judged
+function caseGrav(ci){ const c = cases[ci], g = GRAV[c.case_id]; if (g) return g;
+  const txt = `${c.title} ${c.summary||''}`; if (/\d{2,4}\s*(νεκρ|θάνατ|σορο)/.test(txt)) return {g:3, why:'Αυτόματη εκτίμηση: χαμένες ζωές (δεν έχει κριθεί ακόμα)', auto:true};
+  const money = Math.max(0, ...events.filter(e=>e._c===ci).map(e=>+e.amount_eur||0)); if (money >= 1e8) return {g:2, why:'Αυτόματη εκτίμηση: μεγάλο ποσό (δεν έχει κριθεί ακόμα)', auto:true};
+  return {g:1, why:'Αυτόματη εκτίμηση (δεν έχει κριθεί ακόμα)', auto:true}; }
 function rankHTML(){
   const rows = nodes.filter(n => n.type==='person' && n.group==='gov' && n.cases.size).map(n => { const isPM = PM_RE.test(n.full);
     const items = [...n.cases.keys()].filter(ci => caseNodes.some(x=>x.ci===ci)).map(ci => { const p = caseLink(n, ci); let r = linkRole(p, cases[ci]);
@@ -1379,15 +1386,15 @@ function rankHTML(){
       .filter(x => RK[x.r].w > 0);   // a plain mention or a statement does not count
     const DUP = {justice_art86_eppo:{alt:['tempi','opekepe'], min:4}, media_ownership:{alt:['petsas_list_2020'], min:0}};   // only a charge/probe in art. 86 repeats the Tempi/OPEKEPE one
     const kept = items.filter(x => { const d = DUP[cases[x.ci].case_id]; return !(d && RK[x.r].w >= d.min && items.some(y => d.alt.includes(cases[y.ci].case_id) && RK[y.r].w >= RK[x.r].w)); });
-    return {n, items: kept, sc: kept.reduce((a,x)=>a+RK[x.r].w,0)}; }).filter(x=>x.items.length).sort((a,b)=>b.sc-a.sc || b.items.length-a.items.length).slice(0,30);
+    kept.forEach(x => x.g = caseGrav(x.ci).g); return {n, items: kept, sc: kept.reduce((a,x)=>a+RK[x.r].w*x.g,0)}; }).filter(x=>x.items.length).sort((a,b)=>b.sc-a.sc || b.items.length-a.items.length).slice(0,30);
   const max = rows[0]?.sc || 1, pm = nodes.find(n=>n.type==='person'&&PM_RE.test(n.full));
   return `<h2>Ποιος εμφανίζεται στις περισσότερες υποθέσεις</h2>
-  <p class="muted">Μόνο μέλη της κυβέρνησης, διορισμένοι της και στελέχη της ΝΔ. Κάθε υπόθεση μετράει ανάλογα με τον ρόλο του προσώπου σε αυτήν· μια απλή δήλωση ή αναφορά δεν μετράει, και η ίδια πράξη μετράει μία φορά (π.χ. η παραπομπή για τα Τέμπη δεν ξαναμετράει στην υπόθεση «άρθρο 86»). Η εμφάνιση σε υπόθεση <b>δεν σημαίνει ενοχή</b>.</p>
+  <p class="muted">Μόνο μέλη της κυβέρνησης, διορισμένοι της και στελέχη της ΝΔ. Σε κάθε υπόθεση ο βαθμός του ρόλου πολλαπλασιάζεται με τη βαρύτητα της υπόθεσης (ελαφριά ×1, μεσαία ×2, βαριά ×3: χαμένες ζωές, παρακολουθήσεις, εκατοντάδες εκατομμύρια, παράθυρα στη δικαιοσύνη)· μια απλή δήλωση ή αναφορά δεν μετράει, και η ίδια πράξη μετράει μία φορά (π.χ. η παραπομπή για τα Τέμπη δεν ξαναμετράει στην υπόθεση «άρθρο 86»). Η εμφάνιση σε υπόθεση <b>δεν σημαίνει ενοχή</b>.</p>
   <div class="rkl">${Object.values(RK).filter((v,i,a)=>v.w>0 && a.findIndex(x=>x.n===v.n)===i).map(v=>`<span><b style="background:${v.c}"></b>${esc(v.n)} (×${v.w})</span>`).join('')}</div>
   ${pm?`<div class="govlink" style="margin-bottom:8px">Ο πρωθυπουργός (${esc(pm.full)}) μετράει όπως όλοι, στις υποθέσεις όπου κατονομάζεται: σε καθεμία παίρνει τουλάχιστον 1 (θεσμική ευθύνη) ή περισσότερο αν ο ρόλος του εκεί είναι βαρύτερος. Ως επικεφαλής της κυβέρνησης έχει θεσμική ευθύνη και για τις υπόλοιπες, όπου δεν κατονομάζεται.</div>`:''}
   ${rows.map((x,i)=>`<div class="rk" data-node="${x.n.id}"><div class="hd"><span class="muted">${i+1}.</span><span class="nm">${esc(x.n.full)}</span><span class="muted">${x.items.length} υποθ.</span><span class="sc">${x.sc%1?x.sc.toFixed(1):x.sc}</span></div>
-    <div class="bar" style="width:${Math.max(4,x.sc/max*100).toFixed(1)}%">${x.items.slice().sort((a,b)=>RK[b.r].w-RK[a.r].w).map(it=>`<i style="flex:${RK[it.r].w};background:${RK[it.r].c}" title="${esc(cases[it.ci].title)} · ${esc(RK[it.r].n)}"></i>`).join('')}</div>
-    <div class="cs">${x.items.map(it=>esc(shortTitle(cases[it.ci].title))).join(' · ')}</div></div>`).join('')}`;
+    <div class="bar" style="width:${Math.max(4,x.sc/max*100).toFixed(1)}%">${x.items.slice().sort((a,b)=>RK[b.r].w*b.g-RK[a.r].w*a.g).map(it=>`<i style="flex:${RK[it.r].w*it.g};background:${RK[it.r].c}" title="${esc(cases[it.ci].title)} · ${esc(RK[it.r].n)} ×${RK[it.r].w} · βαρύτητα ×${it.g}"></i>`).join('')}</div>
+    <div class="cs">${x.items.map(it=>esc(shortTitle(cases[it.ci].title))+' ('+RK[it.r].w+'×'+it.g+')').join(' · ')}</div></div>`).join('')}`;
 }
 document.getElementById('bRank').onclick = () => open(rankHTML());
 
