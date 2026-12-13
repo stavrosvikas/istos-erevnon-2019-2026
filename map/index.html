@@ -68,6 +68,12 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .pcard{background:#141a23;border:1px solid #232b37;border-radius:10px;padding:10px;min-width:0}
 .pcard.click{cursor:pointer}.pcard.click:hover{border-color:#4d96ff}
+.rk{display:block;padding:8px 6px;border-bottom:1px solid #1d2430;cursor:pointer;min-width:0}.rk:hover{background:#141a23}
+.rk .hd{display:flex;gap:8px;align-items:baseline;min-width:0}.rk .nm{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .sc{font-variant-numeric:tabular-nums;color:#ffd166;font-weight:700}
+.rk .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#1a2029;margin:5px 0 4px}.rk .bar i{display:block;height:100%}
+.rk .cs{font-size:11.5px;color:#9aa6b6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkl{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;margin:6px 0 10px}.rkl b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 .ph-row{display:flex;gap:9px;align-items:center;margin-bottom:6px;min-width:0}.ph-row>div{min-width:0}
 .ph-row img,.noph{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:#222a36;display:flex;align-items:center;justify-content:center}
 
@@ -183,6 +189,7 @@ details.sec summary::-webkit-details-marker{display:none}
     <button id="bCases">Υποθέσεις</button>
     <button id="bStats">Στατιστικά</button>
     <button id="bPothen">Πόθεν έσχες</button>
+    <button id="bRank">Κατάταξη</button>
     <button onclick="location.href='timeline.html'">Χρονολόγιο</button>
     <button id="bHelp">Οδηγός</button>
     <i class="sep"></i>
@@ -229,7 +236,7 @@ details.sec summary::-webkit-details-marker{display:none}
   <button id="go" class="on" style="font-size:14px;padding:10px 18px">Μπες στον ιστό</button>
 </div></div>
 
-<script src="data.js?v=202612131715"></script>
+<script src="data.js?v=202612131738"></script>
 <script>
 (() => {
 // ================= vocab (all Greek) =================
@@ -1282,6 +1289,27 @@ function statsHTML(){
 document.getElementById('bStats').onclick = () => open(statsHTML());
 document.getElementById('bCases').onclick = () => open(casesHTML());
 document.getElementById('bPothen').onclick = () => open(pothenHTML());
+// ranking: government people by how many cases they appear in, weighted by their role in each
+const RK = {conv:{w:6,n:'Καταδικάστηκε (έστω πρωτόδικα)',c:'#ef476f'}, acc:{w:5,n:'Κατηγορείται / παραπέμφθηκε',c:'#ff7b54'}, probe:{w:4,n:'Ερευνάται',c:'#ffb703'},
+  resp:{w:2,n:'Αποφάσισε / υπεύθυνος',c:'#ffd166'}, subj:{w:2,n:'Κεντρικό πρόσωπο',c:'#ffd166'}, inst:{w:1,n:'Θεσμικά αρμόδιος',c:'#8fa3bf'}, other:{w:.5,n:'Αναφέρεται / δήλωσε',c:'#4a5668'}};
+const PM_RE = /Μητσοτάκης/;
+function rankHTML(){
+  const rows = nodes.filter(n => n.type==='person' && n.group==='gov' && n.cases.size && !PM_RE.test(n.full)).map(n => {
+    const items = [...n.cases.keys()].filter(ci => caseNodes.some(x=>x.ci===ci)).map(ci => { const p = caseLink(n, ci); let r = linkRole(p, cases[ci]);
+      if (r==='resp' && /θεσμικ/i.test(p?.role_at_time||'') && (p?.legal_status||'κανένα')==='κανένα') r = 'inst';
+      if (!RK[r]) r = 'other'; return {ci, r}; });
+    return {n, items, sc: items.reduce((a,x)=>a+RK[x.r].w,0)}; }).filter(x=>x.items.length).sort((a,b)=>b.sc-a.sc || b.items.length-a.items.length).slice(0,30);
+  const max = rows[0]?.sc || 1, pm = nodes.find(n=>n.type==='person'&&PM_RE.test(n.full));
+  return `<h2>Ποιος εμφανίζεται στις περισσότερες υποθέσεις</h2>
+  <p class="muted">Μόνο μέλη της κυβέρνησης, διορισμένοι της και στελέχη της ΝΔ. Κάθε υπόθεση μετράει ανάλογα με τον ρόλο του προσώπου σε αυτήν. Η εμφάνιση σε υπόθεση <b>δεν σημαίνει ενοχή</b>.</p>
+  <div class="rkl">${Object.values(RK).filter((v,i,a)=>a.findIndex(x=>x.n===v.n)===i).map(v=>`<span><b style="background:${v.c}"></b>${esc(v.n)} (×${v.w})</span>`).join('')}</div>
+  ${pm?`<div class="govlink" style="margin-bottom:8px">Ο πρωθυπουργός (${esc(pm.full)}) δεν μπαίνει στη λίστα: ως επικεφαλής της κυβέρνησης έχει θεσμική ευθύνη για όλες. Εμφανίζεται ονομαστικά σε ${[...pm.cases.keys()].filter(ci=>caseNodes.some(x=>x.ci===ci)).length} υποθέσεις.</div>`:''}
+  ${rows.map((x,i)=>`<div class="rk" data-node="${x.n.id}"><div class="hd"><span class="muted">${i+1}.</span><span class="nm">${esc(x.n.full)}</span><span class="muted">${x.items.length} υποθ.</span><span class="sc">${x.sc%1?x.sc.toFixed(1):x.sc}</span></div>
+    <div class="bar" style="width:${Math.max(4,x.sc/max*100).toFixed(1)}%">${x.items.slice().sort((a,b)=>RK[b.r].w-RK[a.r].w).map(it=>`<i style="flex:${RK[it.r].w};background:${RK[it.r].c}" title="${esc(cases[it.ci].title)} · ${esc(RK[it.r].n)}"></i>`).join('')}</div>
+    <div class="cs">${x.items.map(it=>esc(shortTitle(cases[it.ci].title))).join(' · ')}</div></div>`).join('')}`;
+}
+document.getElementById('bRank').onclick = () => open(rankHTML());
+
 document.getElementById('bHelp').onclick = () => document.getElementById('intro').classList.remove('hide');
 document.getElementById('go').onclick = () => document.getElementById('intro').classList.add('hide');
 addEventListener('keydown', e => { if (e.key==='Escape') { const intro = document.getElementById('intro');
