@@ -229,7 +229,7 @@ details.sec summary::-webkit-details-marker{display:none}
   <button id="go" class="on" style="font-size:14px;padding:10px 18px">Μπες στον ιστό</button>
 </div></div>
 
-<script src="data.js?v=202612131649"></script>
+<script src="data.js?v=202612131715"></script>
 <script>
 (() => {
 // ================= vocab (all Greek) =================
@@ -434,7 +434,8 @@ const relNode = name => { const k = personKey(name); let p = byKey.get(k); if (p
 const outletRels = []; cases.forEach(c => (c.outlets||[]).forEach(o => o.outlet && o.owner && outletRels.push({a:o.owner, b:o.outlet, type:'ιδιοκτησία',
   detail: o.owner_other_business ? 'Άλλες δραστηριότητες ιδιοκτήτη: '+o.owner_other_business : 'Ιδιοκτήτης του μέσου', tier:'T1', sources:o.sources||[]})));
 const seenRel = new Set();
-[...RELS, ...outletRels].forEach(r => { if (!r.a || !r.b) return; const A = relNode(r.a), B = relNode(r.b); if (A===B) return;
+const inCase = name => { const n = byKey.get(personKey(name)); return !!(n && n.cases && n.cases.size); };   // a relation is shown only if it touches someone who is in a case
+[...RELS, ...outletRels].forEach(r => { if (!r.a || !r.b) return; if (!inCase(r.a) && !inCase(r.b)) return; const A = relNode(r.a), B = relNode(r.b); if (A===B) return;
   const key = [A.id,B.id].sort().join('|')+(RTYPES[r.type]?.n||r.type); if (seenRel.has(key)) return; seenRel.add(key);
   const t = parseDate(r.since); edges.push({a:A, b:B, status:'rel', rtype:r.type, w:1.5, t: t ? Math.max(t, T_MIN) : T_MIN, rel:r}); A.deg++; B.deg++; });
 nodes.forEach(n => { if (n.type==='person' && !n.group) n.group = 'link'; });
