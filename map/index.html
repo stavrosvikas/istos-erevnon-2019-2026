@@ -487,18 +487,19 @@ function freeArea(){
     if (r.top + r.height/2 < H0/2) top = Math.max(top, r.bottom); else bot = Math.min(bot, r.top); }
   return {top: top + 8, bot: bot - 8};
 }
-let isoFitP = null, labelHits = [];
-function fitIso(){ if (!iso || !isoFitP) return; const {outer, R1, n1, two} = isoFitP, mob = innerWidth <= 700;
+let isoFitP = null, labelHits = [], isoRowPx = 99;
+function fitIso(){ if (!iso || !isoFitP) return; const {outer, R1, n1, two, AX = 1, rows = 0} = isoFitP, mob = innerWidth <= 700;
   const fa = freeArea(); const availW = innerWidth - panelW() - (mob ? 90 : 260), availH = (fa.bot - fa.top) - (mob ? 50 : 60);  // side room for labels, vertical room for top/bottom labels
-  goal.dist = Math.max(200, outer * cam.F / (Math.max(300, Math.min(availW, availH))/2));
-  const sc = cam.F/goal.dist; isoNodeR = Math.max(7, Math.min(22, Math.sqrt(4*Math.PI*R1*R1/Math.max(1,n1))*sc*.3)); }
+  goal.dist = Math.max(200, outer * cam.F / Math.max(150, Math.min(availH/2, availW/2/AX)));
+  const sc = cam.F/goal.dist; isoRowPx = rows ? 2*R1/rows*sc : 99;
+  if (rows) { isoNodeR = Math.max(6, Math.min(16, isoRowPx*.36)); return; }
+  isoNodeR = Math.max(7, Math.min(22, (2*Math.PI*R1/Math.max(1,n1))*(two?2:1)*sc*.3)); }
 const posOf = n => (iso && n.ix!=null && isoSet?.has(n)) ? [n.ix, n.iy, n.iz] : [n.x, n.y, n.z];
 function project(n){
   let X=n.x, Y=n.y, Z=n.z;
   if (iso && n.ix!=null && isoSet.has(n)) { let k = Math.max(0, Math.min(1, (isoK - (n._idl||0)) / (1 - (n._idl||0) + 1e-6)));
     k = 1 + 2.2*Math.pow(k-1, 3) + 1.2*Math.pow(k-1, 2);   // ease-out with a slight overshoot
-    const t = performance.now()/1000 + (n._idl||0)*40, w = isoK > .95 ? 6 : 0;   // gentle float once settled
-    X += (n.ix-X)*k + Math.sin(t*.7)*w; Y += (n.iy-Y)*k + Math.cos(t*.6)*w; Z += (n.iz-Z)*k; }
+    X += (n.ix-X)*k; Y += (n.iy-Y)*k; Z += (n.iz-Z)*k; }
   let x=X-cam.tx, y=Y-cam.ty, z=Z-cam.tz;
   const cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw); [x,z] = [x*cy - z*sy, x*sy + z*cy];
   const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch); [y,z] = [y*cp - z*sp, y*sp + z*cp];
@@ -516,7 +517,8 @@ function draw(){
   isoK += ((iso?1:0) - isoK) * (iso ? 0.045 : 0.1);
   if (!(frameN = (frameN+1) % 15)) { placeCatbar(); FA = null; } if (typeof tourCap !== 'undefined') { anchorCap(); document.getElementById('tourSvg').classList.toggle('on', tourCap.classList.contains('show') && innerWidth > 700 && !iso); }
   const pw = panelW(); if (pw !== lastPW) { lastPW = pw; fitIso(); document.body.style.setProperty('--pw', pw+'px'); document.body.classList.toggle('po', pw > 0 && innerWidth < 1200); } CX += ((W - pw)/2 - CX) * 0.15; if (iso) { const fa = freeArea(); CY += ((fa.top + fa.bot)/2 - CY) * 0.2; } else CY += (H/2 - CY) * 0.2;
-  if (!dragging && ((spin && !iso) || (iso && isoK > .9 && !hoverN))) goal.yaw += iso ? 0.0011 : 0.0008;   // an opened case slowly turns, so it reads as a sphere
+  if (spin && !dragging && !iso) goal.yaw += 0.0008;
+  if (iso) { goal.pitch = 0; goal.yaw = Math.round(goal.yaw/(2*Math.PI))*2*Math.PI; }   // an opened case stays flat and facing you, so every name can be read and tapped
   g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
   nodes.forEach(project);
   const F = iso ? (hoverN ? new Set([hoverN, ...[...adj.get(hoverN)].filter(m=>isoSet.has(m))]) : null) : focusSet();
@@ -570,24 +572,26 @@ function draw(){
     const crowded = iso && isoSet.size > 40;
     const showLab = (iso && isoSet.has(n)) || n.type==='hub' || (n.type==='case' && (front || (F && on))) || n===hoverN || n===selN || (F && on) || (n.type==='person' && front && n.group==='gov' && n.deg>=4) || n.ss > 1.5 || (query && n._match);
     if (showLab && (on || !F)) {
-      const fs = iso ? (n===iso ? 18 : 14) : n.type==='hub' ? 17 : n.type==='case' ? 13.5 : 12.5;
+      const fs = iso ? (n===iso ? 18 : isoRowPx < 22 ? 11.5 : isoRowPx < 30 ? 12.5 : 14) : n.type==='hub' ? 17 : n.type==='case' ? 13.5 : 12.5;
       let lx = n.sx, ty = n.sy + r + fs + 3, align = 'center';
       if (iso && n!==iso && n.ia!=null && isoK > .5) {               // labels point outward from the centre
         const dx = n.sx - iso.sx, dy = n.sy - iso.sy, dl = Math.hypot(dx, dy) || 1, c = dx/dl, s = dy/dl;
         align = c > .25 ? 'left' : c < -.25 ? 'right' : 'center';
         lx = n.sx + c*(r+6); ty = n.sy + s*(r+6) + (Math.abs(c) <= .25 ? (s>0 ? fs : -fs*.3 - (n.type==='person'?fs:0)) : fs*.35 - (n.type==='person'?fs*.45:0));
+        if (isoRowPx < 99) { align = c >= 0 ? 'left' : 'right'; lx = n.sx + (c >= 0 ? 1 : -1)*(r+7); ty = n.sy + fs*.35 - (n.type==='person' && isoRowPx >= 30 ? fs*.45 : 0); }   // columns: names straight out to the side
       }
       const lab = iso && n===iso ? shortTitle(n.full).replace('…','') : n.label;
       let role = null, roleCol = '#aab3c0';
       if (iso && n!==iso && n.type==='person') {
         const lk = iso.type==='case' ? caseLink(n, iso.ci) : null, lr = lk ? LROLE[linkRole(lk, cases[iso.ci])] : null;
-        role = lr ? lr.n.replace(/ \(.*\)/,'') : (n.roles[0]||GROUPS[n.group].n).split(/[,(·;]/)[0].slice(0,34); if (lr) roleCol = lr.col; }
+        role = lr ? lr.n.replace(/ \(.*\)/,'') : (n.roles[0]||GROUPS[n.group].n).split(/[,(·;]/)[0].slice(0,34); if (lr) roleCol = lr.col;
+        if (isoRowPx < 30) role = null; }   // tight rows: name only (the dot's colour still shows the role)
       const pri = n===hoverN ? 1e6 : n===selN ? 9e5 : n===iso ? 8e5 : (query && n._match) ? 7e5 : n.type==='hub' ? 6e5 : n.type==='case' ? 5e5 + n.nev : (n.group==='gov' ? 3e5 : 0) + n.deg*100 - n.sz*.01;
       labs.push({n, on, fs, lx, ty, align, lab, role, roleCol, pri, alpha: on ? (iso ? 1 : Math.min(1, .5 + 1500/n.sz*.45)) : .18});
     }
   }
   // labels last, most important first; a label that would overlap one already drawn is skipped (hover shows it)
-  labelHits = [];
+  labelHits = []; window.__lh = labelHits;
   labs.forEach(L => { if (L.n._lshow) L.pri += 5e4; }); labs.sort((a,b)=>b.pri-a.pri); const placed = []; const drawn = new Set();
   if (typeof tourCap !== 'undefined' && tourCap.classList.contains('show')) { if (innerWidth > 700 && tourCap._w && tourCap._x != null) placed.push([tourCap._x-4, tourCap._y-4, tourCap._x+tourCap._w+4, tourCap._y+tourCap._h+4]); else if (!(frameN % 15)) tourCap._r = tourCap.getBoundingClientRect(); const r = tourCap._r; if (innerWidth <= 700 && r) placed.push([r.left-4, r.top-4, r.right+4, r.bottom+4]); }   // names never hide under the tour card
   const hit = (x0,y0,x1,y1) => placed.some(q => x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1]);
@@ -600,6 +604,8 @@ function draw(){
     if (L.role) { g.font = rf; w = Math.max(w, g.measureText(L.role).width); g.font = `${n.type==='person'?600:700} ${L.fs}px system-ui,Segoe UI,sans-serif`; }
     let x0 = L.align==='left' ? L.lx : L.align==='right' ? L.lx - w : L.lx - w/2, y0 = L.ty - L.fs, y1 = L.ty + (L.role ? L.fs : 0) + 4;
     const xmax = W - (innerWidth > 700 ? panelW() : 0) - 6;
+    if (iso && isoRowPx < 99 && n!==iso && L.align!=='center') { const room = L.align==='left' ? xmax - L.lx : L.lx - 6;
+      if (w > room && room > 40) { let t = L.lab; while (t.length > 4 && g.measureText(t+'…').width > room) t = t.slice(0,-1); L.lab = t.trimEnd()+'…'; w = Math.min(w, room); } }
     if (L.align!=='center' && (x0 < 6 || x0 + w > xmax)) {   // no room beside the node: put the label above it instead
       L.align = 'center'; L.lx = n.sx; L.ty = n.sy - (n.sr||8) - 6 - (L.role ? L.fs : 0); x0 = L.lx - w/2; y0 = L.ty - L.fs; y1 = L.ty + (L.role ? L.fs : 0) + 4; }
     const sh = x0 < 6 ? 6 - x0 : x0 + w > xmax ? xmax - (x0 + w) : 0;   // keep labels on screen
@@ -635,7 +641,7 @@ cv.addEventListener('pointermove', e => {
   if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
   if (pts.size===2) { const [a,b] = [...pts.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]); if (pinchD) goal.dist = Math.max(250, Math.min(4200, goal.dist * pinchD / d)); pinchD = d; return; }
   if (dragging) { const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; moved += Math.abs(dx)+Math.abs(dy);
-    if (dragBtn===2 || e.shiftKey) { const k = cam.dist/cam.F; const cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw);
+    if (dragBtn===2 || e.shiftKey || iso) { const k = cam.dist/cam.F; const cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw);
       goal.tx -= (dx*cy)*k; goal.tz -= (-dx*sy)*k; goal.ty -= dy*k; }
     else { goal.yaw += dx*0.006; goal.pitch = Math.max(-1.4, Math.min(1.4, goal.pitch + dy*0.005)); }
     hoverTip(null); return; }
@@ -701,38 +707,40 @@ function isolate(n){
   edges.forEach(e => { if (e.status!=='rel') return;
     for (const [p,o] of [[e.a,e.b],[e.b,e.a]]) if (s.has(p) && !s.has(o) && !parent.has(o) && p!==n) parent.set(o, p);
     if (e.a===n && !s.has(e.b)) parent.set(e.b, n); if (e.b===n && !s.has(e.a)) parent.set(e.a, n); });
-  const ring2 = innerWidth <= 700 && ring1.length > 14 ? [] : [...parent.keys()]; ring2.forEach(m => s.add(m));   // phones: keep only the direct ring
+  const ring2 = (innerWidth <= 700 && ring1.length > 14) || ring1.length > 14 || ring1.length + parent.size > 30 ? [] : [...parent.keys()];   // big cases: only direct links, so nothing piles up (open a person to see their own relations) ring2.forEach(m => s.add(m));   // phones: keep only the direct ring
   nodes.forEach(m => { m.ix = m.iy = m.iz = null; });
-  // the opened case becomes its own sphere: direct links spread evenly over a sphere (Fibonacci), their own links on an outer shell
-  const two = false, R1 = Math.max(300, Math.sqrt(ring1.length) * 120), R1b = R1, R2 = R1 + 230;
+  // the opened case lies flat, facing you: direct links on a ring (two radii when many), their own links fanned out beyond
+  const two = ring1.length > 18;
+  const R1 = Math.max(300, ring1.length*(two?95:150)/(2*Math.PI)), R1b = R1 + (two ? 150 : 0), R2 = R1b + 300;
   n.ix = n.x; n.iy = n.y; n.iz = n.z; n.ia = null;
-  const dir = new Map(), GA = Math.PI * (3 - Math.sqrt(5)), N1 = Math.max(1, ring1.length);
-  ring1.forEach((m,i) => { const yy = N1 === 1 ? 0 : 1 - 2*(i + .5)/N1, rr = Math.sqrt(1 - yy*yy), th = i*GA - Math.PI/2;
-    let d = [Math.cos(th)*rr, yy*.92, Math.sin(th)*rr];
-    if (N1 <= 4) { const a2 = i/N1*2*Math.PI + (N1===1 ? 0 : Math.PI/2); d = [Math.cos(a2), Math.sin(a2)*.8, .35*Math.sin(i*1.7)]; const l = Math.hypot(...d); d = d.map(c=>c/l); }   // few links: spread around, not stacked
-    dir.set(m, d); m.ia = 0;
-    m.ix = n.x + d[0]*R1; m.iy = n.y + d[1]*R1; m.iz = n.z + d[2]*R1; });
+  // stretch the ring into an ellipse that fills the free screen area (screens are wider than tall: more room for names on the sides)
+  const fa0 = freeArea(), aW = innerWidth - (innerWidth > 700 && panel.classList.contains('open') ? panel.offsetWidth : 0) - (innerWidth <= 700 ? 90 : 300), aH = Math.max(200, (fa0.bot - fa0.top) - 60);
+  const AX = Math.max(1, Math.min(2.4, aW / aH));
+  const ang = new Map();
+  // weight of each link: convicted/accused sit closest to the centre, probed/responsible in the middle, the rest further out
+  const IMP = {conv:0, acc:0, probe:1, subj:1, resp:1, acq:1, biz:2, inv:2, fam:2, seek:2, expert:2, wit:2, vic:2, say:2, ment:2};
+  const impOf = m => { const ci = n.type==='case' ? n.ci : m.ci, pn = n.type==='case' ? m : n; if (ci==null || pn.type!=='person') return 2;
+    const lk = caseLink(pn, ci); const k = lk ? linkRole(lk, cases[ci]) : 'ment'; return IMP[k] ?? 2; };
+  const cols = ring1.length > 14;   // many people: two curved columns, names outward, one under the other, so every name fits and can be tapped
+  if (cols) { const half = Math.ceil(ring1.length/2), Ry = R1;
+    ring1.forEach((m,i) => { const left = i >= half, k = left ? i - half : i, cnt = left ? ring1.length - half : half;
+      const yy = -Ry + 2*Ry*(k + .5)/cnt, bow = Math.sqrt(Math.max(0, 1 - (yy/Ry)**2));
+      const xx = (left ? -1 : 1) * Ry*AX*([.42, .62, .84][impOf(m)] + .16*bow); m.ix = n.x + xx; m.iy = n.y + yy; m.iz = n.z; m.ia = Math.atan2(yy, xx); ang.set(m, m.ia); }); }
+  else ring1.forEach((m,i) => { const a = -Math.PI/2 + i/ring1.length*2*Math.PI, r = ((two && i%2) ? R1b : R1) * [.78, .95, 1.12][impOf(m)]; ang.set(m,a); m.ia = a; m.ix = n.x + Math.cos(a)*r*AX; m.iy = n.y + Math.sin(a)*r; m.iz = n.z; });
   const kids = new Map(); ring2.forEach(m => { const p = parent.get(m); (kids.get(p) || kids.set(p,[]).get(p)).push(m); });
-  const avg = [0,1,2].map(k => -[...dir.values()].reduce((t,d)=>t+d[k],0)), al = Math.hypot(...avg);
-  const away = al > .3 ? avg.map(c=>c/al) : [-1, 0, 0];   // links of the centre itself go where there is room
-  for (const [p, ks] of kids) { const d0 = dir.get(p) || away;
-    ks.forEach((m,i) => { const a = i*2.4, sp = .28 + .06*Math.sqrt(i);   // a small cluster on the outer shell, beyond the person it hangs from
-      const t1 = Math.abs(d0[1]) < .9 ? [0,1,0] : [1,0,0];
-      const u = [d0[1]*t1[2]-d0[2]*t1[1], d0[2]*t1[0]-d0[0]*t1[2], d0[0]*t1[1]-d0[1]*t1[0]], ul = Math.hypot(...u) || 1;
-      const v = [d0[1]*u[2]-d0[2]*u[1], d0[2]*u[0]-d0[0]*u[2], d0[0]*u[1]-d0[1]*u[0]];
-      const d = d0.map((c,k) => c + (u[k]/ul*Math.cos(a) + v[k]/ul*Math.sin(a))*sp), dl = Math.hypot(...d);
-      m.ia = 0; m.ix = n.x + d[0]/dl*R2; m.iy = n.y + d[1]/dl*R2; m.iz = n.z + d[2]/dl*R2; }); }
+  for (const [p, ks] of kids) { const base = ang.has(p) ? ang.get(p) : Math.PI/2; const step = Math.min(.16, 1.2/ks.length);
+    ks.forEach((m,i) => { const a = base + (i-(ks.length-1)/2)*step; const r = R2 + (i%2)*110; m.ia = a; m.ix = n.x + Math.cos(a)*r*AX; m.iy = n.y + Math.sin(a)*r; m.iz = n.z; }); }
   // each node unfolds on its own slightly different timing, so the sphere opens organically rather than in one jump
   [...s].forEach((m,i) => { m._idl = n === m ? 0 : .05 + Math.random()*.35; });
   iso = n; isoSet = s; cutoff = T_MAX; playing = false; isoK = 0; tourCap.classList.remove('show'); setPlayBtn();
   isoEvents = (n.type==='case' ? events.filter(e=>e._c===n.ci) : events.filter(e => (e.persons||[]).some(p=>personKey(p)===personKey(n.full)))).sort((a,b)=>a._t-b._t);
-  const outer = (ring2.length ? R2 : R1) + 30;
+  const outer = (ring2.length ? R2 + 110 : R1b) + 60;
   const mob = innerWidth <= 700;
   const top = new Set(ring1.slice().sort((a,b)=>(b.group==='gov')-(a.group==='gov') || b.deg-a.deg).slice(0, mob ? 10 : 999));
   nodes.forEach(m => m._isoLab = !mob || top.has(m) || ring1.length + ring2.length <= 14);
   goal.yaw = Math.round(cam.yaw/(2*Math.PI))*2*Math.PI; goal.pitch = 0;
   goal.tx=n.x; goal.ty=n.y; goal.tz=n.z;
-  isoFitP = {outer, R1, n1: ring1.length, two}; fitIso();
+  isoFitP = {outer: cols ? R1 + 20 : outer, R1, n1: ring1.length, two, AX, rows: cols ? Math.ceil(ring1.length/2) : 0}; fitIso();
   setLegend(false);
   renderFocus();
 }
@@ -1215,7 +1223,7 @@ renderFocus();
 (function(){ const top = document.getElementById('top'), f = document.getElementById('focus');
   const place = () => { if (innerWidth > 700) { const b = [...top.children].filter(c=>c.offsetParent).reduce((m,c)=>Math.max(m, c.getBoundingClientRect().bottom), 0); f.style.top = Math.round(b + 8) + 'px'; legend.style.top = Math.round(b + 8) + 'px'; } else { f.style.top = ''; legend.style.top = ''; } };
   const ro = new ResizeObserver(() => { place(); fitIso(); }); ro.observe(top); ro.observe(f); addEventListener('resize', () => { place(); fitIso(); }); place(); })();
-window.__web = {tourPreview: i => { tourI = i; tourStop(tourEv[i]); }, tourEv, nodes, edges, cases, events, isolate, unisolate, select};
+window.__web = {get isoSet(){ return isoSet; }, tourPreview: i => { tourI = i; tourStop(tourEv[i]); }, tourEv, nodes, edges, cases, events, isolate, unisolate, select};
 requestAnimationFrame(draw);
 })();
 </script>
