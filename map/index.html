@@ -63,7 +63,7 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 .li .c{margin-left:auto;color:var(--mute);font-size:11px}
 #help{font-size:12px;color:#c5ccd6;line-height:1.5}
 #help b{color:#fff}
-#hover{position:fixed;pointer-events:none;z-index:7;max-width:300px;font-size:12.5px;display:none}
+#hover{position:fixed;pointer-events:none;z-index:40;max-width:300px;font-size:12.5px;display:none}
 #strip{cursor:ew-resize}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .pcard{background:#141a23;border:1px solid #232b37;border-radius:10px;padding:10px;min-width:0}
@@ -93,7 +93,7 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 .src{font-size:12px}
 .row{padding:8px 0;border-bottom:1px solid #1a2130;min-width:0;overflow-wrap:anywhere}
 .row > *{max-width:100%}
-#panel{overflow-x:hidden}
+#panel{overflow-x:hidden}.offs{margin:4px 0 2px;font-size:13.5px;line-height:1.45}.offs b{font-weight:650}
 #isoKey{position:fixed;left:14px;bottom:96px;z-index:6;display:none;max-width:290px;font-size:12px;padding:8px 11px;max-height:45vh;overflow:auto}
 body.iso #isoKey{display:block}#isoKey summary{cursor:pointer;font-weight:700;font-size:12.5px}
 #isoKey .k{display:flex;align-items:center;gap:7px;margin:4px 0;line-height:1.25}#isoKey svg{flex:none}
@@ -236,7 +236,7 @@ details.sec summary::-webkit-details-marker{display:none}
   <button id="go" class="on" style="font-size:14px;padding:10px 18px">Μπες στον ιστό</button>
 </div></div>
 
-<script src="data.js?v=202612131842"></script>
+<script src="data.js?v=202612131934"></script>
 <script>
 (() => {
 // ================= vocab (all Greek) =================
@@ -289,7 +289,7 @@ const STATUS = {
 const LROLE = {
   conv:{n:'Καταδικάστηκε', col:'#ff2e3b', o:0}, acc:{n:'Κατηγορείται', col:'#ff8c42', o:1},
   probe:{n:'Υπό έρευνα, χωρίς κατηγορία ακόμα', col:'#ffb26b', o:2},
-  subj:{n:'Στο επίκεντρο (χωρίς κατηγορία)', col:'#ffc8a8', o:3},
+  subj:{n:'Η υπόθεση αφορά δική του πράξη ή απόφαση (χωρίς κατηγορία)', col:'#ffc8a8', o:3}, shield:{n:'Η Βουλή δεν επέτρεψε τη δίωξη', col:'#ff9e6b', o:2},
   acq:{n:'Αθωώθηκε', col:'#9be564', o:4},
   resp:{n:'Θεσμική ευθύνη (δεν κατηγορείται)', col:'#ffd166', o:5},
   biz:{n:'Επιχειρηματική πλευρά (ανάδοχος, ιδιοκτήτης)', col:'#2ec4b6', o:6},
@@ -299,14 +299,18 @@ const LROLE = {
   seek:{n:'Ζητά διερεύνηση / δικαίωση', col:'#64dfdf', o:9},
   expert:{n:'Πραγματογνώμονας / ειδικός', col:'#a0c4ff', o:10},
   wit:{n:'Μάρτυρας', col:'#7cc4ff', o:11}, vic:{n:'Θύμα / στόχος', col:'#c77dff', o:12},
-  say:{n:'Δήλωσε / τοποθετήθηκε', col:'#aab3c0', o:13}, ment:{n:'Αναφέρεται (δεν κατηγορείται)', col:'#8892a3', o:14},
+  say:{n:'Δήλωσε / τοποθετήθηκε', col:'#aab3c0', o:13}, ment:{n:'Αναφέρεται (δεν κατηγορείται)', col:'#8892a3', o:14}, inst:{n:'Θεσμικά αρμόδιος (χωρίς εύρημα προσωπικής ευθύνης)', col:'#8fa3bf', o:6},
 };
 const ACC = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 // Why is a person in a case? Legal status first; then what the text says they did.
 // hand-checked corrections where the wording misleads the automatic grouping
 const LROLE_FIX = {
-  'justice_leadership_appointments|Κώστας Τσιάρας':'resp','justice_leadership_appointments|Γιώργος Φλωρίδης':'resp','justice_leadership_appointments|Ισίδωρος Ντογιάκος':'subj','justice_leadership_appointments|Ευαγγελία Νίκα':'subj','justice_leadership_appointments|Ιωάννα Κλάπα':'subj','justice_leadership_appointments|Γεωργία Αδειλίνη':'subj','justice_leadership_appointments|Κωνσταντίνος Τζαβέλλας':'subj','justice_leadership_appointments|Ευάγγελος Μπακέλας':'subj','justice_leadership_appointments|Παναγιώτης Λυμπερόπουλος':'subj','justice_leadership_appointments|Μιχάλης Πικραμμένος':'subj','justice_wiretaps|Ισίδωρος Ντογιάκος':'subj','justice_wiretaps|Γεωργία Αδειλίνη':'subj','justice_wiretaps|Αχιλλέας Ζήσης':'subj','justice_wiretaps|Κωνσταντίνος Τζαβέλλας':'subj','justice_wiretaps|Ευάγγελος Μπακέλας':'subj','justice_wiretaps|Βασιλική Βλάχου':'subj','justice_wiretaps|Ευδοκία Πούλου':'ment','justice_wiretaps|Χρήστος Ράμμος':'say','justice_art86_eppo|Λάουρα Κοβέσι':'say','justice_art86_eppo|Κώστας Αχ. Καραμανλής':'acc','justice_art86_eppo|Χρήστος Τριαντόπουλος':'acc','justice_art86_eppo|Χρήστος Σπίρτζης':'ment','justice_art86_eppo|Σωτήρης Μπακαΐμης':'inv_pros','justice_art86_eppo|Ιωάννα Κλάπα':'say','justice_art86_eppo|Δημήτρης Μητρούλιας':'inv_pros','justice_art86_eppo|Σπήλιος Λιβανός':'subj','justice_art86_eppo|Φωτεινή Αραμπατζή':'subj','justice_art86_eppo|Κώστας Τσιάρας':'probe','justice_art86_eppo|Κυριάκος Μητσοτάκης':'say','justice_eu_rule_of_law|Γιώργος Φλωρίδης':'resp','justice_eu_rule_of_law|Γεωργία Αδειλίνη':'ment','justice_eu_rule_of_law|Κωνσταντίνος Τζαβέλλας':'ment',
-  'opekepe|Γιώργος Μυλωνάκης':'resp','tempi|Σωτήρης Μπακαΐμης':'inv_pros','tempi|Γεώργιος Μαραγκός':'expert','tempi|Γιώργος Φλωρίδης':'resp',
+  'gap_slapp_dimitriadis|Νικόλας Λεοντόπουλος':'vic','gap_slapp_dimitriadis|Θοδωρής Χονδρόγιαννος':'vic','gap_slapp_dimitriadis|Χριστόφορος Κάσδαγλης':'vic','gap_slapp_dimitriadis|Δημήτρης Τερζής':'vic','justice_leadership_appointments|Ιωσήφ Τσαλαγανίδης':'subj','justice_leadership_appointments|Βασίλειος Πλιώτας':'subj','media_ownership|Ντόρα Μπακογιάννη':'fam','media_ownership|Ευάγγελος Μαρινάκης':'biz',
+  'hlt_esy_shortages_ministers|Βασίλης Κικίλιας':'inst','hlt_esy_shortages_ministers|Θάνος Πλεύρης':'inst','hlt_esy_shortages_ministers|Μιχάλης Χρυσοχοΐδης':'inst','hlt_esy_shortages_ministers|Άδωνις Γεωργιάδης':'inst','hen_audit_hospital_procurement|Άδωνις Γεωργιάδης':'inst','hlt_eopyy_clinic_overcharges_ombudsman|Άδωνις Γεωργιάδης':'inst','hlt_eopyy_audit_court_2024_2026|Άδωνις Γεωργιάδης':'inst',
+  'recycling_houses_texan|Μάκης Βορίδης':'inst','recycling_houses_texan|Τάκης Θεοδωρικάκος':'inst','justice_eppo_vs_greek_authorities_2026|Άδωνις Γεωργιάδης':'say','justice_eppo_vs_greek_authorities_2026|Γιώργος Φλωρίδης':'resp','tempi|Γιώργος Φλωρίδης':'inst','cult_odap_tenders_2026|Λίνα Μενδώνη':'inst','pylos_shipwreck_2023|Δανιήλ Εσδράς':'inst','hen_agrinio_icu_covid|Γιάννης Κοτσιόπουλος':'order','hen_agrinio_icu_covid|Βασίλης Κοντοζαμάνης':'ment','off_poleodomies_gg_2026|Ευθύμιος Μπακογιάννης':'ment','opekepe|Σπήλιος Λιβανός':'shield','opekepe|Φωτεινή Αραμπατζή':'shield',   // checked one by one 13/12: same act counted once, corrective acts and statements carry no weight
+  'justice_art86_eppo|Σπήλιος Λιβανός':'shield','justice_art86_eppo|Φωτεινή Αραμπατζή':'shield','off_patsis_2022|Κυριάκος Μητσοτάκης':'ment',
+  'justice_leadership_appointments|Κώστας Τσιάρας':'resp','justice_leadership_appointments|Γιώργος Φλωρίδης':'resp','justice_leadership_appointments|Ισίδωρος Ντογιάκος':'subj','justice_leadership_appointments|Ευαγγελία Νίκα':'subj','justice_leadership_appointments|Ιωάννα Κλάπα':'subj','justice_leadership_appointments|Γεωργία Αδειλίνη':'subj','justice_leadership_appointments|Κωνσταντίνος Τζαβέλλας':'subj','justice_leadership_appointments|Ευάγγελος Μπακέλας':'subj','justice_leadership_appointments|Παναγιώτης Λυμπερόπουλος':'subj','justice_leadership_appointments|Μιχάλης Πικραμμένος':'subj','justice_wiretaps|Ισίδωρος Ντογιάκος':'subj','justice_wiretaps|Γεωργία Αδειλίνη':'subj','justice_wiretaps|Αχιλλέας Ζήσης':'subj','justice_wiretaps|Κωνσταντίνος Τζαβέλλας':'subj','justice_wiretaps|Ευάγγελος Μπακέλας':'subj','justice_wiretaps|Βασιλική Βλάχου':'subj','justice_wiretaps|Ευδοκία Πούλου':'ment','justice_wiretaps|Χρήστος Ράμμος':'say','justice_art86_eppo|Λάουρα Κοβέσι':'say','justice_art86_eppo|Κώστας Αχ. Καραμανλής':'acc','justice_art86_eppo|Χρήστος Τριαντόπουλος':'acc','justice_art86_eppo|Χρήστος Σπίρτζης':'ment','justice_art86_eppo|Σωτήρης Μπακαΐμης':'inv_pros','justice_art86_eppo|Ιωάννα Κλάπα':'say','justice_art86_eppo|Δημήτρης Μητρούλιας':'inv_pros','justice_art86_eppo|Κώστας Τσιάρας':'probe','justice_art86_eppo|Κυριάκος Μητσοτάκης':'say','justice_eu_rule_of_law|Γιώργος Φλωρίδης':'resp','justice_eu_rule_of_law|Γεωργία Αδειλίνη':'ment','justice_eu_rule_of_law|Κωνσταντίνος Τζαβέλλας':'ment',
+  'opekepe|Γιώργος Μυλωνάκης':'resp','tempi|Σωτήρης Μπακαΐμης':'inv_pros','tempi|Γεώργιος Μαραγκός':'expert',
   'tempi|Νίκος Ανδρουλάκης':'say','media_ownership|Θεμιστοκλής Αλαφούζος':'biz','media_ownership|Θεόδωρος Κυριακού':'biz','opekepe|Λάουρα Κοβέσι':'inv_pros',
   'tempi|Βασίλης Οικονόμου':'say','tempi|Μπαρτζόπουλος (πραγματογνώμονας)':'expert','rule_of_law_eu_coe|Παύλος Μαρινάκης':'say',
   'tempi|Ιωάννης Ξιφαράς':'ment','choriatiko_2026|Αλέξανδρος Κολιάδης':'ment','tempi|Δημήτρης Καρώνης':'expert'};
@@ -426,8 +430,21 @@ function person(name, role, status, ci){
     if (status && (pc.status==='κανένα' || pc.status==='αναφέρεται')) pc.status = status; }
   return p;
 }
-cases.forEach((c, ci) => (c.persons||[]).forEach(p => p.name && person(p.name, p.role_at_time, p.legal_status, ci)));
-events.forEach(e => (e.persons||[]).forEach(n => { if(!n) return; const p = person(n, null, null, e._c); const pc = p.cases.get(e._c);
+// 13/12: people outside the government who only made a statement or are only mentioned stay out of the web (noise),
+// unless they have a direct tie (family, business) to someone else in the same case
+const NOISE = new Set(); cases.forEach((c, ci) => { const ks = new Set((c.persons||[]).map(p => personKey(p.name)));
+  (c.persons||[]).forEach(p => { if (!p.name || p.legal_status==='θύμα' || classify(p.role_at_time, p.legal_status)==='gov') return;
+    if (!['ment','say'].includes(linkRole(p, c))) return;
+    const k = personKey(p.name); if (RELS.some(r => (personKey(r.a)===k && ks.has(personKey(r.b))) || (personKey(r.b)===k && ks.has(personKey(r.a))))) return;
+    NOISE.add(ci+'|'+k); }); });
+const GOVN = new Set(); cases.forEach(c => (c.persons||[]).forEach(p => p.name && classify(p.role_at_time, p.legal_status)==='gov' && GOVN.add(personKey(p.name))));
+events.forEach(e => { const c = cases[e._c]; if (!c) return; const ks = new Set((c.persons||[]).map(p => personKey(p.name)));
+  (e.persons||[]).forEach(n => { const k = personKey(n||''); if (!k || ks.has(k) || GOVN.has(k)) return;
+    const fx = LROLE_FIX[c.case_id+'|'+n]; if (fx && fx!=='ment' && fx!=='say') return;   // named only inside an event of this case
+    if (RELS.some(r => (personKey(r.a)===k && ks.has(personKey(r.b))) || (personKey(r.b)===k && ks.has(personKey(r.a))))) return;
+    NOISE.add(e._c+'|'+k); }); });
+cases.forEach((c, ci) => (c.persons||[]).forEach(p => p.name && !NOISE.has(ci+'|'+personKey(p.name)) && person(p.name, p.role_at_time, p.legal_status, ci)));
+events.forEach(e => (e.persons||[]).forEach(n => { if(!n || NOISE.has(e._c+'|'+personKey(n))) return; const p = person(n, null, null, e._c); const pc = p.cases.get(e._c);
   pc.n++; if (e._t >= T_MIN) pc.t = Math.min(pc.t, e._t); p.nev++; }));
 // unnamed groups (e.g. "16 μέλη πληρώματος") stay; drop nodes with no case
 nodes.filter(n=>n.type==='person').forEach(p => {
@@ -448,7 +465,11 @@ const outletRels = []; cases.forEach(c => (c.outlets||[]).forEach(o => o.outlet 
   detail: o.owner_other_business ? 'Άλλες δραστηριότητες ιδιοκτήτη: '+o.owner_other_business : 'Ιδιοκτήτης του μέσου', tier:'T1', sources:o.sources||[]})));
 const seenRel = new Set();
 const inCase = name => { const n = byKey.get(personKey(name)); return !!(n && n.cases && n.cases.size); };   // a relation is shown only if it touches someone who is in a case
-[...RELS, ...outletRels].forEach(r => { if (!r.a || !r.b) return; if (!inCase(r.a) && !inCase(r.b)) return; const A = relNode(r.a), B = relNode(r.b); if (A===B) return;
+const MEDIA_RE = /ΣΚΑΪ|SKAI|MEGA|ANT1|Antenna|Alpha|Star|Open|Καθημεριν|Τα Νέα|Βήμα|Πρώτο Θέμα|Παραπολιτικ|Documento|ΕφΣυν|iefimerida|Newsbomb|Ναυτεμπορικ|Ελεύθερος Τύπος|Media|Dimera|Alter Ego|Primos|CNN/i;
+const isOrg = name => entNames.has(personKey(name)) || ENT_RE.test(name);
+// 13/12: a relation is shown only between two people who are both in a case, or between such a person and an organisation of the case (never a media outlet, never a third person)
+[...RELS].forEach(r => { if (!r.a || !r.b) return; const ia = inCase(r.a), ib = inCase(r.b);
+  if (!(ia && ib) && !((ia && isOrg(r.b) && !MEDIA_RE.test(r.b)) || (ib && isOrg(r.a) && !MEDIA_RE.test(r.a)))) return; const A = relNode(r.a), B = relNode(r.b); if (A===B) return;
   const key = [A.id,B.id].sort().join('|')+(RTYPES[r.type]?.n||r.type); if (seenRel.has(key)) return; seenRel.add(key);
   const t = parseDate(r.since); edges.push({a:A, b:B, status:'rel', rtype:r.type, w:1.5, t: t ? Math.max(t, T_MIN) : T_MIN, rel:r}); A.deg++; B.deg++; });
 nodes.forEach(n => { if (n.type==='person' && !n.group) n.group = 'link'; });
@@ -687,6 +708,7 @@ function draw(){
     let blocked = L.pri < 8e5 && hit(x0-3, y0, x0+w+3, y1);
     if (blocked && iso) {   // in an opened case try other spots around the dot before hiding the name
       const r0 = n.sr||8, hh = y1 - y0, opts = [[n.sx - w/2, n.sy - r0 - 6 - hh + L.fs, 'center'], [n.sx - w/2, n.sy + r0 + 6 + L.fs, 'center'], [n.sx + r0 + 6, n.sy + L.fs*.35, 'left'], [n.sx - r0 - 6 - w, n.sy + L.fs*.35, 'right']];
+      for (const dy of [-1.15, 1.15, -2.3, 2.3]) { opts.push([n.sx + r0 + 6, n.sy + L.fs*(.35+dy), 'left'], [n.sx - r0 - 6 - w, n.sy + L.fs*(.35+dy), 'right']); }   // a little above/below, beside the dot
       for (const [ax, ty, al] of opts) { const ay0 = ty - L.fs, ay1 = ty + (L.role ? L.fs : 0) + 4;
         if (ax < 6 || ax + w > xmax || ay0 < 4) continue;
         if (!hit(ax-3, ay0, ax+w+3, ay1)) { x0 = ax; y0 = ay0; y1 = ay1; L.ty = ty; L.align = al; L.lx = al==='center' ? ax + w/2 : al==='left' ? ax : ax + w; blocked = false; break; } } }
@@ -764,7 +786,7 @@ function hoverTip(n, x, y){
   else if (n.type==='case') { const c = cases[n.ci]; h = `<b>${esc(c.title)}</b><br><span class="muted">${esc(CATS[n.cat].n)} · ${n.nev} γεγονότα · ${n.deg} πρόσωπα · ${(c.contradictions||[]).length} αντιφάσεις</span>`; }
   else if (iso && iso.type==='case' && caseLink(n, iso.ci)) { const lk = caseLink(n, iso.ci), lr = LROLE[linkRole(lk, cases[iso.ci])];
     h = (photoOf(n.full)?`<img src="${esc(imgSrc(photoOf(n.full).url))}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;float:left;margin:0 8px 4px 0">`:'') + `<b>${esc(n.full)}</b><br><span class="muted">${esc(lk.role_at_time||'')}</span><br><span style="color:${lr.col};font-weight:700">● ${esc(lr.n)}</span><div style="clear:both;margin-top:4px"><b>Γιατί είναι εδώ:</b> ${esc(lk.relation||'—')}</div>`; }
-  else h = (photoOf(n.full)?`<img src="${esc(photoOf(n.full).url)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;float:left;margin:0 8px 4px 0">`:'') + `<b>${esc(n.full)}</b><br><span class="muted">${esc(n.roles[0]||GROUPS[n.group].n)}</span><br>${edges.filter(e=>e.status==='rel'&&(e.a===n||e.b===n)).slice(0,5).map(e=>{const o=e.a===n?e.b:e.a; return `<span style="color:${RTYPES[e.rtype]?.col||'#a0c4ff'}">┅</span> ${esc(RTYPES[e.rtype]?.n||e.rtype)}: ${esc(o.full)}`}).join('<br>')}${edges.some(e=>e.status==='rel'&&(e.a===n||e.b===n))?'<br>':''}${[...n.cases.keys()].map(ci=>{ const lr = LROLE[linkRole(caseLink(n, ci), cases[ci])]; return `<span style="color:${lr.col}">●</span> ${esc(shortTitle(cases[ci].title))} <span class="muted">(${esc(lr.n)})</span>`; }).join('<br>')}`;
+  else h = (photoOf(n.full)?`<img src="${esc(photoOf(n.full).url)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;float:left;margin:0 8px 4px 0">`:'') + `<b>${esc(n.full)}</b><br><span class="muted">${esc((()=>{ const L = officeLines(n).lines; const x = L[L.length-1]; return x ? x.t + (x.d ? ' · ' + x.d : '') : GROUPS[n.group].n; })())}</span><br>${edges.filter(e=>e.status==='rel'&&(e.a===n||e.b===n)).slice(0,5).map(e=>{const o=e.a===n?e.b:e.a; return `<span style="color:${RTYPES[e.rtype]?.col||'#a0c4ff'}">┅</span> ${esc(RTYPES[e.rtype]?.n||e.rtype)}: ${esc(o.full)}`}).join('<br>')}${edges.some(e=>e.status==='rel'&&(e.a===n||e.b===n))?'<br>':''}${[...n.cases.keys()].map(ci=>{ const lr = LROLE[linkRole(caseLink(n, ci), cases[ci])]; return `<span style="color:${lr.col}">●</span> ${esc(shortTitle(cases[ci].title))} <span class="muted">(${esc(lr.n)})</span>`; }).join('<br>')}`;
   tip.innerHTML = h + `<div class="muted" style="margin-top:4px;font-size:11px">κλικ για λεπτομέρειες · διπλό κλικ για να πας κοντά</div>`;
   tip.style.display='block'; tip.style.left = Math.min(x+16, innerWidth-320)+'px'; tip.style.top = Math.min(y+16, innerHeight-160)+'px';
 }
@@ -1169,13 +1191,33 @@ function caseHTML(ci){
   ${sec('Ίχνη προς έλεγχο (social, ανεξάρτητα μέσα, Βουλή)', L(c._leads), L(c._leads)?`<p class="muted" style="font-size:12px">Δεν είναι αποδείξεις. Δείχνουν πού αξίζει να ψάξει κανείς, μαζί με ό,τι τα στηρίζει ή τα διαψεύδει.</p>`+c._leads.map(l=>{const tr = TIERS[l.tier]?l.tier:'L4'; return `<div class="row"><span class="tag ${tr}">${esc(TIERS[tr].n)}</span> <b>${l.date?fmt(l.date):'χωρίς ημερομηνία'}</b> · ${esc(l.platform)} · ${esc(l.author)}<br>${esc(l.claim)}<br><span class="muted">Στήριξη ή διάψευση: ${esc(l.corroboration||'—')}</span><div class="src">${link(l.url)}</div></div>`}).join(''):'')}
   ${sec('Ανοιχτά ερωτήματα', L(c.open_questions), L(c.open_questions)?`<ul>${c.open_questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:'')}`;
 }
+// one line per public office, with its dates (research/offices.json); case-specific wording stays in each case row
+const OFF = (EX.offices && EX.offices.people) || {};
+const fmtD = d => { d = String(d||''); const m = d.match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/); if (!m) return d; return m[3] ? `${+m[3]}/${+m[2]}/${m[1]}` : m[2] ? `${+m[2]}/${m[1]}` : m[1]; };
+const offKey = t => norm(String(t).replace(/\(.*?\)/g,' ').split(/[·;,]|\s(?:από|έως|μέχρι)\s|\s\d/)[0]).replace(/^πρωην\s+/,'').trim();
+function officeLines(p){
+  const o = OFF[p.full];
+  if (o && (o.offices||[]).length) {   // curated: group stints of the same post
+    const g = new Map(); for (const x of o.offices) { const k = norm(x.t); if (!g.has(k)) g.set(k, {t:x.t, r:[]}); g.get(k).r.push(x.to ? `${fmtD(x.from)}–${fmtD(x.to)}` : x.from ? `από ${fmtD(x.from)}` : ''); }
+    return {lines:[...g.values()].map(v => ({t:v.t, d:v.r.filter(Boolean).join(' και ')})), src:o.source};
+  }
+  // fallback: merge the case wordings of the same post, keep any dates once, drop the case-specific notes
+  const g = new Map();
+  for (const r of p.roles) { const base = r.replace(/\(.*?\)/g,'').split(/[·;]|\.\s/)[0].replace(/\s(?:από\s)?\d[\d\/.\s–-]*(?:και από [\d\/.]+)?\s*$/,'').replace(/,\s*$/,'').trim(); if (!base) continue;
+    const k = offKey(base); const dm = r.match(/(?:από\s+)?\d{1,2}[\/.]\d{1,2}[\/.]\d{4}(?:\s*[–-]\s*\d{1,2}[\/.]\d{1,2}[\/.]\d{4})?(?:\s+και από\s+\d{1,2}[\/.]\d{1,2}[\/.]\d{4})?|(?:από\s+)?\d{4}\s*[–-]\s*\d{4}|από\s+(?:το\s+)?\d{1,2}?\/?\d{4}/);
+    const cur = g.get(k); if (!cur) g.set(k, {t:base, d:dm?dm[0]:''}); else { if (!cur.d && dm) cur.d = dm[0]; if (base.length > cur.t.length && !/πρώην/i.test(base)) cur.t = base; } }
+  // a bare generic word ("Υπουργός") says nothing next to the real post
+  const L = [...g.values()]; return {lines: L.filter(x => !(/^(Υπουργός|Υφυπουργός)$/i.test(x.t) && L.length > 1)), src:null};
+}
+function officeHTML(p){ const {lines, src} = officeLines(p); if (!lines.length) return '';
+  return `<div class="offs">${lines.map(x=>`<div><b>${esc(x.t)}</b>${x.d?` <span class="muted">· ${esc(x.d)}</span>`:''}</div>`).join('')}${src?`<div class="muted" style="font-size:10.5px">Θέσεις: ${link(src)}</div>`:''}</div>`; }
 function personHTML(p){
   const ev = events.filter(e => (e.persons||[]).some(n=>personKey(n)===personKey(p.full)));
   const po = psOf(p.full);
   const ph = photoOf(p.full);
   return `<div style="overflow:hidden">${ph?`<img class="ph" src="${esc(imgSrc(ph.url))}" alt="" onerror="this.remove()">`:''}<div class="muted">${esc(GROUPS[p.group].n)}</div><h2>${esc(p.full)}</h2>
-  <div class="muted">${p.roles.map(esc).join('<br>')}</div>${ph?`<div class="muted" style="font-size:10.5px;clear:both">Φωτ.: ${esc(ph.license)} · ${esc(ph.author||'')}</div>`:''}</div>
-  ${sec('Υποθέσεις όπου εμφανίζεται', p.cases.size, [...p.cases.keys()].map(ci=>{ const lk = caseLink(p, ci), lr = LROLE[linkRole(lk, cases[ci])]; return `<div class="row click" data-node="c${ci}" style="border-left:3px solid ${lr.col};padding-left:8px"><b>${esc(cases[ci].title)}</b><br><span style="color:${lr.col};font-weight:700">● ${esc(lr.n)}</span><div><span class="muted">Γιατί είναι εδώ:</span> ${whyOf(lk || {name:p.full}, ci)}</div></div>`; }).join(''), true)}
+  ${officeHTML(p)}${ph?`<div class="muted" style="font-size:10.5px;clear:both">Φωτ.: ${esc(ph.license)} · ${esc(ph.author||'')}</div>`:''}</div>
+  ${sec('Υποθέσεις όπου εμφανίζεται', p.cases.size, [...p.cases.keys()].map(ci=>{ const lk = caseLink(p, ci), lr = LROLE[linkRole(lk, cases[ci])]; return `<div class="row click" data-node="c${ci}" style="border-left:3px solid ${lr.col};padding-left:8px"><b>${esc(cases[ci].title)}</b><br><span style="color:${lr.col};font-weight:700">● ${esc(lr.n)}</span>${lk&&lk.role_at_time?`<div><span class="muted">Ως:</span> ${esc(lk.role_at_time)}</div>`:''}<div><span class="muted">Γιατί είναι εδώ:</span> ${whyOf(lk || {name:p.full}, ci)}</div></div>`; }).join(''), true)}
   ${sec('Σχέσεις', edges.filter(e=>e.status==='rel'&&(e.a===p||e.b===p)).length, relRows(p).replace(/^<h3>.*?<\/h3>/,''), true)}
   ${po && po.available!==false ? sec('Περιουσία ανά χρονιά (πόθεν έσχες)', null, pothenPersonHTML(po, p), true) : ''}
   ${sec('Γεγονότα όπου κατονομάζεται', ev.length, ev.map(evRow).join(''))}
@@ -1327,19 +1369,22 @@ document.getElementById('bCases').onclick = () => open(casesHTML());
 document.getElementById('bPothen').onclick = () => open(pothenHTML());
 // ranking: government people by how many cases they appear in, weighted by their role in each
 const RK = {conv:{w:6,n:'Καταδικάστηκε (έστω πρωτόδικα)',c:'#ef476f'}, acc:{w:5,n:'Κατηγορείται / παραπέμφθηκε',c:'#ff7b54'}, probe:{w:4,n:'Ερευνάται',c:'#ffb703'},
-  resp:{w:2,n:'Αποφάσισε / υπεύθυνος',c:'#ffd166'}, subj:{w:2,n:'Κεντρικό πρόσωπο',c:'#ffd166'}, inst:{w:1,n:'Θεσμικά αρμόδιος',c:'#8fa3bf'}, order:{w:1,n:'Διέταξε έρευνα (αρμόδιος)',c:'#6f86a8'}, other:{w:0,n:'Αναφέρεται / δήλωσε',c:'#4a5668'}};
+  resp:{w:2,n:'Αποφάσισε / υπεύθυνος',c:'#ffd166'}, subj:{w:2,n:'Δική του πράξη ή απόφαση (χωρίς κατηγορία)',c:'#ffd166'}, shield:{w:4,n:'Η Βουλή δεν επέτρεψε τη δίωξη',c:'#ff9e6b'}, inst:{w:1,n:'Θεσμικά αρμόδιος',c:'#8fa3bf'}, order:{w:1,n:'Διέταξε έρευνα (αρμόδιος)',c:'#6f86a8'}, other:{w:0,n:'Αναφέρεται / δήλωσε',c:'#4a5668'}};
 const PM_RE = /Μητσοτάκης/;
 function rankHTML(){
-  const rows = nodes.filter(n => n.type==='person' && n.group==='gov' && n.cases.size && !PM_RE.test(n.full)).map(n => {
+  const rows = nodes.filter(n => n.type==='person' && n.group==='gov' && n.cases.size).map(n => { const isPM = PM_RE.test(n.full);
     const items = [...n.cases.keys()].filter(ci => caseNodes.some(x=>x.ci===ci)).map(ci => { const p = caseLink(n, ci); let r = linkRole(p, cases[ci]);
-      if (r==='resp' && /θεσμικ/i.test(p?.role_at_time||'') && (p?.legal_status||'κανένα')==='κανένα') r = 'inst';
-      if (!RK[r]) r = 'other'; return {ci, r}; }).filter(x => RK[x.r].w > 0);   // a plain mention or a statement does not count
-    return {n, items, sc: items.reduce((a,x)=>a+RK[x.r].w,0)}; }).filter(x=>x.items.length).sort((a,b)=>b.sc-a.sc || b.items.length-a.items.length).slice(0,30);
+      if (r==='resp' && (/θεσμικ/i.test(p?.role_at_time||'') || /δεν υπαρχει ευρημα/.test(ACC(p?.relation))) && /^(κανένα|αναφέρεται|)$/.test(p?.legal_status||'')) r = 'inst';
+      if (!RK[r]) r = 'other'; if (isPM && RK[r].w < 1) r = 'inst'; return {ci, r}; })   // the PM answers institutionally for every case he is named in
+      .filter(x => RK[x.r].w > 0);   // a plain mention or a statement does not count
+    const DUP = {justice_art86_eppo:{alt:['tempi','opekepe'], min:4}, media_ownership:{alt:['petsas_list_2020'], min:0}};   // only a charge/probe in art. 86 repeats the Tempi/OPEKEPE one
+    const kept = items.filter(x => { const d = DUP[cases[x.ci].case_id]; return !(d && RK[x.r].w >= d.min && items.some(y => d.alt.includes(cases[y.ci].case_id) && RK[y.r].w >= RK[x.r].w)); });
+    return {n, items: kept, sc: kept.reduce((a,x)=>a+RK[x.r].w,0)}; }).filter(x=>x.items.length).sort((a,b)=>b.sc-a.sc || b.items.length-a.items.length).slice(0,30);
   const max = rows[0]?.sc || 1, pm = nodes.find(n=>n.type==='person'&&PM_RE.test(n.full));
   return `<h2>Ποιος εμφανίζεται στις περισσότερες υποθέσεις</h2>
-  <p class="muted">Μόνο μέλη της κυβέρνησης, διορισμένοι της και στελέχη της ΝΔ. Κάθε υπόθεση μετράει ανάλογα με τον ρόλο του προσώπου σε αυτήν· μια απλή δήλωση ή αναφορά δεν μετράει. Η εμφάνιση σε υπόθεση <b>δεν σημαίνει ενοχή</b>.</p>
+  <p class="muted">Μόνο μέλη της κυβέρνησης, διορισμένοι της και στελέχη της ΝΔ. Κάθε υπόθεση μετράει ανάλογα με τον ρόλο του προσώπου σε αυτήν· μια απλή δήλωση ή αναφορά δεν μετράει, και η ίδια πράξη μετράει μία φορά (π.χ. η παραπομπή για τα Τέμπη δεν ξαναμετράει στην υπόθεση «άρθρο 86»). Η εμφάνιση σε υπόθεση <b>δεν σημαίνει ενοχή</b>.</p>
   <div class="rkl">${Object.values(RK).filter((v,i,a)=>v.w>0 && a.findIndex(x=>x.n===v.n)===i).map(v=>`<span><b style="background:${v.c}"></b>${esc(v.n)} (×${v.w})</span>`).join('')}</div>
-  ${pm?`<div class="govlink" style="margin-bottom:8px">Ο πρωθυπουργός (${esc(pm.full)}) δεν μπαίνει στη λίστα: ως επικεφαλής της κυβέρνησης έχει θεσμική ευθύνη για όλες. Εμφανίζεται ονομαστικά σε ${[...pm.cases.keys()].filter(ci=>caseNodes.some(x=>x.ci===ci)).length} υποθέσεις.</div>`:''}
+  ${pm?`<div class="govlink" style="margin-bottom:8px">Ο πρωθυπουργός (${esc(pm.full)}) μετράει όπως όλοι, στις υποθέσεις όπου κατονομάζεται: σε καθεμία παίρνει τουλάχιστον 1 (θεσμική ευθύνη) ή περισσότερο αν ο ρόλος του εκεί είναι βαρύτερος. Ως επικεφαλής της κυβέρνησης έχει θεσμική ευθύνη και για τις υπόλοιπες, όπου δεν κατονομάζεται.</div>`:''}
   ${rows.map((x,i)=>`<div class="rk" data-node="${x.n.id}"><div class="hd"><span class="muted">${i+1}.</span><span class="nm">${esc(x.n.full)}</span><span class="muted">${x.items.length} υποθ.</span><span class="sc">${x.sc%1?x.sc.toFixed(1):x.sc}</span></div>
     <div class="bar" style="width:${Math.max(4,x.sc/max*100).toFixed(1)}%">${x.items.slice().sort((a,b)=>RK[b.r].w-RK[a.r].w).map(it=>`<i style="flex:${RK[it.r].w};background:${RK[it.r].c}" title="${esc(cases[it.ci].title)} · ${esc(RK[it.r].n)}"></i>`).join('')}</div>
     <div class="cs">${x.items.map(it=>esc(shortTitle(cases[it.ci].title))).join(' · ')}</div></div>`).join('')}`;

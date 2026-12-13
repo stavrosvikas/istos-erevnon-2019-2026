@@ -777,7 +777,7 @@ window.CASES = [
  "case_id": "media_ownership",
  "title": "Ιδιοκτησία ΜΜΕ, κρατικό χρήμα και σχέσεις με την εξουσία (2019–2026)",
  "category": "Τύπος / κράτος δικαίου",
- "summary": "Τα μεγάλα ιδιωτικά κανάλια ανήκουν σε λίγες οικογένειες/επιχειρηματίες με κύρια δραστηριότητα εκτός ΜΜΕ: Αλαφούζος (ΣΚΑΪ, Καθημερινή· ναυτιλία, Παναθηναϊκός), Μαρινάκης (MEGA, Τα Νέα, Βήμα, in.gr· ναυτιλία, Ολυμπιακός), Βαρδινογιάννηδες (Star, Alpha μέσω Motor Oil/Primos Media· πετρέλαια), Κυριακού (ANT1/Antenna· 30% MBC από το 2022), Σαββίδης (Open, Έθνος· PAOK, λιμάνι Θεσσαλονίκης), Μελισσανίδης (Naftemporiki από 2021, 51% ΕφΣυν από Σεπτ. 2025· Aegean Oil, ΑΕΚ). Η ιδιοκτησία είναι τεκμηριωμένο γεγονός (ΕΣΡ/ΓΕΜΗ/Media Ownership Monitor/IPI). Κρατικό χρήμα: η «λίστα Πέτσα» του 2020 (~€19,8 εκατ., 1.232 μέσα) μοιράστηκε με κριτήρια που δεν δημοσιεύτηκαν ποτέ· το Documento αποκλείστηκε εντελώς και, σύμφωνα με δημοσιογραφικές αναλύσεις/IPI, τα αντιπολιτευόμενα μέσα έλαβαν δυσανάλογα λιγότερα. Επιπλέον: απαλλαγή από το τέλος αδείας €21 εκατ. (2020), €25,3 εκατ. σε κανάλια (2022), €6,8 εκατ. ασφαλιστικές εισφορές (2023). Οι προσωπικές/πολιτικές σχέσεις ιδιοκτητών–κυβέρνησης που αναφέρονται (π.χ. Μαρινάκης–Ντόρα Μπακογιάννη, Αλαφούζος και Κυριακού–οικογένεια Μητσοτάκη, Κεφαλογιάννηδες–Βαρδινογιάννηδες) προέρχονται από έκθεση ΜΚΟ (IPI/MFRR) και όχι από πρωτογενή έγγραφα· ο Μαρινάκης έχει παράλληλα δημόσια αντιπαραχθεί με τον πρωθυπουργό (2022). Δείκτες: RSF 108η (2022), 107η (2023), 88η (2024), 89η (2025), 86η (2026) – τελευταία στην ΕΕ· CMPF/MPM 2026: συνολικός κίνδυνος 64%, κίνδυνος συγκέντρωσης/διαφάνειας υψηλός. Νόμος 5253/2025 (EMFA) επιβάλλει δημοσιοποίηση ιδιοκτησίας και κρατικής διαφήμισης (προθεσμία 30/6/2026). Η επιρροή των ιδιοκτητών στο περιεχόμενο είναι συμπέρασμα, όχι αποδεδειγμένο γεγονός.",
+ "summary": "Κρατικό χρήμα: η «λίστα Πέτσα» του 2020 (~€19,8 εκατ., 1.232 μέσα) μοιράστηκε με κριτήρια που δεν δημοσιεύτηκαν ποτέ· το Documento αποκλείστηκε εντελώς και, σύμφωνα με δημοσιογραφικές αναλύσεις/IPI, τα αντιπολιτευόμενα μέσα έλαβαν δυσανάλογα λιγότερα. Επιπλέον: απαλλαγή από το τέλος αδείας €21 εκατ. (2020), €25,3 εκατ. σε κανάλια (2022), €6,8 εκατ. ασφαλιστικές εισφορές (2023). Οι προσωπικές/πολιτικές σχέσεις ιδιοκτητών–κυβέρνησης που αναφέρονται (π.χ. Μαρινάκης–Ντόρα Μπακογιάννη, Αλαφούζος και Κυριακού–οικογένεια Μητσοτάκη, Κεφαλογιάννηδες–Βαρδινογιάννηδες) προέρχονται από έκθεση ΜΚΟ (IPI/MFRR) και όχι από πρωτογενή έγγραφα· ο Μαρινάκης έχει παράλληλα δημόσια αντιπαραχθεί με τον πρωθυπουργό (2022). Δείκτες: RSF 108η (2022), 107η (2023), 88η (2024), 89η (2025), 86η (2026) – τελευταία στην ΕΕ· CMPF/MPM 2026: συνολικός κίνδυνος 64%, κίνδυνος συγκέντρωσης/διαφάνειας υψηλός. Νόμος 5253/2025 (EMFA) επιβάλλει δημοσιοποίηση ιδιοκτησίας και κρατικής διαφήμισης (προθεσμία 30/6/2026). Η επιρροή των ιδιοκτητών στο περιεχόμενο είναι συμπέρασμα, όχι αποδεδειγμένο γεγονός.",
  "status_today": "Δεκέμβριος 2026: Ισχύει ο ν. 5253/2025 (ιδιοκτησία και κρατική διαφήμιση πρέπει να δημοσιεύονται στα sites των μέσων· επίβλεψη ΕΣΡ). Η Ελλάδα είναι 86η στον RSF 2026 (τελευταία στην ΕΕ από το 2022). Ιδιοκτησιακές μεταβολές 2025: Alter Ego Media εισήχθη στο Χρηματιστήριο (27/1/2025)· η United Group απέκτησε από την Primos Media το 50% του Alpha (έγκριση ΕΕ 2025)· ο Μελισσανίδης έλαβε το 51% της ΕφΣυν (Σεπτ. 2025)· διαπραγματεύσεις Σαββίδη–Μάρη για το Open (Ιαν. 2025) – η ολοκλήρωση δεν επιβεβαιώθηκε στις πηγές που είδα. Δεν βρέθηκε δημόσια, ανά μέσο, ανάλυση της κρατικής διαφήμισης 2021–2025 στις πηγές της έρευνας.",
  "events": [
   {
@@ -807,20 +807,6 @@ window.CASES = [
     "Κυριάκος Μητσοτάκης"
    ],
    "amount_eur": null
-  },
-  {
-   "date": "2019-11",
-   "title": "Ο Ευάγγελος Μαρινάκης (Alter Ego) αποκτά το σήμα και την ταινιοθήκη του MEGA",
-   "detail": "Η προσφορά της Alter Ego ήταν €33.999.999 έναντι €33 εκατ. της Liquorina Limited. Η Alter Ego είχε ήδη αποκτήσει το DOL (Τα Νέα, Βήμα) και 22% του MEGA το 2017 (IPI). Τα κανάλια «One» της ομάδας εκπέμπουν εθνικά από τα τέλη του 2019.",
-   "tier": "L3",
-   "sources": [
-    "https://greekreporter.com/2019/11/01/businessman-evangelos-marinakis-obtains-mega-tv-trademark-and-archive/",
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ],
-   "persons": [
-    "Ευάγγελος Μαρινάκης"
-   ],
-   "amount_eur": 33999999
   },
   {
    "date": "2020-03",
@@ -917,19 +903,6 @@ window.CASES = [
   },
   {
    "date": "2021-04",
-   "title": "Ο Δημήτρης Μελισσανίδης αποκτά τη Ναυτεμπορική",
-   "detail": "Ο Μελισσανίδης και ο γιος του απέκτησαν την εφημερίδα, το naftemporiki.gr και το τυπογραφείο (Απρ. 2021)· το Σεπτ. 2022 ξεκίνησε το Naftemporiki TV. Επιχειρηματικά: Aegean Oil, ναυτιλιακές (HEC Europe, Aegean Shipping Management), ΑΕΚ· πρώην βασικός μέτοχος ΟΠΑΠ (πώληση στην Allwyn το 2022). Η έκθεση τονίζει στενούς δεσμούς του με την Εκκλησία.",
-   "tier": "L1",
-   "sources": [
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ],
-   "persons": [
-    "Δημήτρης Μελισσανίδης"
-   ],
-   "amount_eur": null
-  },
-  {
-   "date": "2021-04",
    "title": "RSF 2021: Ελλάδα 70ή",
    "detail": "Η Ελλάδα υποχώρησε κατά 5 θέσεις σε σχέση με το 2020 (65η κατά συμπερασμό· το 2019 δεν επαληθεύτηκε).",
    "tier": "L3",
@@ -949,20 +922,6 @@ window.CASES = [
     "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
    ],
    "persons": [],
-   "amount_eur": null
-  },
-  {
-   "date": "2022-03",
-   "title": "Η MBC Group (Σαουδική Αραβία) αποκτά 30% της Antenna TV/ANT1",
-   "detail": "Η Media Capital Partners ελέγχεται 70% από την Antenna Media (οικογένεια Κυριακού, επικεφαλής Θεόδωρος Κυριακού) και 30% από την MBC Initiatives. Η Antenna ανήκει σε ομάδα με ναυτιλιακές ρίζες (Minos Kyriakou).",
-   "tier": "L1",
-   "sources": [
-    "https://media-ownership.eu/findings/countries/greece/",
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ],
-   "persons": [
-    "Θεόδωρος Κυριακού"
-   ],
    "amount_eur": null
   },
   {
@@ -990,20 +949,6 @@ window.CASES = [
    ],
    "persons": [],
    "amount_eur": 25300000
-  },
-  {
-   "date": "2022-11-08",
-   "title": "Ο Ευάγγελος Μαρινάκης καλεί τον πρωθυπουργό να διαλευκάνει την υπόθεση παρακολουθήσεων",
-   "detail": "Δήλωση του ιδιοκτήτη της Alter Ego: ο πρωθυπουργός παραδέχθηκε ότι υπάρχει δίκτυο παρακολουθήσεων με Predator· ζητά να κινηθεί κατά των υπευθύνων. Δείχνει ότι σχέσεις ιδιοκτήτη–κυβέρνησης δεν είναι ενιαίες· δεν τεκμηριώνει από μόνη της τη στάση της συντακτικής γραμμής.",
-   "tier": "L2",
-   "sources": [
-    "https://in.gr/2022/11/08/english-edition/statement-vangelis-marinakis/amp"
-   ],
-   "persons": [
-    "Ευάγγελος Μαρινάκης",
-    "Κυριάκος Μητσοτάκης"
-   ],
-   "amount_eur": null
   },
   {
    "date": "2023-10",
@@ -1042,50 +987,6 @@ window.CASES = [
    "amount_eur": null
   },
   {
-   "date": "2025-01-27",
-   "title": "Η Alter Ego Media εισάγεται στο Χρηματιστήριο Αθηνών",
-   "detail": "Σύμφωνα με δημοσίευμα, ο Μαρινάκης δήλωσε ότι κατέχει το 75% των μετοχών κατά την έναρξη διαπραγμάτευσης. Ως εισηγμένη, η εταιρεία εξαιρείται από τη δημοσιοποίηση πραγματικών δικαιούχων στο sites της κατά τον ν. 5253/2025.",
-   "tier": "L3",
-   "sources": [
-    "https://www.in.gr/2025/01/28/english-edition/alter-ego-media-ipo-game-changer-media-sector/amp/",
-    "https://www.newmoney.gr/roh/palmos-oikonomias/epixeiriseis/alter-ego-media-sto-75-to-pososto-ton-metochon-tou-vangeli-marinaki/amp/",
-    "https://www.skai.gr/news/politics/neo-topio-diafaneias-sta-mme-oles-oi-allages"
-   ],
-   "persons": [
-    "Ευάγγελος Μαρινάκης"
-   ],
-   "amount_eur": null
-  },
-  {
-   "date": "2025-01-02",
-   "title": "Πληροφορίες για συμφωνία Σαββίδη–Δ. Μάρη για το Open (~€37,5 εκατ.)",
-   "detail": "Το Open είχε ζημίες μετά φόρων €26,83 εκατ. το 2023 (New Money). Η ολοκλήρωση της πώλησης δεν επιβεβαιώθηκε στις πηγές μου· το Open παραμένει στο όνομα Σαββίδη (Dimera Media) κατά το ΕΣΡ/MOM 2022.",
-   "tier": "L3",
-   "sources": [
-    "https://en.protothema.gr/2025/01/02/maris-and-savvidis-close-to-a-deal-for-the-open-for-a-price-of-e37-5-million/",
-    "https://media-ownership.eu/findings/countries/greece/"
-   ],
-   "persons": [
-    "Ιβάν Σαββίδης"
-   ],
-   "amount_eur": 37500000
-  },
-  {
-   "date": "2025-04-30",
-   "title": "Η ΕΕ εγκρίνει την απόκτηση από την United Group του 50% του Alpha (από την Primos Media) – κοινός έλεγχος με τη Motor Oil",
-   "detail": "Ο Alpha ελέγχεται κατ' ισομοιρία από Motor Oil Hellas (οικογένεια Βαρδινογιάννη) και, πλέον, United Group. Ημερομηνία από MLex (δευτερογενής πηγή).",
-   "tier": "L1",
-   "sources": [
-    "https://www.mlex.com/mlex/articles/2332239/united-group-and-motor-oil-hellas-see-acquisition-of-alpha-satellite-approved",
-    "https://eur-lex.europa.eu/eli/C/2025/1998/oj/eng",
-    "https://www.advanced-television.com/2025/06/16/united-media-acquires-a-50-equity-stake-in-alpha-tv/"
-   ],
-   "persons": [
-    "Βαρδής Βαρδινογιάννης"
-   ],
-   "amount_eur": null
-  },
-  {
    "date": "2025-05",
    "title": "RSF 2025: Ελλάδα 89η/180 (σκορ 55,37) – τελευταία στην ΕΕ· HRW: «Από το κακό στο χειρότερο»",
    "detail": "Οικονομικός δείκτης 127η, πολιτικός 94η, κοινωνικός 124η. Ο RSF: λίγοι επιχειρηματίες ελέγχουν τα περισσότερα μέσα με στενούς δεσμούς με την πολιτική ελίτ· ο κυβερνητικός εκπρόσωπος εποπτεύει τα δημόσια μέσα· ΕΣΡ βραδύ και αναποτελεσματικό. Η HRW (8/5/2025) καταγράφει επίσης ένα ΜΜΕ-πεδίο που κυριαρχείται από ιδιοκτήτες με σχέσεις με το κυβερνών κόμμα (παραθέτει εκτιμήσεις Vouliwatch, RSF).",
@@ -1108,34 +1009,6 @@ window.CASES = [
    ],
    "persons": [],
    "amount_eur": null
-  },
-  {
-   "date": "2025-07",
-   "title": "Η Alter Ego Media εξαγοράζει τον όμιλο Newsit–Tlife",
-   "detail": "Ιδιοκτησιακή μεταβολή που καταγράφει ο CMPF (MPM 2026).",
-   "tier": "L1",
-   "sources": [
-    "https://cmpf.eui.eu/country/greece/"
-   ],
-   "persons": [
-    "Ευάγγελος Μαρινάκης"
-   ],
-   "amount_eur": null
-  },
-  {
-   "date": "2025-09-22",
-   "title": "Ο Δημήτρης Μελισσανίδης αποκτά το 51% της Εφημερίδας των Συντακτών",
-   "detail": "Η γενική συνέλευση του συνεταιρισμού ενέκρινε ομόφωνα την πώληση. Τίμημα ~>€5 εκατ. (περιλαμβάνει επενδυτικό πρόγραμμα) και εξόφληση οφειλών/μισθών (δημοσίευμα Protothema, μέσο με πολιτική γραμμή αντίθετη). Wikipedia αναφέρει εταιρεία Zofrank Holdings. Ο ίδιος ελέγχει ήδη τη Ναυτεμπορική (2021).",
-   "tier": "L3",
-   "sources": [
-    "https://en.protothema.gr/2025/09/22/to-dimitris-melissanidis-and-with-the-approval-of-the-workers-assembly-the-efimerida-ton-syntakton/",
-    "https://en.wikipedia.org/wiki/Efimerida_ton_Syntakton",
-    "https://cmpf.eui.eu/country/greece/"
-   ],
-   "persons": [
-    "Δημήτρης Μελισσανίδης"
-   ],
-   "amount_eur": 5000000
   },
   {
    "date": "2025-11",
@@ -1176,7 +1049,7 @@ window.CASES = [
   {
    "name": "Κυριάκος Μητσοτάκης",
    "role_at_time": "Πρωθυπουργός",
-   "relation": "Υπάγει ΓΓΕΕ/ΕΡΤ/ΑΠΕ στο γραφείο του (2019)· διόρισε τον Ζούλα· αναφέρεται σε σχέσεις με Κυριακού (ταξίδια με ελικόπτερο, κατά IPI) και με τον Αλαφούζο (σχέσεις οικογένειας· δεν τεκμηριώνονται σύγχρονα έγγραφα).",
+   "relation": "Υπήγαγε τη ΓΓ Επικοινωνίας, την ΕΡΤ και το ΑΠΕ-ΜΠΕ στο γραφείο του (2019) και διόρισε πρόεδρο της ΕΡΤ τον Κ. Ζούλα.",
    "legal_status": "κανένα"
   },
   {
@@ -1198,76 +1071,23 @@ window.CASES = [
    "legal_status": "αναφέρεται"
   },
   {
-   "name": "Ντόρα Μπακογιάννη",
-   "role_at_time": "Αδελφή του πρωθυπουργού, πρώην δήμαρχος Αθηναίων",
-   "relation": "Κατά την IPI είναι νονά του γιου του Ευάγγελου Μαρινάκη· ο Μαρινάκης ήταν κουμπάρος στον δεύτερο γάμο της (1998).",
-   "legal_status": "αναφέρεται"
-  },
-  {
-   "name": "Κώστας Μπακογιάννης",
-   "role_at_time": "Πρώην δήμαρχος Αθηναίων",
-   "relation": "Γιος της Ντόρας Μπακογιάννη, ανιψιός του πρωθυπουργού· δεν βρέθηκε άμεσος ιδιοκτησιακός δεσμός με ΜΜΕ.",
-   "legal_status": "κανένα"
-  },
-  {
    "name": "Κωνσταντίνος Ζούλας",
    "role_at_time": "Πρόεδρος ΕΡΤ (διορισμός 2019), πρώην επικεφαλής γραφείου Τύπου της ΝΔ",
    "relation": "Πολιτικός διορισμός στη δημόσια ραδιοτηλεόραση (IPI).",
    "legal_status": "κανένα"
   },
   {
+   "name": "Ντόρα Μπακογιάννη",
+   "role_at_time": "Βουλευτής ΝΔ, αδελφή του πρωθυπουργού",
+   "relation": "Κατά την έκθεση του IPI (2024) είναι νονά του γιου του Ευάγγελου Μαρινάκη, ιδιοκτήτη του MEGA και των Νέων· εκείνος ήταν κουμπάρος στον γάμο της (1998). Προσωπική σχέση, όχι κατηγορία.",
+   "legal_status": "αναφέρεται"
+  },
+  {
    "name": "Ευάγγελος Μαρινάκης",
-   "role_at_time": "Ιδιοκτήτης Alter Ego Media (MEGA, Τα Νέα, Βήμα, in.gr), Ολυμπιακού, Capital Maritime",
-   "relation": "Επέστρεψε τα χρήματα της καμπάνιας 2020· δημόσια αντιπαράθεση με τον πρωθυπουργό (2022)· οικογενειακός δεσμός με την Ντόρα Μπακογιάννη.",
-   "legal_status": "αναφέρεται"
-  },
-  {
-   "name": "Γιάννης Αλαφούζος",
-   "role_at_time": "Ιδιοκτήτης ΣΚΑΪ, Sport FM, Παναθηναϊκού· συμμέτοχος σε Okeanis Eco Tankers",
-   "relation": "Στο ΣΚΑΪ δήλωσε το 2016 σαφές ιδεολογικό-πολιτικό πλαίσιο απέναντι στον ΣΥΡΙΖΑ. Ο πατέρας του είχε στενές σχέσεις με την οικογένεια Μητσοτάκη (IPI).",
-   "legal_status": "αναφέρεται"
-  },
-  {
-   "name": "Θεμιστοκλής Αλαφούζος",
-   "role_at_time": "Πρόεδρος Νέων Καθημερινών Εκδόσεων (Καθημερινή)",
-   "relation": "Ιδιοκτήτης Καθημερινής· εφοπλιστικές δραστηριότητες.",
-   "legal_status": "κανένα"
-  },
-  {
-   "name": "Θεόδωρος Κυριακού",
-   "role_at_time": "Επικεφαλής Antenna Group (ANT1)",
-   "relation": "Κατά IPI η οικογένεια έχει καλές σχέσεις με τη ΝΔ· αναφέρονται ταξίδια του πρωθυπουργού με ελικόπτερο του ομίλου προς το Πόρτο Χέλι (κατά δημοσίευμα).",
-   "legal_status": "αναφέρεται"
-  },
-  {
-   "name": "Βαρδής Βαρδινογιάννης",
-   "role_at_time": "Ιδιοκτήτης Motor Oil, Star, Alpha (μέσω Motor Oil/Primos Media)",
-   "relation": "Οικογενειακή σύνδεση με πολιτικούς της ΝΔ: Κεφαλογιάννηδες (IPI).",
-   "legal_status": "αναφέρεται"
-  },
-  {
-   "name": "Ιβάν Σαββίδης",
-   "role_at_time": "Ιδιοκτήτης Dimera Media (Open, Έθνος, Ημερησία), PAOK, λιμάνι Θεσσαλονίκης",
-   "relation": "Λιμάνι Θεσσαλονίκης 71,85% και Βόλου (Σεπτ. 2023) (IPI)· το 2016 Καραμανλής και Καμμένος παρευρέθηκαν στον γάμο του γιου του.",
-   "legal_status": "αναφέρεται"
-  },
-  {
-   "name": "Δημήτρης Μελισσανίδης",
-   "role_at_time": "Ιδιοκτήτης Ναυτεμπορικής (2021) και 51% ΕφΣυν (2025), Aegean Oil, ΑΕΚ",
-   "relation": "Αθλητική/επιχειρηματική αντιπαλότητα με Μαρινάκη που μεταφέρεται σε ΜΜΕ (IPI).",
-   "legal_status": "αναφέρεται"
-  },
-  {
-   "name": "Γιάννης Κούρτακης",
-   "role_at_time": "Ιδιοκτήτης Παραπολιτικά, Parapolitika FM, powergame.gr",
-   "relation": "Στενός φίλος του Μαρινάκη, συμμέτοχος μαζί του στην Argos (IPI).",
-   "legal_status": "κανένα"
-  },
-  {
-   "name": "Δημήτρης Γιαννακόπουλος",
-   "role_at_time": "Ιδιοκτήτης DPG (Newsbomb, CNN Greece), Vianex, Παναθηναϊκού ΚΑΕ",
-   "relation": "Ιδιοκτησία Newsbomb/CNN Greece· ιδιοκτήτης ομάδας.",
-   "legal_status": "κανένα"
+   "role_at_time": "Ιδιοκτήτης Alter Ego Media (MEGA, Τα Νέα, Βήμα)",
+   "legal_status": "αναφέρεται",
+   "relation": "Η εταιρεία του πήρε χρήματα από τη «λίστα Πέτσα» και τα επέστρεψε (8/7/2020). Κουμπάρος της Ντόρας Μπακογιάννη, αδελφής του πρωθυπουργού (IPI).",
+   "sources": []
   }
  ],
  "contradictions": [
@@ -1417,324 +1237,10 @@ window.CASES = [
   "Τι σχέση έχουν οι ιδιοκτήτες με δημόσιες συμβάσεις 2019–2026 (π.χ. Motor Oil, Αλαφούζος-Okeanis, Σαββίδης-λιμάνια); Η έρευνα δεν βρήκε τεκμηριωμένες συμβάσεις από Διαύγεια/ΕΣΗΔΗΣ.",
   "RSF 2019 και 2020: οι θέσεις δεν επαληθεύτηκαν (2020 = 65η μόνο κατά συμπερασμό)."
  ],
- "outlets": [
-  {
-   "outlet": "ΣΚΑΪ (Skai TV, Skai 100.3, Sport FM)",
-   "type": "TV",
-   "owner": "Γιάννης Αλαφούζος (Skai Group)",
-   "owner_other_business": "Πρόεδρος/Διευθ. Σύμβουλος Okeanis Eco Tankers (ναυτιλία)· ιδιοκτήτης Παναθηναϊκού· ο αδελφός Θεμιστοκλής στην Καθημερινή",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 1029200,
-     "program": "Λίστα Πέτσα – Μένουμε Σπίτι (με ΦΠΑ)",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Ο Αλαφούζος δήλωσε το 2016 ότι ο ΣΚΑΪ έχει «σαφές ιδεολογικό και πολιτικό πλαίσιο» απέναντι στον ΣΥΡΙΖΑ (IPI). Η Wikipedia δίνει €830.000 (χωρίς ΦΠΑ). Η ίδια η ΣΚΑΪ δημοσίευσε την εγκύκλιο του ν. 5253/2025.",
-   "sources": [
-    "https://media-ownership.eu/findings/countries/greece/",
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ]
-  },
-  {
-   "outlet": "MEGA",
-   "type": "TV",
-   "owner": "Alter Ego Media (Ευάγγελος Μαρινάκης)",
-   "owner_other_business": "Capital Maritime Trading (ναυτιλία), Ολυμπιακός, Nottingham Forest, Shopflix",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 470526.06,
-     "program": "Λίστα Πέτσα (με ΦΠΑ) – επιστράφηκε κατά δήλωση της ομάδας",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Η Alter Ego απέκτησε το DOL (2017) και το σήμα/ταινιοθήκη MEGA (Νοέμβρ. 2019). Εισαγωγή στο χρηματιστήριο 27/1/2025.",
-   "sources": [
-    "https://media-ownership.eu/findings/countries/greece/",
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
-    "https://greekreporter.com/2019/11/01/businessman-evangelos-marinakis-obtains-mega-tv-trademark-and-archive/"
-   ]
-  },
-  {
-   "outlet": "ANT1 (Antenna)",
-   "type": "TV",
-   "owner": "Antenna Group (οικογένεια Κυριακού, Θεόδωρος Κυριακού) – 30% MBC (από Μάρτ. 2022)",
-   "owner_other_business": "Ιστορικές ναυτιλιακές/πετρελαϊκές δραστηριότητες (Minos Kyriakou)· Village Roadshow Greece (2022)",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 967188.84,
-     "program": "Λίστα Πέτσα (με ΦΠΑ)",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Σύμφωνα με IPI οι αναφορές για σχέσεις με ΝΔ/ταξίδια του πρωθυπουργού βασίζονται σε δημοσιεύματα.",
-   "sources": [
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
-    "https://media-ownership.eu/findings/countries/greece/"
-   ]
-  },
-  {
-   "outlet": "Alpha TV",
-   "type": "TV",
-   "owner": "Alpha Satellite Television: 50% Motor Oil Hellas (οικογένεια Βαρδινογιάννη)· 50% United Group (από Primos Media, έγκριση ΕΕ 2025)",
-   "owner_other_business": "Motor Oil (διυλιστήρια, ενέργεια), Optima bank, κ.ά.",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 842558.92,
-     "program": "Λίστα Πέτσα (με ΦΠΑ)",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Η Primos Media (Λουξεμβούργο) ήταν συνέταιρος του Motor Oil πριν την πώληση.",
-   "sources": [
-    "https://www.mlex.com/mlex/articles/2332239/united-group-and-motor-oil-hellas-see-acquisition-of-alpha-satellite-approved",
-    "https://www.advanced-television.com/2025/06/16/united-media-acquires-a-50-equity-stake-in-alpha-tv/",
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ]
-  },
-  {
-   "outlet": "Star Channel",
-   "type": "TV",
-   "owner": "Οικογένεια Βαρδινογιάννη (Visbia Media Productions, Paxana Holdings)",
-   "owner_other_business": "Motor Oil, ναυτιλία",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 905066.08,
-     "program": "Λίστα Πέτσα (με ΦΠΑ)",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Στο ΔΣ του Star συμμετέχουν συγγενείς του Dragan Solak (United Group) κατά την IPI.",
-   "sources": [
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
-    "https://media-ownership.eu/findings/countries/greece/"
-   ]
-  },
-  {
-   "outlet": "Open",
-   "type": "TV",
-   "owner": "Dimera Media Investments (Ιβάν Σαββίδης)",
-   "owner_other_business": "Agrokom, PAOK, λιμάνι Θεσσαλονίκης (71,85%) και Βόλου, Porto Karras",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 557566,
-     "program": "Λίστα Πέτσα (με ΦΠΑ)",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Πληροφορίες Ιαν. 2025 για πώληση στον Δ. Μάρη (~€37,5 εκατ.)· δεν επιβεβαιώθηκε η ολοκλήρωση.",
-   "sources": [
-    "https://media-ownership.eu/findings/countries/greece/",
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
-    "https://en.protothema.gr/2025/01/02/maris-and-savvidis-close-to-a-deal-for-the-open-for-a-price-of-e37-5-million/"
-   ]
-  },
-  {
-   "outlet": "Καθημερινή",
-   "type": "εφημερίδα",
-   "owner": "Nees Kathimerines Ekdoseis (Θεμιστοκλής Αλαφούζος, πρόεδρος και βασικός μέτοχος)",
-   "owner_other_business": "Ναυτιλία (Argonautis, Kyklades Maritime, Okeanis Eco Tankers), τυπογραφεία, περιοδικά",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 150000,
-     "program": "Λίστα Πέτσα – kathimerini.gr (χωρίς ΦΠΑ)",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Η Καθημερινή της Κυριακής ανήκει στο εύρος €80.000–100.000.",
-   "sources": [
-    "https://media-ownership.eu/findings/countries/greece/",
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ]
-  },
-  {
-   "outlet": "Τα Νέα / Το Βήμα / in.gr",
-   "type": "εφημερίδα",
-   "owner": "Alter Ego Media (Ευάγγελος Μαρινάκης)",
-   "owner_other_business": "Βλ. MEGA",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 253000,
-     "program": "Λίστα Πέτσα – in.gr (χωρίς ΦΠΑ· Βήμα €96.000, Τα Νέα €63.000 κατά Wikipedia)· επιστράφηκε κατά δήλωση της ομάδας",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Εξαγορά Newsit–Tlife (Ιούλ. 2025, CMPF).",
-   "sources": [
-    "https://media-ownership.eu/findings/countries/greece/",
-    "https://cmpf.eui.eu/country/greece/",
-    "https://en.wikipedia.org/wiki/Petsas_list"
-   ]
-  },
-  {
-   "outlet": "Πρώτο Θέμα / protothema.gr",
-   "type": "εφημερίδα",
-   "owner": "Δεν επαληθεύτηκε από ΕΣΡ/ΓΕΜΗ/MOM στη διάρκεια της έρευνας (το MOM 2022 το αναφέρει ως συμμέτοχο στην Argos)",
-   "owner_other_business": "",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 250000,
-     "program": "Λίστα Πέτσα – toprotothema.gr (χωρίς ΦΠΑ)· Πρώτο Θέμα εφημερίδα €80.000–100.000",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Η Protothema είναι πηγή ορισμένων ειδήσεων στο παρόν αρχείο (EfSyn/Open)· ο ιδιοκτήτης δεν έχει επαληθευτεί.",
-   "sources": [
-    "https://media-ownership.eu/findings/countries/greece/"
-   ]
-  },
-  {
-   "outlet": "Παραπολιτικά (εφημερίδα, FM, parapolitika.gr)",
-   "type": "εφημερίδα",
-   "owner": "Γιάννης Κούρτακης",
-   "owner_other_business": "powergame.gr, tokarfi.gr (μερίδιο), Απογευματινή (2023), μερίδιο στην Argos",
-   "state_money": [],
-   "notes": "Στενός φίλος του Ευάγγελου Μαρινάκη (IPI).",
-   "sources": [
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ]
-  },
-  {
-   "outlet": "Ναυτεμπορική (Naftemporiki, Naftemporiki TV)",
-   "type": "εφημερίδα",
-   "owner": "Δημήτρης Μελισσανίδης και γιος (από Απρ. 2021)",
-   "owner_other_business": "Aegean Oil (700+ πρατήρια), HEC Europe, Aegean Shipping Management, ΑΕΚ, πρώην ΟΠΑΠ",
-   "state_money": [],
-   "notes": "Μεταφέρθηκε στα γραφεία της Aegean Oil στον Πειραιά (IPI).",
-   "sources": [
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
-    "https://en.protothema.gr/2025/09/22/to-dimitris-melissanidis-and-with-the-approval-of-the-workers-assembly-the-efimerida-ton-syntakton/"
-   ]
-  },
-  {
-   "outlet": "Ελεύθερος Τύπος",
-   "type": "εφημερίδα",
-   "owner": "Δεν επαληθεύτηκε (το MOM 2022 το αναφέρει ως συμμέτοχο στην Argos)",
-   "owner_other_business": "",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 80000,
-     "program": "Λίστα Πέτσα – Ελεύθερος Τύπος της Κυριακής (χωρίς ΦΠΑ)",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "",
-   "sources": [
-    "https://media-ownership.eu/findings/countries/greece/"
-   ]
-  },
-  {
-   "outlet": "Documento",
-   "type": "εφημερίδα",
-   "owner": "Δεν επαληθεύτηκε",
-   "owner_other_business": "",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 0,
-     "program": "Αποκλείστηκε εντελώς από την καμπάνια",
-     "source": "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-    }
-   ],
-   "notes": "Ο εκδότης απέδωσε τον αποκλεισμό σε αντίποινα για την κριτική κάλυψη της ΝΔ (IPI).",
-   "sources": [
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
-    "https://en.wikipedia.org/wiki/Petsas_list"
-   ]
-  },
-  {
-   "outlet": "Εφημερίδα των Συντακτών (ΕφΣυν)",
-   "type": "εφημερίδα",
-   "owner": "51% Δημήτρης Μελισσανίδης (από Σεπτ. 2025)· 49% συνεταιρισμός εργαζομένων",
-   "owner_other_business": "Βλ. Naftemporiki",
-   "state_money": [],
-   "notes": "Στόχος αγωγών SLAPP του Δημητριάδη (IPI).",
-   "sources": [
-    "https://en.protothema.gr/2025/09/22/to-dimitris-melissanidis-and-with-the-approval-of-the-workers-assembly-the-efimerida-ton-syntakton/",
-    "https://en.wikipedia.org/wiki/Efimerida_ton_Syntakton",
-    "https://cmpf.eui.eu/country/greece/"
-   ]
-  },
-  {
-   "outlet": "iefimerida.gr",
-   "type": "site",
-   "owner": "Δεν επαληθεύτηκε",
-   "owner_other_business": "",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 250000,
-     "program": "Λίστα Πέτσα (χωρίς ΦΠΑ)",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "",
-   "sources": [
-    "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-   ]
-  },
-  {
-   "outlet": "Newsbomb / CNN Greece (DPG)",
-   "type": "site",
-   "owner": "Δημήτρης Γιαννακόπουλος (DPG Digital Media)",
-   "owner_other_business": "Πρόεδρος Vianex (φαρμακευτικά), ιδιοκτήτης Παναθηναϊκού ΚΑΕ",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 150000,
-     "program": "Λίστα Πέτσα – newsbomb.gr (χωρίς ΦΠΑ)",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "",
-   "sources": [
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ]
-  },
-  {
-   "outlet": "Έθνος / Ημερησία",
-   "type": "εφημερίδα",
-   "owner": "Dimera Publishing (Ιβάν Σαββίδης)",
-   "owner_other_business": "Βλ. Open",
-   "state_money": [],
-   "notes": "Η έντυπη έκδοση του Έθνους αναστάλθηκε το 2019 (MOM 2022).",
-   "sources": [
-    "https://media-ownership.eu/findings/countries/greece/",
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ]
-  },
-  {
-   "outlet": "ERT",
-   "type": "TV",
-   "owner": "Κράτος (ΓΓΕΕ υπό το Πρωθυπουργικό Γραφείο από 2019)",
-   "owner_other_business": "",
-   "state_money": [
-    {
-     "year": "2020",
-     "amount_eur": 334716.92,
-     "program": "Λίστα Πέτσα – κανάλια ΕΡΤ",
-     "source": "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
-    }
-   ],
-   "notes": "Πρόεδρος Κ. Ζούλας (IPI).",
-   "sources": [
-    "https://www.hrw.org/report/2025/05/08/bad-worse/deterioration-media-freedom-greece",
-    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
-   ]
-  }
- ],
+ "outlets": [],
  "gov_link_el": "Το 2019 ΕΡΤ και ΑΠΕ πέρασαν στο πρωθυπουργικό γραφείο· το 2020 ο κρατικός διαφημιστικός προϋπολογισμός μοιράστηκε με την «λίστα Πέτσα».",
- "gov_link_type": "gov_decision"
+ "gov_link_type": "gov_decision",
+ "outlets_hidden_note": "Η λίστα «ποιος έχει ποιο μέσο» δεν εμφανίζεται στον ιστό (απόφαση 13/12: δεν είναι πράξη της κυβέρνησης)."
 },
 /* opekepe.json */
 {
@@ -2295,7 +1801,7 @@ window.CASES = [
   {
    "date": "2026-04-01",
    "title": "EPPO: αίτημα άρσης ασυλίας 11 βουλευτών + στοιχεία για πρώην υπουργό και υφυπουργό",
-   "detail": "Η Ευρωπαία Γενική Εισαγγελέας ζητά από τη Βουλή άρση ασυλίας 11 εν ενεργεία βουλευτών. Οι πράξεις είναι του 2021: ηθική αυτουργία σε απιστία, απάτη με υπολογιστή, ψευδής βεβαίωση. Διαβιβάζονται επίσης στοιχεία για πρώην υπουργό και υφυπουργό ΑΑΤ. Ερευνώνται και πέντε πρώην βουλευτές. Ο Τύπος κατονομάζει μεταξύ άλλων τους Κ. Καραμανλή, Κ. Σκρέκα, Κ. Παπακώστα, Ν. Μηταράκη, Μ. Σενετάκη. Για το άρθρο 86 κατονομάζει τους Σπ. Λιβανό και Φ. Αραμπατζή.",
+   "detail": "Η Ευρωπαία Γενική Εισαγγελέας ζητά από τη Βουλή άρση ασυλίας 11 εν ενεργεία βουλευτών. Οι πράξεις είναι του 2021: ηθική αυτουργία σε απιστία, απάτη με υπολογιστή, ψευδής βεβαίωση. Διαβιβάζονται επίσης στοιχεία για πρώην υπουργό και υφυπουργό ΑΑΤ. Ερευνώνται και πέντε πρώην βουλευτές. Ο Τύπος κατονομάζει μεταξύ άλλων τους Κ. Αχ. Καραμανλή, Κ. Σκρέκα, Κ. Παπακώστα, Ν. Μηταράκη, Μ. Σενετάκη. Για το άρθρο 86 κατονομάζει τους Σπ. Λιβανό και Φ. Αραμπατζή.",
    "tier": "L1",
    "sources": [
     "https://www.eppo.europa.eu/en/media/news/greece-new-developments-eppos-probe-large-scale-agricultural-subsidy-fraud",
@@ -2353,7 +1859,7 @@ window.CASES = [
    ],
    "persons": [
     "Κατερίνα Παπακώστα",
-    "Κώστας Καραμανλής",
+    "Κώστας Αχ. Καραμανλής",
     "Γιάννης Κεφαλογιάννης",
     "Νότης Μηταράκης",
     "Κώστας Τσιάρας",
@@ -2663,8 +2169,8 @@ window.CASES = [
    "legal_status": "αναφέρεται"
   },
   {
-   "name": "Κώστας Καραμανλής",
-   "role_at_time": "Βουλευτής ΝΔ",
+   "name": "Κώστας Αχ. Καραμανλής",
+   "role_at_time": "Βουλευτής ΝΔ Σερρών, πρώην υπουργός Υποδομών και Μεταφορών",
    "relation": "Ένας από τους 11 του αιτήματος EPPO. Του ήρθε η ασυλία. Δεν περιλαμβάνεται στους 4 που παραπέμφθηκαν.",
    "legal_status": "αναφέρεται"
   },
@@ -5949,236 +5455,8 @@ window.CASES = [
   "gov_link_el": "Το νοσοκομείο ανήκει στο ΕΣΥ· κλιμάκιο του Υπουργείου εντόπισε το 2021 υψηλή θνητότητα και το 2025 διώχθηκαν στελέχη της διοίκησης, χωρίς εύρημα για υπουργό.",
   "gov_link_type": "institutional"
  },
- {
-  "case_id": "hen_audit_hospital_procurement",
-  "level": "main",
-  "title": "Ελεγκτικό Συνέδριο: προμήθειες υλικών στα νοσοκομεία του ΕΣΥ με απευθείας αναθέσεις και άτυπες διαδικασίες",
-  "category": "Υγεία / δημόσιες προμήθειες / έκθεση ελέγχου",
-  "summary": "Η έκθεση ελέγχου 8/2023 του Ελεγκτικού Συνεδρίου (δημοσιεύθηκε 30 Μαΐου 2024) εξέτασε 9 νοσοκομεία, 3 Υγειονομικές Περιφέρειες και την Εθνική Κεντρική Αρχή Προμηθειών Υγείας. Βρήκε ότι δεν υπάρχει θεσμοθετημένη διαδικασία για την εισαγωγή νέων υλικών, ότι χρησιμοποιούνται άτυπες διαδικασίες («παρακαταθήκη», «ατιμολόγητες» προμήθειες), ότι οι προϋπολογισμοί είναι μη ρεαλιστικοί και ότι δεν ελέγχονται οι τιμές: οι απευθείας αναθέσεις είναι συνήθεις και οι διαγωνισμοί καθυστερούν. Το Ελεγκτικό ζητά επιτάχυνση του ν. 4865/2021 για μητρώα και κεντρικές προμήθειες. Η έκθεση δεν αφορά συγκεκριμένα πρόσωπα.",
-  "status_today": "Δεν βρέθηκε δημόσια επιβεβαίωση της εφαρμογής των συστάσεων ή απάντηση του Υπουργείου Υγείας.",
-  "events": [
-   {
-    "date": "2021",
-    "title": "Νόμος 4865/2021 για μητρώα και κεντρικές προμήθειες",
-    "detail": "Ο νόμος προβλέπει μητρώα και κεντρικές προμήθειες, που κατά το Ελεγκτικό Συνέδριο θα έλυναν πολλά από τα προβλήματα. Ο μήνας δεν επιβεβαιώθηκε.",
-    "tier": "L3",
-    "sources": [
-     "https://www.lawspot.gr/nomika-nea/promitheies-ygeionomikoy-kai-iatrotehnologikoy-ylikoy/"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2024-05-30",
-    "title": "Δημοσιεύεται η έκθεση ελέγχου 8/2023 του Ελεγκτικού Συνεδρίου",
-    "detail": "Τίτλος: πώς ενσωματώνεται η ιατρική εκτίμηση στις αποφάσεις με δημοσιονομικές συνέπειες των νοσοκομείων του ΕΣΥ, με έμφαση στις προμήθειες υγειονομικού και ιατροτεχνολογικού υλικού.",
-    "tier": "L1",
-    "sources": [
-     "https://www.oenet.gr/τελευταία-νέα/item/114851-elegktiko-sinedrio-ekthesi-elegxou-sxetika-me-ti-stathmisi-ton-anagkon-iatrikis-eksipiretisis-ton-asthenon-kai-apofigis-tis-ipervolikis-epivarinsis-ton-proipologismon-ton-nosokomeion"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2024-05-30",
-    "title": "Βασικά ευρήματα",
-    "detail": "Καμία θεσμοθετημένη διαδικασία για νέα υλικά, αιτήματα που γίνονται δεκτά χωρίς στάθμιση κόστους–οφέλους. Άτυπες προμήθειες («παρακαταθήκη», «ατιμολόγητες»). Προγραμματισμός από παλιές καταναλώσεις, μη ρεαλιστικοί προϋπολογισμοί. Παρατηρητήριο Τιμών εγκαταλειμμένο, απευθείας αναθέσεις συνήθεις, διαγωνισμοί σε καθυστέρηση.",
-    "tier": "L1",
-    "sources": [
-     "https://www.lawspot.gr/nomika-nea/promitheies-ygeionomikoy-kai-iatrotehnologikoy-ylikoy/"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2024-05-30",
-    "title": "Σύσταση: επιτάχυνση του ν. 4865/2021",
-    "detail": "Το Ελεγκτικό Συνέδριο χαρακτηρίζει αναγκαία την επιτάχυνση των μητρώων και των κεντρικών προμηθειών.",
-    "tier": "L1",
-    "sources": [
-     "https://www.lawspot.gr/nomika-nea/promitheies-ygeionomikoy-kai-iatrotehnologikoy-ylikoy/"
-    ],
-    "persons": []
-   }
-  ],
-  "persons": [
-   {
-    "name": "Άδωνις Γεωργιάδης",
-    "role_at_time": "Υπουργός Υγείας (θεσμικά αρμόδιος)",
-    "relation": "Υπουργός Υγείας από 4/1/2024, όταν δημοσιεύτηκε η έκθεση του Ελεγκτικού Συνεδρίου για τις προμήθειες των νοσοκομείων του ΕΣΥ. Δεν υπάρχει εύρημα προσωπικής ευθύνης.",
-    "legal_status": "κανένα",
-    "source": "https://el.wikipedia.org/wiki/Υπουργείο_Υγείας_(Ελλάδα)"
-   }
-  ],
-  "contradictions": [],
-  "inferences": [],
-  "responses": [],
-  "images": [],
-  "open_questions": [
-   "Ποσά, ποσοστά απευθείας αναθέσεων και ονόματα των 9 νοσοκομείων: υπάρχουν στο PDF της έκθεσης, που δεν ήταν αναγνώσιμο εδώ.",
-   "Απάντηση του Υπουργείου Υγείας στην έκθεση: δεν βρέθηκε.",
-   "Πρωτογενής πηγή: η ιστοσελίδα του Ελεγκτικού Συνεδρίου (elsyn.gr) δεν ανοίχτηκε· τα ευρήματα προέρχονται από το lawspot.gr."
-  ],
-  "gov_link_el": "Το Ελεγκτικό Συνέδριο βρήκε αδυναμίες στις προμήθειες νοσοκομείων και ζήτησε επιτάχυνση του νόμου 4865/2021 του ίδιου του κράτους· δεν υπάρχει προσωπικό εύρημα.",
-  "gov_link_type": "institutional"
- },
 /* sweep2_offices.json */
 {
-  "case_id": "off_poleodomies_gg_2026",
-  "title": "Κύκλωμα στις πολεοδομίες και παραιτήσεις δύο γενικών γραμματέων (Ιούνιος 2026)",
-  "category": "Κυβέρνηση / διαφθορά / παραιτήσεις στελεχών υπουργείων",
-  "summary": "Στις αρχές Ιουνίου 2026 έξι άτομα συνελήφθησαν για κύκλωμα δωροδοκίας σε πολεοδομικές υπηρεσίες της Αττικής, μετά από έρευνα της Υπηρεσίας Εσωτερικών Υποθέσεων. Κατηγορούνται για εγκληματική οργάνωση, δωροληψία, ξέπλυμα και εμπορία επιρροής, με αντίτιμο από 1.000 έως 30.000 ευρώ για νομιμοποιήσεις και άδειες. Μέσα σε τρεις ημέρες παραιτήθηκαν ο γενικός γραμματέας Χωρικού Σχεδιασμού του ΥΠΕΝ Ευθύμιος Μπακογιάννης και ο γενικός γραμματέας Πολιτισμού Γιώργος Διδασκάλου. Δημοσιεύματα τους συνδέουν με πρόσωπα της δικογραφίας (συγγενικές και επαγγελματικές σχέσεις). Κανείς από τους δύο δεν έχει κατηγορηθεί και ο Διδασκάλου αρνείται κάθε εμπλοκή. Η κυβέρνηση λέει ότι η αποχώρηση ήταν «ανανέωση» ή «προσωπικοί λόγοι».",
-  "status_today": "Οι έξι κατηγορούμενοι κρατούνται προφυλακισμένοι και αρνούνται τις κατηγορίες. Η έρευνα συνεχίζεται και στη δικογραφία εξετάζονται άλλα περίπου 30 πρόσωπα. Δεν προκύπτει δίωξη κατά των δύο γενικών γραμματέων.",
-  "events": [
-   {
-    "date": "2024-07-10",
-    "title": "Καταγγελία για υπαλλήλους του Δήμου Κηφισιάς",
-    "detail": "Καταγγελία ότι δύο υπάλληλοι δεν κατέγραφαν παραβάσεις σε κατάστημα εστίασης με αντάλλαγμα χρήματα. Από εκεί ξεκίνησε η έρευνα.",
-    "tier": "L3",
-    "sources": [
-     "https://www.tanea.gr/2026/06/09/greece/mpiznes-se-poleodomies-oi-dyo-egkefaloi-kai-o-tropos-drasis-me-tarifes/amp/"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2024-09",
-    "title": "Νέα καταγγελία στην Εθνική Αρχή Διαφάνειας",
-    "detail": "Δύο μήνες μετά, νέα καταγγελία κατονόμασε άλλους πέντε υπαλλήλους και η έρευνα της Υπηρεσίας Εσωτερικών Υποθέσεων διευρύνθηκε. Η έρευνα κράτησε τουλάχιστον επτά μήνες και έδωσε δικογραφία άνω των 3.500 σελίδων.",
-    "tier": "L1",
-    "sources": [
-     "https://www.tanea.gr/2026/06/09/greece/mpiznes-se-poleodomies-oi-dyo-egkefaloi-kai-o-tropos-drasis-me-tarifes/amp/"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2026-06-08",
-    "title": "Παραίτηση του γενικού γραμματέα Χωρικού Σχεδιασμού του ΥΠΕΝ",
-    "detail": "Ο Ευθύμιος Μπακογιάννης παραιτήθηκε με επιστολή που επικαλείται «προσωπικούς λόγους». Η παραίτηση έγινε δεκτή από τον υπουργό Σταύρο Παπασταύρου.",
-    "tier": "L3",
-    "sources": [
-     "https://www.lifo.gr/now/politics/giorgos-didaskaloy-paraitithike-o-genikos-grammateas-toy-ypoyrgeioy-politismoy"
-    ],
-    "persons": [
-     "Ευθύμιος Μπακογιάννης",
-     "Σταύρος Παπασταύρου"
-    ]
-   },
-   {
-    "date": "2026-06-09",
-    "title": "Έξι συλλήψεις και μεταγωγή στον ανακριτή",
-    "detail": "Έξι άτομα (ζευγάρι που φέρεται ως εγκέφαλοι, τέσσερις ακόμη κατηγορούμενοι, μεταξύ τους δημοτικοί υπάλληλοι και ιδιώτης μηχανικός) οδηγήθηκαν στον ανακριτή. Κατηγορίες: εγκληματική οργάνωση, δωροληψία, δωροδοκία, παράβαση καθήκοντος, ξέπλυμα, εμπορία επιρροής.",
-    "tier": "L1",
-    "sources": [
-     "https://www.tanea.gr/2026/06/09/greece/mpiznes-se-poleodomies-oi-dyo-egkefaloi-kai-o-tropos-drasis-me-tarifes/amp/",
-     "https://www.dimokratia.gr/politiki/705905/skandalo-poleodomion-i-triti-paraitisi-gen-grammatea-kai-i-emploki-gnostoy-dikigoroy/"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2026-06-10",
-    "title": "Προφυλάκιση των έξι κατηγορουμένων",
-    "detail": "Μετά τις απολογίες τους οι έξι προφυλακίστηκαν. Σύμφωνα με δημοσιεύματα, κατασχέθηκαν ποσά που ξεπερνούν τις 330.000 ευρώ. Οι κατηγορούμενοι αρνούνται τις κατηγορίες.",
-    "tier": "L1",
-    "sources": [
-     "https://www.dimokratia.gr/politiki/705905/skandalo-poleodomion-i-triti-paraitisi-gen-grammatea-kai-i-emploki-gnostoy-dikigoroy/"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2026-06-11",
-    "title": "Παραίτηση του γενικού γραμματέα Πολιτισμού Γιώργου Διδασκάλου",
-    "detail": "Ο Διδασκάλου, γενικός γραμματέας από το 2019, παραιτήθηκε. Η Lifo αναφέρει ότι σε προηγούμενη θέση του (γ.γ. Δήμου Αμαρουσίου) εργαζόταν σε πολεοδομία του δήμου πρόσωπο που είναι μεταξύ των συλληφθέντων. Ο ίδιος λέει ότι δεν έχει καμία εμπλοκή και ότι η παραίτηση ζητήθηκε για ανανέωση.",
-    "tier": "L3",
-    "sources": [
-     "https://www.lifo.gr/now/politics/giorgos-didaskaloy-paraitithike-o-genikos-grammateas-toy-ypoyrgeioy-politismoy",
-     "https://www.parapolitika.gr/politiki/article/1744398/skandalo-poleodomion-i-adipoliteusi-htizei-senaria-meta-tis-paraitiseis-duo-grammateon"
-    ],
-    "persons": [
-     "Γιώργος Διδασκάλου"
-    ]
-   },
-   {
-    "date": "2026-06-11",
-    "title": "Η κυβέρνηση: «προσωπικοί λόγοι» και ανανέωση",
-    "detail": "Ο κυβερνητικός εκπρόσωπος Παύλος Μαρινάκης είπε ότι οι δύο παραιτήσεις έγιναν «για προσωπικούς λόγους» και ότι τα υπόλοιπα είναι θέμα της Δικαιοσύνης. Κυβερνητικές πηγές μίλησαν για γραμματείς που «έκλεισαν τον κύκλο τους». ΣΥΡΙΖΑ και ΠΑΣΟΚ μίλησαν για «επιδημία» παραιτήσεων χωρίς πολιτική ευθύνη.",
-    "tier": "L2",
-    "sources": [
-     "https://www.parapolitika.gr/politiki/article/1744398/skandalo-poleodomion-i-adipoliteusi-htizei-senaria-meta-tis-paraitiseis-duo-grammateon"
-    ],
-    "persons": [
-     "Παύλος Μαρινάκης"
-    ]
-   },
-   {
-    "date": "2026-06-14",
-    "title": "Ρεπορτάζ για αναφορές σε «κύκλους του Μαξίμου» στη δικογραφία",
-    "detail": "Το Βήμα γράφει ότι η δικογραφία περιέχει αναφορές σε επαφές με «κύκλους του Μεγάρου Μαξίμου» και σε ραντεβού στο Μαξίμου, χωρίς να κατονομάζεται κανείς και χωρίς να προκύπτει παράνομη πράξη. Ο δημοσιογράφος σημειώνει ότι πρόκειται για ισχυρισμούς από αστυνομική δικογραφία.",
-    "tier": "L3",
-    "sources": [
-     "https://www.tovima.gr/print/politics/oi-dialogoi-tis-diafthoras-stis-poleodomies/"
-    ],
-    "persons": []
-   }
-  ],
-  "persons": [
-   {
-    "name": "Ευθύμιος Μπακογιάννης",
-    "role_at_time": "Γενικός γραμματέας Χωρικού Σχεδιασμού και Αστικού Περιβάλλοντος, ΥΠΕΝ",
-    "relation": "Παραιτήθηκε στις 8 Ιουνίου 2026· δημοσιεύματα τον συνδέουν συγγενικά με πρόσωπα της δικογραφίας, χωρίς να έχει κατηγορηθεί.",
-    "legal_status": "αναφέρεται"
-   },
-   {
-    "name": "Γιώργος Διδασκάλου",
-    "role_at_time": "Γενικός γραμματέας Υπουργείου Πολιτισμού (από το 2019)",
-    "relation": "Παραιτήθηκε στις 11 Ιουνίου 2026· δημοσιεύματα τον συνδέουν με την υπόθεση μέσω της προηγούμενης θέσης του στον Δήμο Αμαρουσίου και συνεργάτη στα συμβούλια που προήδρευε. Αρνείται κάθε εμπλοκή.",
-    "legal_status": "αναφέρεται"
-   },
-   {
-    "name": "Σταύρος Παπασταύρου",
-    "role_at_time": "Υπουργός Περιβάλλοντος και Ενέργειας",
-    "relation": "Δέχτηκε την παραίτηση του γενικού γραμματέα του υπουργείου του.",
-    "legal_status": "κανένα"
-   },
-   {
-    "name": "Παύλος Μαρινάκης",
-    "role_at_time": "Κυβερνητικός εκπρόσωπος",
-    "relation": "Έδωσε τη δημόσια εξήγηση της κυβέρνησης για τις παραιτήσεις.",
-    "legal_status": "κανένα"
-   }
-  ],
-  "contradictions": [
-   {
-    "claim": "Οι παραιτήσεις είναι «προσωπικοί λόγοι» και ανανέωση προσώπων (κυβέρνηση).",
-    "counter": "Έγιναν μέσα σε τρεις ημέρες από τις συλλήψεις και, κατά τα δημοσιεύματα, και οι δύο έχουν σχέση με πρόσωπα της δικογραφίας (Lifo, Βήμα, Parapolitika). Αυτό δεν αποδεικνύει εμπλοκή τους.",
-    "sources": [
-     "https://www.parapolitika.gr/politiki/article/1744398/skandalo-poleodomion-i-adipoliteusi-htizei-senaria-meta-tis-paraitiseis-duo-grammateon",
-     "https://www.lifo.gr/now/politics/giorgos-didaskaloy-paraitithike-o-genikos-grammateas-toy-ypoyrgeioy-politismoy"
-    ]
-   }
-  ],
-  "inferences": [],
-  "responses": [
-   {
-    "by": "Γιώργος Διδασκάλου",
-    "text": "Δεν έχει καμία εμπλοκή με το κύκλωμα· η παραίτηση ζητήθηκε στο πλαίσιο ανανέωσης μετά από επτά χρόνια στη θέση.",
-    "date": "2026-06-11",
-    "source": "https://www.parapolitika.gr/politiki/article/1744398/skandalo-poleodomion-i-adipoliteusi-htizei-senaria-meta-tis-paraitiseis-duo-grammateon"
-   },
-   {
-    "by": "Παύλος Μαρινάκης (κυβερνητικός εκπρόσωπος)",
-    "text": "Οι δύο παραιτήσεις έγιναν για προσωπικούς λόγους· ό,τι άλλο υπάρχει είναι θέμα της Δικαιοσύνης και η αντιπολίτευση δεν έχει θέση εισαγγελέα.",
-    "date": "2026-06-11",
-    "source": "https://www.parapolitika.gr/politiki/article/1744398/skandalo-poleodomion-i-adipoliteusi-htizei-senaria-meta-tis-paraitiseis-duo-grammateon"
-   }
-  ],
-  "images": [],
-  "open_questions": [
-   "Θα ασκηθεί δίωξη σε άλλα πρόσωπα της δικογραφίας (περίπου 30 εξετάζονται);",
-   "Τι ακριβώς γράφει η δικογραφία για τις επαφές με το Μαξίμου;",
-   "Πότε δόθηκε η παραίτηση του Μπακογιάννη σε σχέση με την ενημέρωσή του για την έρευνα;"
-  ],
-  "level": "main",
-  "gov_link_el": "Δύο γενικοί γραμματείς υπουργείων παραιτήθηκαν το 2026 μετά τις συλλήψεις στις πολεοδομίες· δεν έχουν κατηγορηθεί και ο ένας αρνείται κάθε εμπλοκή.",
-  "gov_link_type": "minister_involved"
- },
- {
   "case_id": "off_patsis_2022",
   "title": "Ανδρέας Πάτσης: διαγραφή από τη ΝΔ για κόκκινα δάνεια, Επιτροπή Πόθεν Έσχες και δίωξη (2022–2024)",
   "category": "Βουλευτές / σύγκρουση συμφερόντων / πόθεν έσχες",
@@ -7173,96 +6451,6 @@ window.CASES = [
   "gov_link_type": "omission",
   "gov_link_el": "Ο Συνήγορος του Πολίτη βρήκε ότι ο ΕΟΠΥΥ δεν έλεγχε ούτε ανέκτησε παράνομες χρεώσεις ασθενών σε συμβεβλημένες κλινικές."
  },
- {
-  "case_id": "hlt_drug_shortages_wholesalers_ead_2020",
-  "level": "main",
-  "title": "Ελλείψεις φαρμάκων 2020: έλεγχος ΕΑΔ σε 14 φαρμακαποθήκες βρίσκει παράνομες εξαγωγές και κενά στην εφαρμογή του ΕΟΦ",
-  "category": "Υγεία / Φάρμακο / ΕΟΦ",
-  "summary": "Με αφορμή τη λίστα του ΕΟΦ για μακροχρόνιες ελλείψεις φαρμάκων, η Εθνική Αρχή Διαφάνειας έλεγξε 14 φαρμακαποθήκες (8 στην Αθήνα, 6 στη Θεσσαλονίκη) τον Φεβρουάριο του 2020. Βρήκε ότι δύο εξήγαγαν φάρμακα ενώ ο ΕΟΦ το είχε απαγορεύσει, ότι οι αποθήκες δεν δήλωσαν στον ΕΟΦ τα αποθέματά τους όπως όφειλαν και ότι η εφαρμογή του ΕΟΦ δεν είχε εσωτερικές δικλίδες που να εμποδίζουν τέτοιες εξαγωγές.",
-  "status_today": "Από τα στοιχεία που βρέθηκαν δεν προκύπτουν κυρώσεις ούτε απάντηση του ΕΟΦ ή του υπουργείου. Η ΕΑΔ αναφέρει το 2026 ότι συμμετέχει σε συστημικούς ελέγχους φαρμακαποθηκών μαζί με το Υπουργείο Υγείας.",
-  "events": [
-   {
-    "date": "2020-02",
-    "title": "Λίστα ΕΟΦ και δημοσιεύματα για μακροχρόνιες ελλείψεις φαρμάκων",
-    "detail": "Η ΕΑΔ ξεκίνησε τον έλεγχο με αφορμή δημοσιεύματα και τη λίστα του ΕΟΦ για σημαντικές και μακροχρόνιες ελλείψεις.",
-    "tier": "L3",
-    "sources": [
-     "https://www.news4health.gr/ypiresies-ygeias/elegxous-se-farmakapothikes-pragmatopoiise-i-ead"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2020-02",
-    "title": "Έλεγχος σε 14 φαρμακαποθήκες",
-    "detail": "Η ΕΑΔ, σε συνεργασία με το Υπουργείο Υγείας και τον ΕΟΦ, έλεγξε 8 αποθήκες στην Αθήνα και 6 στη Θεσσαλονίκη. Οι ημερομηνίες ελέγχου στο δημοσίευμα (έως «30.02.2020») περιέχουν προφανές λάθος.",
-    "tier": "L1",
-    "sources": [
-     "https://www.news4health.gr/ypiresies-ygeias/elegxous-se-farmakapothikes-pragmatopoiise-i-ead"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2020-05-08",
-    "title": "Εύρημα: δύο αποθήκες εξήγαγαν φάρμακα ενώ ο ΕΟΦ το είχε απαγορεύσει",
-    "detail": "Είχαν ακυρώσει τις ταινίες γνησιότητας μέσω της εφαρμογής του ΕΟΦ, η οποία δεν είχε εσωτερικούς ελέγχους που να το εμποδίζουν.",
-    "tier": "L1",
-    "sources": [
-     "https://www.news4health.gr/ypiresies-ygeias/elegxous-se-farmakapothikes-pragmatopoiise-i-ead"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2020-05-08",
-    "title": "Εύρημα: οι αποθήκες δεν δήλωσαν αποθέματα και δεν χρησιμοποιούσαν μηνιαία το σύστημα παρακολούθησης",
-    "detail": "Μετά την προσωρινή απαγόρευση εξαγωγών δεν δηλώθηκαν τα αποθέματα στον ΕΟΦ, όπως προβλέπει το άρθρο 12Α του ν.δ. 96/1973, και δεν λειτουργούσε μηνιαία το σύστημα παρακολούθησης της εγχώριας διακίνησης.",
-    "tier": "L1",
-    "sources": [
-     "https://www.news4health.gr/ypiresies-ygeias/elegxous-se-farmakapothikes-pragmatopoiise-i-ead"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2020-05-08",
-    "title": "Εύρημα: συστηματική μετακίνηση φαρμάκων μεταξύ αποθηκών και άνοδος των εξαγωγών",
-    "detail": "Οι εξαγωγές αυξήθηκαν έντονα μετά την κατάργηση διάταξης που επέτρεπε στις αποθήκες να εξάγουν φάρμακα που αγόραζαν απευθείας από τους παραγωγούς.",
-    "tier": "L1",
-    "sources": [
-     "https://www.news4health.gr/ypiresies-ygeias/elegxous-se-farmakapothikes-pragmatopoiise-i-ead"
-    ],
-    "persons": []
-   },
-   {
-    "date": "2026-09-22",
-    "title": "Η ΕΑΔ δηλώνει ότι συμμετέχει σε συστημικούς ελέγχους φαρμακαποθηκών",
-    "detail": "Σε ανακοίνωσή της για τον Τομέα Υγείας, η ΕΑΔ αναφέρει ότι με το Υπουργείο Υγείας έχει συνδράμει σε ελέγχους σε φαρμακαποθήκες, φαρμακεία, νοσοκομεία και δομές ψυχικής υγείας.",
-    "tier": "L2",
-    "sources": [
-     "https://www.lawspot.gr/nomika-nea/elegkhoi-tes-ethnikes-arkhes-diaphaneias-sten-ugeia/"
-    ],
-    "persons": []
-   }
-  ],
-  "persons": [
-   {
-    "name": "Βασίλης Κικίλιας",
-    "role_at_time": "Υπουργός Υγείας (θεσμικά αρμόδιος)",
-    "relation": "Υπουργός Υγείας 7/2019–8/2021, όταν η ΕΑΔ βρήκε τις παράνομες εξαγωγές φαρμάκων και το κενό ελέγχου του ΕΟΦ (εποπτεύεται από το υπουργείο). Δεν υπάρχει εύρημα προσωπικής ευθύνης.",
-    "legal_status": "κανένα",
-    "source": "https://el.wikipedia.org/wiki/Υπουργείο_Υγείας_(Ελλάδα)"
-   }
-  ],
-  "contradictions": [],
-  "inferences": [],
-  "responses": [],
-  "images": [],
-  "open_questions": [
-   "Ποιες κυρώσεις επέβαλε ο ΕΟΦ στις δύο αποθήκες;",
-   "Ποια ήταν η επίσημη απάντηση του ΕΟΦ και του Υπουργείου;",
-   "Πόσο συνέβαλαν οι παράνομες εξαγωγές στις ελλείψεις; Το δημοσίευμα δεν το ποσοτικοποιεί."
-  ],
-  "gov_link_type": "omission",
-  "gov_link_el": "Η ΕΑΔ βρήκε ότι το σύστημα του ΕΟΦ δεν είχε ελέγχους για να σταματήσει εξαγωγές φαρμάκων σε έλλειψη."
- },
 /* sweep3_metro.json */
 {
   "case_id": "metro_thess_nd_2024",
@@ -8136,239 +7324,6 @@ window.CASES = [
   "gov_link_type": "minister_involved"
  },
  {
-  "case_id": "evros_fire_2023",
-  "title": "Πυρκαγιά Έβρου–Δαδιάς (Αύγουστος 2023): νεκροί μετανάστες, «αυτόκλητοι σερίφηδες», κρατική απόκριση",
-  "category": "Πολιτική προστασία / μεταναστευτικό / ρατσιστική βία",
-  "summary": "Η πυρκαγιά του Έβρου τον Αύγουστο 2023 ήταν η πολυνεκρότερη στην Ευρώπη εκείνη τη χρονιά, με τουλάχιστον 20 νεκρούς, κυρίως μετανάστες. Στις 22.8.2023 βρέθηκαν 18 απανθρακωμένες σοροί στο δάσος της Δαδιάς. Μετά από φήμες ότι μετανάστες έβαλαν τη φωτιά, τρεις πολίτες κράτησαν 13 μετανάστες σε τρέιλερ. Οι 13 αθωώθηκαν οριστικά για απόπειρα εμπρησμού λόγω ανεπαρκών στοιχείων, ενώ οι τρεις καταδικάστηκαν (Ιούλ. 2024) σε 5 έτη για παράνομη κατακράτηση. Το δικαστήριο δεν αναγνώρισε ρατσιστικό κίνητρο. Η WWF καταγγέλλει ότι μία εστία ξεκίνησε σε στρατιωτικό πεδίο βολής, κάτι που δεν έχει επιβεβαιωθεί επίσημα.",
-  "status_today": "Οι δίκες για την κατακράτηση των μεταναστών έχουν ολοκληρωθεί σε πρώτο βαθμό (με δυνατότητα έφεσης). Δεν βρέθηκε δημοσιευμένη τελική κατάληξη της έρευνας για τα αίτια ή για ευθύνες κρατικών οργάνων.",
-  "severity_note": "Μέτρια–υψηλή: πολλοί νεκροί, ζητήματα συντονισμού του κράτους και κλίμα ξενοφοβίας. Δεν έχει αποδοθεί ποινική ευθύνη σε κρατικούς αξιωματούχους.",
-  "events": [
-   {
-    "date": "2023-08-22",
-    "title": "Εντοπισμός 18 σορών στο δάσος της Δαδιάς",
-    "detail": "Δήλωση του υπουργού Μετανάστευσης Δ. Καιρίδη: τουλάχιστον 18 μετανάστες νεκροί· καταδίκη των διακινητών.",
-    "tier": "T1",
-    "sources": [
-     "https://migration.gov.gr/en/dilosi-ypoyrgoy-metanasteysis-kai-asyloy-k-dimitri-kairidi-gia-toys-nekroys-metanastes-ston-evro/",
-     "https://en.protothema.gr/2023/08/22/breaking-18-charred-bodies-of-immigrants-found-in-dadia-forest-in-evros"
-    ],
-    "persons": [
-     "Δημήτρης Καιρίδης"
-    ],
-    "amount_eur": null
-   },
-   {
-    "date": "2023-08",
-    "title": "Εισαγγελική παρέμβαση για τις πυρκαγιές και τα περιστατικά ρατσιστικής βίας",
-    "detail": "Ο Άρειος Πάγος διέταξε έρευνα για πιθανό εμπρησμό· σύλληψη τριών ανδρών για την κατακράτηση 13 μεταναστών.",
-    "tier": "L1",
-    "sources": [
-     "https://www.iefimerida.gr/ellada/eisaggeliki-parembasi-gia-pyrkagies-ebro-kai-ratsistiki-bia",
-     "https://greekherald.com.au/news/greece-orders-investigation-into-fires-and-deaths-of-migrants-in-evros/"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2024-02-25",
-    "title": "Οριστική απαλλαγή των 13 προσφύγων από την κατηγορία απόπειρας εμπρησμού",
-    "detail": "Οι ανακριτές έκριναν ανεπαρκή τα στοιχεία.",
-    "tier": "T2",
-    "sources": [
-     "https://www.in.gr/2024/02/25/greece/evros-oristika-athooi-oi-13-prosfyges-pou-eixan-syllavei-oi-aytoklitoi-serifides/"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2024-07-11",
-    "title": "Καταδίκη τριών «αυτόκλητων σερίφηδων» σε 5 έτη",
-    "detail": "Η κατηγορία της απαγωγής υποβαθμίστηκε σε παράνομη κατακράτηση· δεν αναγνωρίστηκε ρατσιστικό κίνητρο· ποινή εφεσίβλητη.",
-    "tier": "T2",
-    "sources": [
-     "https://www.swissinfo.ch/eng/greek-court-convicts-three-vigilantes-for-detaining-migrants-over-fire/83446085"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2026-01",
-    "title": "Κατάθεση στη Βουλή πορίσματος επιτροπής για τα αίτια επέκτασης της πυρκαγιάς",
-    "detail": "Πόρισμα επιτροπής (ΓΕΩΤΕΕ) με διαπιστώσεις και προτάσεις διαβιβάστηκε στους αρμόδιους υπουργούς με αναφορά βουλευτή. Δεν είναι δικαστικό πόρισμα.",
-    "tier": "T1",
-    "sources": [
-     "https://www.hellenicparliament.gr/UserFiles/c0d5184d-7550-4265-8e0b-078e1bc7375a/13183179.pdf"
-    ],
-    "persons": [],
-    "amount_eur": null
-   }
-  ],
-  "persons": [
-   {
-    "name": "Δημήτρης Καιρίδης",
-    "role_at_time": "Υπουργός Μετανάστευσης και Ασύλου",
-    "relation": "Δημόσια δήλωση για τους νεκρούς",
-    "legal_status": "κανένα"
-   }
-  ],
-  "contradictions": [
-   {
-    "topic": "Αιτία της πυρκαγιάς",
-    "claim_a": "Οι μετανάστες έβαλαν τη φωτιά (ρητορική των «αυτόκλητων» και μέρους των social media).",
-    "by_a": "Ιδιώτες / social media (L4)",
-    "claim_b": "Δεν υπάρχουν στοιχεία για εμπρησμό από μετανάστες· ο δήμαρχος Αλεξανδρούπολης απέδωσε τις φωτιές σε κεραυνό· η WWF αποδίδει μία εστία σε στρατιωτική άσκηση.",
-    "by_b": "Δικαστικές αρχές (απαλλαγή 13), δήμαρχος, WWF",
-    "hard_evidence": "Οριστική απαλλαγή των 13 προσφύγων (Φεβρ. 2024).",
-    "sources": [
-     "https://www.in.gr/2024/02/25/greece/evros-oristika-athooi-oi-13-prosfyges-pou-eixan-syllavei-oi-aytoklitoi-serifides/",
-     "https://www.swissinfo.ch/eng/greek-court-convicts-three-vigilantes-for-detaining-migrants-over-fire/83446085"
-    ]
-   }
-  ],
-  "inferences": [],
-  "responses": [
-   {
-    "by": "Δημήτρης Καιρίδης",
-    "text": "Η τραγωδία υπενθυμίζει τους κινδύνους της παράτυπης μετανάστευσης· καταδίκασε τους διακινητές.",
-    "date": "2023-08-22",
-    "source": "https://migration.gov.gr/en/dilosi-ypoyrgoy-metanasteysis-kai-asyloy-k-dimitri-kairidi-gia-toys-nekroys-metanastes-ston-evro/"
-   }
-  ],
-  "images": [],
-  "open_questions": [
-   "Ποια είναι η κατάληξη της εισαγγελικής έρευνας για τα αίτια;",
-   "Επιβεβαιώθηκε ή διαψεύστηκε η καταγγελία της WWF για το πεδίο βολής;",
-   "Υπήρξαν ευθύνες στον συντονισμό εκκενώσεων και στην ειδοποίηση μέσω 112;"
-  ],
-  "gov_link_el": "Η κρατική απόκριση στην πυρκαγιά του Έβρου εξετάστηκε από κοινοβουλευτική επιτροπή (2026)· δεν υπάρχει προσωπικό εύρημα, ενώ οι «σερίφηδες» ήταν ιδιώτες.",
-  "gov_link_type": "institutional"
- },
- {
-  "case_id": "press_freedom_karaivaz",
-  "title": "Ελευθερία του Τύπου: κατάταξη RSF, ανεξιχνίαστη δολοφονία Καραϊβάζ, έκθεση HRW",
-  "category": "Ελευθερία Τύπου / κράτος δικαίου",
-  "summary": "Από το 2022 η Ελλάδα κατατάσσεται τελευταία στην ΕΕ στον δείκτη ελευθερίας του Τύπου των RSF: 108η το 2022 από 70ή το 2021, 89η το 2025 και 86η το 2026. Ο δημοσιογράφος Γιώργος Καραϊβάζ δολοφονήθηκε τον Απρίλιο 2021. Τα δύο αδέλφια που δικάστηκαν αθωώθηκαν στις 31.7.2024 λόγω αμφιβολιών, και η υπόθεση παραμένει ανεξιχνίαστη. Η HRW (Μάιος 2025) αποδίδει την επιδείνωση στις παρακολουθήσεις, στις SLAPP, στην αδιαφανή κρατική διαφήμιση («λίστα Πέτσα») και στην υπαγωγή ΕΡΤ/ΑΠΕ στη ΓΓ Επικοινωνίας του Μαξίμου. Η κυβέρνηση αμφισβητεί την αξιοπιστία των δεικτών.",
-  "status_today": "Η δολοφονία Καραϊβάζ παραμένει ανεξιχνίαστη. Η Ελλάδα παραμένει τελευταία στην ΕΕ (RSF 2026). Εκκρεμεί η ενσωμάτωση της οδηγίας anti-SLAPP, κατά την Έκθεση Κράτους Δικαίου 2025.",
-  "severity_note": "Συστημικό ζήτημα που αναφέρεται σε ψήφισμα του ΕΚ (2024) και στις εκθέσεις της Επιτροπής.",
-  "events": [
-   {
-    "date": "2021-04",
-    "title": "Δολοφονία του αστυνομικού συντάκτη Γιώργου Καραϊβάζ",
-    "detail": "Εκτέλεση έξω από το σπίτι του· ο εισαγγελέας τη συνέδεσε αργότερα με το ρεπορτάζ του για το οργανωμένο έγκλημα.",
-    "tier": "L3",
-    "sources": [
-     "https://cpj.org/2024/08/greece-acquits-2-defendants-over-murder-of-crime-reporter-giorgos-karaivaz/",
-     "https://www.aljazeera.com/news/2021/4/20/rsf-raises-alarm-over-deteriorating-press-freedom-in-greece"
-    ],
-    "persons": [
-     "Γιώργος Καραϊβάζ"
-    ],
-    "amount_eur": null
-   },
-   {
-    "date": "2022-05-03",
-    "title": "RSF 2022: η Ελλάδα πέφτει στην 108η θέση από την 70ή",
-    "detail": "Πτώση 38 θέσεων, τελευταία στην ΕΕ.",
-    "tier": "L3",
-    "sources": [
-     "https://greekreporter.com/2022/05/03/greece-drops-press-freedom-rankings/"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2024-07-31",
-    "title": "Αθώωση των δύο κατηγορουμένων για τη δολοφονία Καραϊβάζ",
-    "detail": "Μικτό Ορκωτό Δικαστήριο Αθηνών, πλειοψηφίες 5-2 και 6-1, παρά την πρόταση ενοχής του εισαγγελέα.",
-    "tier": "T2",
-    "sources": [
-     "https://cpj.org/2024/08/greece-acquits-2-defendants-over-murder-of-crime-reporter-giorgos-karaivaz/",
-     "https://www.tovima.com/politics/karaivaz-murder-two-brothers-tried-in-relation-to-case-acquitted"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2025-05-08",
-    "title": "Έκθεση HRW «From Bad to Worse»",
-    "detail": "Παρακολουθήσεις, SLAPP, κρατική διαφήμιση, ΕΡΤ/ΑΠΕ υπό τη ΓΓΕΕ, παρενόχληση δημοσιογράφων. Περιλαμβάνει τις απαντήσεις της κυβέρνησης.",
-    "tier": "L3",
-    "sources": [
-     "https://www.hrw.org/report/2025/05/08/bad-worse/deterioration-media-freedom-greece"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2025-05-02",
-    "title": "RSF 2025: 89η θέση, τελευταία στην ΕΕ για τέταρτη χρονιά",
-    "detail": "Αναφορά σε συγκέντρωση ιδιοκτησίας, πολιτική επιρροή και χαμηλή εμπιστοσύνη.",
-    "tier": "L3",
-    "sources": [
-     "https://lab.imedd.org/en/rsf-2025-world-press-freedom-index-greece-ranks-last-in-eu/"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2026-04-30",
-    "title": "RSF 2026: 86η θέση, ακόμη τελευταία στην ΕΕ",
-    "detail": "Οι RSF μιλούν για «συστημική κρίση από το 2021»· αναφέρονται οι ανεξιχνίαστες υποθέσεις παρακολουθήσεων και Καραϊβάζ, καθώς και οι SLAPP.",
-    "tier": "L3",
-    "sources": [
-     "https://lab.imedd.org/en/rsf-index-2026-press-freedom-worldwide-hits-record-low/"
-    ],
-    "persons": [],
-    "amount_eur": null
-   }
-  ],
-  "persons": [
-   {
-    "name": "Γιώργος Καραϊβάζ",
-    "role_at_time": "Δημοσιογράφος (αστυνομικό ρεπορτάζ)",
-    "relation": "Θύμα δολοφονίας",
-    "legal_status": "κανένα"
-   },
-   {
-    "name": "Μιχάλης Χρυσοχοΐδης",
-    "role_at_time": "Υπουργός Προστασίας του Πολίτη (θεσμικά αρμόδιος για την ΕΛ.ΑΣ., που ερευνά τη δολοφονία)",
-    "relation": "Ήταν ο αρμόδιος υπουργός για την αστυνομία όταν δολοφονήθηκε ο δημοσιογράφος (Απρίλιος 2021)· δεν υπάρχει εύρημα προσωπικής ευθύνης. (θητεία 9/7/2019–31/8/2021)",
-    "legal_status": "κανένα",
-    "source": "https://el.wikipedia.org/wiki/Υπουργείο_Προστασίας_του_Πολίτη_(Ελλάδα)"
-   }
-  ],
-  "contradictions": [
-   {
-    "topic": "Κατάσταση ελευθερίας του Τύπου",
-    "claim_a": "Η παρενόχληση δεν είναι συστηματική· οι νόμοι προστατεύουν επαρκώς· ο δείκτης RSF δεν είναι αξιόπιστος.",
-    "by_a": "Ελληνική κυβέρνηση (απαντήσεις προς HRW)",
-    "claim_b": "Συστημική επιδείνωση από το 2021.",
-    "by_b": "RSF, HRW, Ευρωπαϊκό Κοινοβούλιο",
-    "hard_evidence": "Ανεξιχνίαστη δολοφονία (αθώωση 2024)· κατατάξεις RSF 2022–2026.",
-    "sources": [
-     "https://www.hrw.org/report/2025/05/08/bad-worse/deterioration-media-freedom-greece",
-     "https://lab.imedd.org/en/rsf-index-2026-press-freedom-worldwide-hits-record-low/"
-    ]
-   }
-  ],
-  "inferences": [],
-  "responses": [
-   {
-    "by": "Ελληνική κυβέρνηση",
-    "text": "Επικαλείται τη μερική αποποινικοποίηση της δυσφήμησης, την ομάδα δράσης για την ασφάλεια των δημοσιογράφων (2022) και τον ν. 5002/2022· αμφισβητεί τον δείκτη RSF.",
-    "date": "2025-05-08",
-    "source": "https://www.hrw.org/report/2025/05/08/bad-worse/deterioration-media-freedom-greece"
-   }
-  ],
-  "images": [],
-  "open_questions": [
-   "Υπάρχει νέα έρευνα της ΕΛ.ΑΣ. για τους φυσικούς και ηθικούς αυτουργούς της δολοφονίας Καραϊβάζ;",
-   "Πότε θα ενσωματωθεί πλήρως η οδηγία anti-SLAPP;"
-  ],
-  "gov_link_el": "Το 2019 ΕΡΤ και ΑΠΕ πέρασαν στη Γενική Γραμματεία Επικοινωνίας του Μαξίμου· η HRW το συνδέει με την επιδείνωση, η κυβέρνηση αμφισβητεί τους δείκτες.",
-  "gov_link_type": "gov_decision"
- },
- {
   "case_id": "pushbacks_echr_frontex",
   "title": "Επαναπροωθήσεις (pushbacks): καταδίκη από το ΕΔΔΑ, έρευνα BBC, Frontex",
   "category": "Μεταναστευτικό / ανθρώπινα δικαιώματα",
@@ -8738,114 +7693,6 @@ window.CASES = [
   ],
   "gov_link_el": "Αρχείο του Υπουργείου Εσωτερικών διέρρευσε σε κομματικό στέλεχος· η Αρχή Προστασίας Δεδομένων επέβαλε 400.000 € στο υπουργείο και ο γ.γ. αποχώρησε.",
   "gov_link_type": "minister_involved"
- },
- {
-  "case_id": "rule_of_law_eu_coe",
-  "title": "Ευρωπαϊκές αξιολογήσεις κράτους δικαίου: ψήφισμα ΕΚ 2024, Εκθέσεις Επιτροπής, GRECO, ΕΠΠΟ για το άρθρο 86",
-  "category": "Κράτος δικαίου / θεσμικός έλεγχος",
-  "summary": "Στις 7.2.2024 το Ευρωπαϊκό Κοινοβούλιο ενέκρινε (330-254-26) ψήφισμα για το κράτος δικαίου και την ελευθερία των ΜΜΕ στην Ελλάδα. Αναφέρει απειλές κατά δημοσιογράφων, την υπόθεση Καραϊβάζ, κατασκοπευτικό λογισμικό, υπερβολική αστυνομική βία, επαναπροωθήσεις και άρνηση της πλειοψηφίας να διερευνήσει πρώην υπουργούς, και καλεί την Επιτροπή να εξετάσει τα κονδύλια της ΕΕ. Η Έκθεση Κράτους Δικαίου 2025 της Επιτροπής καταγράφει χρόνιες καθυστερήσεις στη δικαιοσύνη, χαμηλή εμπιστοσύνη, λίγες διώξεις και καταδίκες για διαφθορά και μηδενική πρόοδο στα ΜΜΕ. Η GRECO (2η Έκθεση Συμμόρφωσης, 5ος Γύρος) βρίσκει μερική μόνο υλοποίηση συστάσεων για την κεντρική κυβέρνηση και την αστυνομία. Η ΕΠΠΟ (2025) επέκρινε τον νόμο περί ευθύνης υπουργών, που αφήνει τη δίωξη υπουργών αποκλειστικά στη Βουλή.",
-  "status_today": "Συνεχής παρακολούθηση: Έκθεση Επιτροπής 2026 (Ιούλιος 2026)· η Ελλάδα θα αναφέρει πρόοδο στη GRECO το 2027.",
-  "severity_note": "Θεσμικές διαπιστώσεις, όχι ποινικές υποθέσεις. Χρήσιμες ως πλαίσιο για όλες τις υποθέσεις.",
-  "events": [
-   {
-    "date": "2024-02-07",
-    "title": "Ψήφισμα ΕΚ για το κράτος δικαίου και την ελευθερία ΜΜΕ στην Ελλάδα (B9-0098/2024)",
-    "detail": "330 υπέρ, 254 κατά, 26 αποχές· κατατέθηκε από S&D, Renew, Greens/EFA και Αριστερά· αντιτάχθηκε το ΕΛΚ.",
-    "tier": "T1",
-    "sources": [
-     "https://www.europarl.europa.eu/news/et/press-room/20240202IPR17312/parliament-concerned-about-very-serious-threats-to-eu-values-in-greece",
-     "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1775100",
-     "https://eucrim.eu/news/ep-resolution-on-rule-of-law-and-media-freedom-in-greece/"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2025-07-08",
-    "title": "Έκθεση Κράτους Δικαίου 2025 της Επιτροπής: κεφάλαιο Ελλάδας",
-    "detail": "Καθυστερήσεις (υποθέσεις στο ΣτΕ άνω των 1.200 ημερών), επιδείνωση της αντιλαμβανόμενης ανεξαρτησίας, λίγες διώξεις και καταδίκες για διαφθορά, καθυστέρηση στην οδηγία anti-SLAPP, «αμηχανία» για την απαλλαγή κρατικών φορέων στην υπόθεση Predator.",
-    "tier": "L1",
-    "sources": [
-     "https://www.dnews.gr/eidhseis/news-in-english/535846/commission-flags-slow-and-uneven-progress-on-rule-of-law-in-greece",
-     "https://eucrim.eu/news/commissions-2025-rule-of-law-report/"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2025-06",
-    "title": "Η ΕΠΠΟ επικρίνει τον νόμο περί ευθύνης υπουργών",
-    "detail": "Κατά την παραπομπή δύο πρώην υπουργών στη Βουλή για υπόθεση απάτης σε βάρος της ΕΕ, η ΕΠΠΟ επέκρινε ότι μόνο η Βουλή μπορεί να ερευνά και να διώκει υπουργούς.",
-    "tier": "L3",
-    "sources": [
-     "https://www.hrw.org/world-report/2026/country-chapters/greece"
-    ],
-    "persons": [],
-    "amount_eur": null
-   },
-   {
-    "date": "2026",
-    "title": "GRECO: 2η Έκθεση Συμμόρφωσης για την Ελλάδα (5ος Γύρος)",
-    "detail": "Οι συστάσεις i, ii, viii, ix, xi και xvii (από 17) κρίθηκαν μερικώς υλοποιημένες· η Ελλάδα θα αναφέρει ξανά το 2027.",
-    "tier": "T1",
-    "sources": [
-     "https://rm.coe.int/grecorc5-2026-1-final-eng-2nd-compliance-report-greece-public/48802be9e1",
-     "https://rm.coe.int/grecorc5-2026-1-final-ell-2nd-compliance-report-public/48802be9e0"
-    ],
-    "persons": [],
-    "amount_eur": null
-   }
-  ],
-  "persons": [
-   {
-    "name": "Παύλος Μαρινάκης",
-    "role_at_time": "Κυβερνητικός εκπρόσωπος",
-    "relation": "Χαρακτήρισε το ψήφισμα «πολιτικό παιχνίδι»",
-    "legal_status": "κανένα"
-   }
-  ],
-  "contradictions": [
-   {
-    "topic": "Ψήφισμα ΕΚ 2024",
-    "claim_a": "Πρόκειται για «πολιτικό παιχνίδι» προεκλογικά από την Αριστερά και την Κεντροαριστερά· μια «εμμονική, πολιτικά υποκινούμενη ομάδα ευρωβουλευτών συκοφαντεί την Ελλάδα».",
-    "by_a": "Π. Μαρινάκης / κυβερνητικές πηγές",
-    "claim_b": "Σοβαρές απειλές για τις αξίες της ΕΕ στην Ελλάδα.",
-    "by_b": "Ευρωπαϊκό Κοινοβούλιο (πλειοψηφία 330 ψήφων)",
-    "hard_evidence": "Κείμενο ψηφίσματος και αποτέλεσμα ψηφοφορίας.",
-    "sources": [
-     "https://www.parapolitika.gr/politiki/article/1346350/marinakis-politiko-paihnidi-to-psifisma-tou-eurokoinovouliou-ellines-eurovouleutes-thetoun-se-kinduno-tin-elliniki-hrimatodotisi-gia-na-plixoun-ton-mitsotaki/",
-     "https://www.parapolitika.gr/politiki/article/1345693/kuvernitikes-piges-gia-psifisma-sto-eurokoinovoulio-emmoniki-politika-upokinoumeni-omada-eurovouleuton-sukofadei-tin-ellada/"
-    ]
-   }
-  ],
-  "inferences": [],
-  "responses": [
-   {
-    "by": "Παύλος Μαρινάκης",
-    "text": "Χαρακτήρισε το ψήφισμα «πολιτικό παιχνίδι» και κατηγόρησε Έλληνες ευρωβουλευτές ότι θέτουν σε κίνδυνο την ελληνική χρηματοδότηση.",
-    "date": "2024-02",
-    "source": "https://www.parapolitika.gr/politiki/article/1346350/marinakis-politiko-paihnidi-to-psifisma-tou-eurokoinovouliou-ellines-eurovouleutes-thetoun-se-kinduno-tin-elliniki-hrimatodotisi-gia-na-plixoun-ton-mitsotaki/"
-   },
-   {
-    "by": "Μάνφρεντ Βέμπερ (ΕΛΚ)",
-    "text": "Η Ελλάδα εφάρμοσε μεταρρυθμίσεις για να διασφαλίσει το κράτος δικαίου.",
-    "date": "2024-02",
-    "source": "https://www.protothema.gr/world/article/1464088/apadisi-veber-gia-to-psifisma-sto-eurokoinovoulio-i-ellada-efarmose-metarruthmiseis-gia-na-egguithei-to-kratos-dikaiou"
-   },
-   {
-    "by": "Άρειος Πάγος (Ολομέλεια)",
-    "text": "Συνεδρίασε για να απαντήσει στις αιτιάσεις του ΕΚ περί ελλείμματος κράτους δικαίου.",
-    "date": "2024-02",
-    "source": "https://www.lawspot.gr/nomika-nea/i-apantisi-toy-areioy-pagoy-stis-aitiaseis-toy-eyrokoinovoylioy-peri-elleimatos-kratoys/"
-   }
-  ],
-  "images": [],
-  "open_questions": [
-   "Τι διαπιστώνει το κεφάλαιο Ελλάδας της Έκθεσης 2026;",
-   "Θα αναθεωρηθεί το άρθρο 86 του Συντάγματος;"
-  ],
-  "gov_link_el": "Το Ευρωπαϊκό Κοινοβούλιο (2024) επικρίνει την άρνηση της πλειοψηφίας να διερευνήσει πρώην υπουργούς· η Κομισιόν σημειώνει λίγες διώξεις για διαφθορά.",
-  "gov_link_type": "omission"
  },
  {
   "case_id": "police_accountability",
@@ -11291,11 +10138,11 @@ window.EXTRA = {
   },
   {
    "name": "Κώστας Αχ. Καραμανλής",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Kostas_Karamanlis_2007-10-18.jpg/500px-Kostas_Karamanlis_2007-10-18.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kostas_Karamanlis_2007-10-18.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Kostas_Ach._Karamanlis_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kostas_Ach._Karamanlis_(cropped).jpg",
    "license": "CC BY 2.0",
-   "author": "European People's Party",
-   "caption": "Ο Κώστας Καραμανλής (2007)"
+   "author": "Evripidis Stylianidis",
+   "caption": "Ο Κώστας Αχ. Καραμανλής (2015)"
   },
   {
    "name": "Κώστας Αγοραστός",
@@ -11514,12 +10361,12 @@ window.EXTRA = {
    "caption": "Η Ζωή Κωνσταντοπούλου, Σεπτέμβριος 2015"
   },
   {
-   "name": "Κώστας Καραμανλής",
+   "name": "Κώστας Καραμανλής (πρώην πρωθυπουργός, γεν. 1956)",
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Karamanlis_%283%29_%28cropped%29.jpg/960px-Karamanlis_%283%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File%3AKaramanlis_%283%29_%28cropped%29.jpg",
    "license": "CC BY 2.0",
    "author": "European People's Party",
-   "caption": "Ο Κώστας Καραμανλής"
+   "caption": "Ο πρώην πρωθυπουργός Κώστας Καραμανλής"
   },
   {
    "name": "Κώστας Τσιάρας",
@@ -12024,43 +10871,1770 @@ window.EXTRA = {
  "https://commons.wikimedia.org/wiki/Special:FilePath/AthikiOdos145.jpg?width=500": "img/69.jpg",
  "https://commons.wikimedia.org/wiki/Special:FilePath/Egnatia_Odos.JPG?width=500": "img/70.jpg",
  "https://commons.wikimedia.org/wiki/Special:FilePath/Detail_main_facade_Building_of_Parliament_of_Greece_Athens.jpg?width=500": "img/71.jpg",
- "https://commons.wikimedia.org/wiki/Special:FilePath/Venizelou_metro_station.jpg?width=500": "img/72.jpg"
+ "https://commons.wikimedia.org/wiki/Special:FilePath/Venizelou_metro_station.jpg?width=500": "img/72.jpg",
+ "https://upload.wikimedia.org/wikipedia/commons/7/72/Kostas_Ach._Karamanlis_%28cropped%29.jpg": "img/73.jpg"
 },
-"media_relations": {"relations":[
-{"a":"Ευάγγελος Μαρινάκης","b":"Alter Ego Media","type":"ιδιοκτησία","detail":"Ιδρυτής και βασικός μέτοχος· Alter Ego: MEGA, Τα Νέα, Βήμα, in.gr, ot.gr. Εισαγωγή στο ΧΑ 27/1/2025, δήλωση ποσοστού ~75% (δημοσίευμα).","since":"2017","tier":"L1","sources":["https://media-ownership.eu/findings/countries/greece/","https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf","https://www.newmoney.gr/roh/palmos-oikonomias/epixeiriseis/alter-ego-media-sto-75-to-pososto-ton-metochon-tou-vangeli-marinaki/amp/"]},
-{"a":"Ευάγγελος Μαρινάκης","b":"Ντόρα Μπακογιάννη","type":"οικογένεια","detail":"Κατά την IPI/MFRR η Μπακογιάννη είναι νονά του γιου του Μαρινάκη και εκείνος κουμπάρος στον γάμο της (1998). Προσωπικός δεσμός, όχι έγγραφο μητρώου.","since":"1998","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Ντόρα Μπακογιάννη","b":"Κυριάκος Μητσοτάκης","type":"οικογένεια","detail":"Αδελφή του πρωθυπουργού (IPI). Μητέρα του Κώστα Μπακογιάννη.","since":"","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Κώστας Μπακογιάννης","b":"Κυριάκος Μητσοτάκης","type":"οικογένεια","detail":"Ανιψιός του πρωθυπουργού, πρώην δήμαρχος Αθηναίων (IPI). Δεν βρέθηκε άμεσος δεσμός με ιδιοκτησία ΜΜΕ.","since":"","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Ευάγγελος Μαρινάκης","b":"Κυριάκος Μητσοτάκης","type":"πολιτική","detail":"Δημόσια αντιπαράθεση: στις 8/11/2022 ο Μαρινάκης κάλεσε τον πρωθυπουργό να διαλευκάνει το δίκτυο παρακολουθήσεων με Predator. Η Alter Ego επέστρεψε το 2020 τα χρήματα της καμπάνιας «Μένουμε Σπίτι» (δήλωση της ίδιας της ομάδας).","since":"2020","tier":"L2","sources":["https://in.gr/2022/11/08/english-edition/statement-vangelis-marinakis/amp","https://www.tanea.gr/2020/07/08/media/epestrepse-ta-xrimata-tis-kampanias-menoume-spiti-i-alter-ego-media/amp/"]},
-{"a":"Ευάγγελος Μαρινάκης","b":"Γιάννης Κούρτακης","type":"επιχειρηματική","detail":"Στενός φίλος· και οι δύο εταιρείες έχουν μερίδια στην Argos (διανομή Τύπου), που ελέγχθηκε από την Επιτροπή Ανταγωνισμού. Ο Κούρτακης: Παραπολιτικά.","since":"","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Γιάννης Αλαφούζος","b":"ΣΚΑΪ","type":"ιδιοκτησία","detail":"Ιδρυτής και πρόεδρος Skai Group (ΣΚΑΪ TV, Skai 100.3, Sport FM, Menta, Pepper, 104FM). Ιδιοκτήτης Παναθηναϊκού· πρόεδρος/CEO Okeanis Eco Tankers (MOM 2022).","since":"","tier":"L1","sources":["https://media-ownership.eu/findings/countries/greece/","https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Θεμιστοκλής Αλαφούζος","b":"Καθημερινή","type":"ιδιοκτησία","detail":"Πρόεδρος Νέων Καθημερινών Εκδόσεων· ναυτιλιακές, τυπογραφεία, περιοδικά.","since":"","tier":"L1","sources":["https://media-ownership.eu/findings/countries/greece/","https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Γιάννης Αλαφούζος","b":"Κυριάκος Μητσοτάκης","type":"πολιτική","detail":"Η IPI αναφέρει «ευρέως τεκμηριωμένες» πολιτικές συνδέσεις του Αλαφούζου με τη ΝΔ, ότι δημοσιογράφοι του καναλιού συνδέονται με την οικογένεια Μητσοτάκη, ότι ο πατέρας του (Αριστείδης Αλαφούζος) είχε στενές σχέσεις με τους Μητσοτάκηδες και, κατά δημοσιεύματα, χρηματοδότησε το 1989 τον Κωνσταντίνο Μητσοτάκη. Το 2016 ο ίδιος δήλωσε ότι ο ΣΚΑΪ έχει «σαφές ιδεολογικό και πολιτικό πλαίσιο» απέναντι στον ΣΥΡΙΖΑ.","since":"1989","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Θεόδωρος Κυριακού","b":"Antenna Group","type":"ιδιοκτησία","detail":"Ο Θεόδωρος Κυριακού ελέγχει την Antenna Group (ANT1, Macedonia TV). Η Media Capital Partners: 70% Antenna Media, 30% MBC Initiatives (MBC Group, Σαουδική Αραβία) από Μάρτιο 2022.","since":"2022","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf","https://media-ownership.eu/findings/countries/greece/"]},
-{"a":"Θεόδωρος Κυριακού","b":"Κυριάκος Μητσοτάκης","type":"πολιτική","detail":"Η IPI αναφέρει καλές σχέσεις του ομίλου Κυριακού με τη ΝΔ και, κατά δημοσιεύματα, ότι ο πρωθυπουργός ταξίδεψε περισσότερες από μία φορές με ελικόπτερο του Κυριακού στο Πόρτο Χέλι. Δεν τεκμηριώνεται με πρωτογενές έγγραφο.","since":"","tier":"L3","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Βαρδής Βαρδινογιάννης","b":"Motor Oil Hellas","type":"ιδιοκτησία","detail":"Η οικογένεια Βαρδινογιάννη: Motor Oil και θυγατρικές· Star (Visbia Media Productions, Paxana Holdings)· Alpha μέσω Motor Oil Hellas.","since":"","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf","https://media-ownership.eu/findings/countries/greece/"]},
-{"a":"Motor Oil Hellas","b":"United Group","type":"επιχειρηματική","detail":"Κοινός έλεγχος του Alpha Satellite Television, 50–50, μετά την έγκριση της ΕΕ (2025)· η United Group πήρε τη θέση της Primos Media.","since":"2025","tier":"L1","sources":["https://www.mlex.com/mlex/articles/2332239/united-group-and-motor-oil-hellas-see-acquisition-of-alpha-satellite-approved","https://www.advanced-television.com/2025/06/16/united-media-acquires-a-50-equity-stake-in-alpha-tv/"]},
-{"a":"Βαρδής Βαρδινογιάννης","b":"Όλγα Κεφαλογιάννη","type":"οικογένεια","detail":"Κατά την IPI η Ελένη Βαρδινογιάννη (αδελφή του Παύλου και του Βαρδή) παντρεύτηκε τον βουλευτή της ΝΔ Γιάννη Κεφαλογιάννη· η κόρη τους Όλγα Κεφαλογιάννη (βουλευτής ΝΔ) έγινε υπουργός Τουρισμού και ο ανιψιός Γιάννης Κεφαλογιάννης υφυπουργός Εθνικής Άμυνας μετά τις εκλογές 2023.","since":"","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Ιβάν Σαββίδης","b":"Dimera Media Investments","type":"ιδιοκτησία","detail":"Dimera Media Investments → Radiotileoptiki (Open), Dimera Publishing (Έθνος, Ημερησία). Μέσω Beltera Holdings (MOM 2022). Πληροφορίες 2025 για πώληση του Open στον Δ. Μάρη.","since":"2017","tier":"L1","sources":["https://media-ownership.eu/findings/countries/greece/","https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf","https://en.protothema.gr/2025/01/02/maris-and-savvidis-close-to-a-deal-for-the-open-for-a-price-of-e37-5-million/"]},
-{"a":"Ιβάν Σαββίδης","b":"Ελληνικό Δημόσιο / λιμάνι Θεσσαλονίκης","type":"σύμβαση","detail":"Κατά την IPI η οικογένεια ελέγχει το 71,85% του λιμανιού Θεσσαλονίκης (πρώτη συμμετοχή 2017) και αγόρασε το λιμάνι του Βόλου τον Σεπτ. 2023. Δεν αναλύθηκε η σύμβαση.","since":"2017","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Ιβάν Σαββίδης","b":"Κώστας Καραμανλής","type":"πολιτική","detail":"Ο Καραμανλής και ο Πάνος Καμμένος παρευρέθηκαν στον γάμο του γιου του Σαββίδη (2016). Σχέσεις με Καμμένο ως υπουργό Άμυνας 2015–2019 (IPI). Πριν την περίοδο 2019–2026.","since":"2016","tier":"L3","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Δημήτρης Μελισσανίδης","b":"Ναυτεμπορική","type":"ιδιοκτησία","detail":"Ο Μελισσανίδης και ο γιος του απέκτησαν την εφημερίδα, το site και το τυπογραφείο (Απρ. 2021)· Naftemporiki TV από Σεπτ. 2022.","since":"2021-04","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Δημήτρης Μελισσανίδης","b":"Εφημερίδα των Συντακτών","type":"ιδιοκτησία","detail":"51% (από Σεπτ. 2025), 49% συνεταιρισμός εργαζομένων. Τίμημα >€5 εκατ. με επενδυτικό πρόγραμμα (δημοσίευμα). Wikipedia: μέσω Zofrank Holdings.","since":"2025-09","tier":"L3","sources":["https://en.protothema.gr/2025/09/22/to-dimitris-melissanidis-and-with-the-approval-of-the-workers-assembly-the-efimerida-ton-syntakton/","https://en.wikipedia.org/wiki/Efimerida_ton_Syntakton","https://cmpf.eui.eu/country/greece/"]},
-{"a":"Δημήτρης Μελισσανίδης","b":"Ευάγγελος Μαρινάκης","type":"επιχειρηματική","detail":"Αθλητική/επιχειρηματική αντιπαλότητα (ΑΕΚ–Ολυμπιακός) που κατά την IPI μεταφέρεται σε δημοσιεύματα των ΜΜΕ τους (ot.gr, in.gr κατά Μελισσανίδη).","since":"","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Δημήτρης Γιαννακόπουλος","b":"DPG Digital Media","type":"ιδιοκτησία","detail":"Newsbomb.gr, CNN Greece, Onsports κ.ά.· πρόεδρος Vianex, ιδιοκτήτης Παναθηναϊκού ΚΑΕ.","since":"","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Κωνσταντίνος Ζούλας","type":"πολιτική","detail":"Ο πρωθυπουργός διόρισε τον πρώην επικεφαλής του γραφείου Τύπου της ΝΔ πρόεδρο της ΕΡΤ μετά το 2019 (IPI).","since":"2019","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"ΕΡΤ / ΑΠΕ-ΜΠΕ","type":"πολιτική","detail":"Η ΓΓΕΕ, που εποπτεύει ΕΡΤ και ΑΠΕ-ΜΠΕ, υπάγεται στο Πρωθυπουργικό Γραφείο με προεδρικό διάταγμα Ιουλίου 2019.","since":"2019-07","tier":"L1","sources":["https://www.hrw.org/report/2025/05/08/bad-worse/deterioration-media-freedom-greece","https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Στέλιος Πέτσας","b":"ΣΚΑΪ","type":"χρηματοδότηση","detail":"Λίστα Πέτσα 2020: ΣΚΑΪ €1.029.200 (με ΦΠΑ).","since":"2020","tier":"L3","sources":["https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"]},
-{"a":"Στέλιος Πέτσας","b":"Antenna Group","type":"χρηματοδότηση","detail":"Λίστα Πέτσα 2020: ANTENNA €967.188,84 (με ΦΠΑ).","since":"2020","tier":"L3","sources":["https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"]},
-{"a":"Στέλιος Πέτσας","b":"Star Channel","type":"χρηματοδότηση","detail":"Λίστα Πέτσα 2020: STAR €905.066,08 (με ΦΠΑ).","since":"2020","tier":"L3","sources":["https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"]},
-{"a":"Στέλιος Πέτσας","b":"Alpha TV","type":"χρηματοδότηση","detail":"Λίστα Πέτσα 2020: ALPHA €842.558,92 (με ΦΠΑ).","since":"2020","tier":"L3","sources":["https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"]},
-{"a":"Στέλιος Πέτσας","b":"Open","type":"χρηματοδότηση","detail":"Λίστα Πέτσα 2020: OPEN €557.566 (με ΦΠΑ).","since":"2020","tier":"L3","sources":["https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"]},
-{"a":"Στέλιος Πέτσας","b":"Alter Ego Media","type":"χρηματοδότηση","detail":"Λίστα Πέτσα 2020: MEGA €470.526,06 (με ΦΠΑ), in.gr €253.000, Βήμα €96.000, Τα Νέα €63.000 (Wikipedia)· η Alter Ego επέστρεψε τα χρήματα (δήλωση ομάδας 8/7/2020).","since":"2020","tier":"L3","sources":["https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/","https://en.wikipedia.org/wiki/Petsas_list","https://www.tanea.gr/2020/07/08/media/epestrepse-ta-xrimata-tis-kampanias-menoume-spiti-i-alter-ego-media/amp/"]},
-{"a":"Ελληνική κυβέρνηση","b":"Documento","type":"χρηματοδότηση","detail":"Το Documento αποκλείστηκε εντελώς από την καμπάνια του 2020· ο εκδότης το απέδωσε σε αντίποινα (IPI).","since":"2020","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Ελληνική κυβέρνηση","b":"Εθνικά κανάλια (ΣΚΑΪ, ANT1, Alpha, Star, Open, MEGA)","type":"χρηματοδότηση","detail":"Απαλλαγή από τέλος αδείας €21 εκατ. (Μάρτ. 2020)· €25,3 εκατ. σε κανάλια (2022)· €6,8 εκατ. ασφαλιστικές εισφορές (Οκτ. 2023) – IPI/MFRR. Κατανομές ανά κανάλι δεν βρέθηκαν.","since":"2020","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Γρηγόρης Δημητριάδης","b":"Κυριάκος Μητσοτάκης","type":"οικογένεια","detail":"Ανιψιός του πρωθυπουργού και πρώην γραμματέας του Πρωθυπουργού· αγωγές SLAPP κατά ΕφΣυν, Reporters United, Alter Ego και δημοσιογράφων (Δεκ. 2023).","since":"","tier":"L1","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]},
-{"a":"Alter Ego Media","b":"Ντόρα Μπακογιάννη","type":"πολιτική","detail":"Προσωπικός δεσμός ιδιοκτήτη (βλ. σχέση Μαρινάκη–Μπακογιάννη)· δεν υπάρχει στοιχείο για κρατική υποστήριξη προς την ομάδα πέραν των αναφορών.","since":"","tier":"L3","sources":["https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"]}
-]},
+"media_relations": {
+ "relations": [
+  {
+   "a": "Ευάγγελος Μαρινάκης",
+   "b": "Alter Ego Media",
+   "type": "ιδιοκτησία",
+   "detail": "Ιδρυτής και βασικός μέτοχος· Alter Ego: MEGA, Τα Νέα, Βήμα, in.gr, ot.gr. Εισαγωγή στο ΧΑ 27/1/2025, δήλωση ποσοστού ~75% (δημοσίευμα).",
+   "since": "2017",
+   "tier": "L1",
+   "sources": [
+    "https://media-ownership.eu/findings/countries/greece/",
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
+    "https://www.newmoney.gr/roh/palmos-oikonomias/epixeiriseis/alter-ego-media-sto-75-to-pososto-ton-metochon-tou-vangeli-marinaki/amp/"
+   ]
+  },
+  {
+   "a": "Ευάγγελος Μαρινάκης",
+   "b": "Ντόρα Μπακογιάννη",
+   "type": "οικογένεια",
+   "detail": "Κατά την IPI/MFRR η Μπακογιάννη είναι νονά του γιου του Μαρινάκη και εκείνος κουμπάρος στον γάμο της (1998). Προσωπικός δεσμός, όχι έγγραφο μητρώου.",
+   "since": "1998",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Ντόρα Μπακογιάννη",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "οικογένεια",
+   "detail": "Αδελφή του πρωθυπουργού (IPI). Μητέρα του Κώστα Μπακογιάννη.",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Κώστας Μπακογιάννης",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "οικογένεια",
+   "detail": "Ανιψιός του πρωθυπουργού, πρώην δήμαρχος Αθηναίων (IPI). Δεν βρέθηκε άμεσος δεσμός με ιδιοκτησία ΜΜΕ.",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Ευάγγελος Μαρινάκης",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "πολιτική",
+   "detail": "Δημόσια αντιπαράθεση: στις 8/11/2022 ο Μαρινάκης κάλεσε τον πρωθυπουργό να διαλευκάνει το δίκτυο παρακολουθήσεων με Predator. Η Alter Ego επέστρεψε το 2020 τα χρήματα της καμπάνιας «Μένουμε Σπίτι» (δήλωση της ίδιας της ομάδας).",
+   "since": "2020",
+   "tier": "L2",
+   "sources": [
+    "https://in.gr/2022/11/08/english-edition/statement-vangelis-marinakis/amp",
+    "https://www.tanea.gr/2020/07/08/media/epestrepse-ta-xrimata-tis-kampanias-menoume-spiti-i-alter-ego-media/amp/"
+   ]
+  },
+  {
+   "a": "Ευάγγελος Μαρινάκης",
+   "b": "Γιάννης Κούρτακης",
+   "type": "επιχειρηματική",
+   "detail": "Στενός φίλος· και οι δύο εταιρείες έχουν μερίδια στην Argos (διανομή Τύπου), που ελέγχθηκε από την Επιτροπή Ανταγωνισμού. Ο Κούρτακης: Παραπολιτικά.",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Γιάννης Αλαφούζος",
+   "b": "ΣΚΑΪ",
+   "type": "ιδιοκτησία",
+   "detail": "Ιδρυτής και πρόεδρος Skai Group (ΣΚΑΪ TV, Skai 100.3, Sport FM, Menta, Pepper, 104FM). Ιδιοκτήτης Παναθηναϊκού· πρόεδρος/CEO Okeanis Eco Tankers (MOM 2022).",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://media-ownership.eu/findings/countries/greece/",
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Θεμιστοκλής Αλαφούζος",
+   "b": "Καθημερινή",
+   "type": "ιδιοκτησία",
+   "detail": "Πρόεδρος Νέων Καθημερινών Εκδόσεων· ναυτιλιακές, τυπογραφεία, περιοδικά.",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://media-ownership.eu/findings/countries/greece/",
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Γιάννης Αλαφούζος",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "πολιτική",
+   "detail": "Η IPI αναφέρει «ευρέως τεκμηριωμένες» πολιτικές συνδέσεις του Αλαφούζου με τη ΝΔ, ότι δημοσιογράφοι του καναλιού συνδέονται με την οικογένεια Μητσοτάκη, ότι ο πατέρας του (Αριστείδης Αλαφούζος) είχε στενές σχέσεις με τους Μητσοτάκηδες και, κατά δημοσιεύματα, χρηματοδότησε το 1989 τον Κωνσταντίνο Μητσοτάκη. Το 2016 ο ίδιος δήλωσε ότι ο ΣΚΑΪ έχει «σαφές ιδεολογικό και πολιτικό πλαίσιο» απέναντι στον ΣΥΡΙΖΑ.",
+   "since": "1989",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Θεόδωρος Κυριακού",
+   "b": "Antenna Group",
+   "type": "ιδιοκτησία",
+   "detail": "Ο Θεόδωρος Κυριακού ελέγχει την Antenna Group (ANT1, Macedonia TV). Η Media Capital Partners: 70% Antenna Media, 30% MBC Initiatives (MBC Group, Σαουδική Αραβία) από Μάρτιο 2022.",
+   "since": "2022",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
+    "https://media-ownership.eu/findings/countries/greece/"
+   ]
+  },
+  {
+   "a": "Θεόδωρος Κυριακού",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "πολιτική",
+   "detail": "Η IPI αναφέρει καλές σχέσεις του ομίλου Κυριακού με τη ΝΔ και, κατά δημοσιεύματα, ότι ο πρωθυπουργός ταξίδεψε περισσότερες από μία φορές με ελικόπτερο του Κυριακού στο Πόρτο Χέλι. Δεν τεκμηριώνεται με πρωτογενές έγγραφο.",
+   "since": "",
+   "tier": "L3",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Βαρδής Βαρδινογιάννης",
+   "b": "Motor Oil Hellas",
+   "type": "ιδιοκτησία",
+   "detail": "Η οικογένεια Βαρδινογιάννη: Motor Oil και θυγατρικές· Star (Visbia Media Productions, Paxana Holdings)· Alpha μέσω Motor Oil Hellas.",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
+    "https://media-ownership.eu/findings/countries/greece/"
+   ]
+  },
+  {
+   "a": "Motor Oil Hellas",
+   "b": "United Group",
+   "type": "επιχειρηματική",
+   "detail": "Κοινός έλεγχος του Alpha Satellite Television, 50–50, μετά την έγκριση της ΕΕ (2025)· η United Group πήρε τη θέση της Primos Media.",
+   "since": "2025",
+   "tier": "L1",
+   "sources": [
+    "https://www.mlex.com/mlex/articles/2332239/united-group-and-motor-oil-hellas-see-acquisition-of-alpha-satellite-approved",
+    "https://www.advanced-television.com/2025/06/16/united-media-acquires-a-50-equity-stake-in-alpha-tv/"
+   ]
+  },
+  {
+   "a": "Βαρδής Βαρδινογιάννης",
+   "b": "Όλγα Κεφαλογιάννη",
+   "type": "οικογένεια",
+   "detail": "Κατά την IPI η Ελένη Βαρδινογιάννη (αδελφή του Παύλου και του Βαρδή) παντρεύτηκε τον βουλευτή της ΝΔ Γιάννη Κεφαλογιάννη· η κόρη τους Όλγα Κεφαλογιάννη (βουλευτής ΝΔ) έγινε υπουργός Τουρισμού και ο ανιψιός Γιάννης Κεφαλογιάννης υφυπουργός Εθνικής Άμυνας μετά τις εκλογές 2023.",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Ιβάν Σαββίδης",
+   "b": "Dimera Media Investments",
+   "type": "ιδιοκτησία",
+   "detail": "Dimera Media Investments → Radiotileoptiki (Open), Dimera Publishing (Έθνος, Ημερησία). Μέσω Beltera Holdings (MOM 2022). Πληροφορίες 2025 για πώληση του Open στον Δ. Μάρη.",
+   "since": "2017",
+   "tier": "L1",
+   "sources": [
+    "https://media-ownership.eu/findings/countries/greece/",
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf",
+    "https://en.protothema.gr/2025/01/02/maris-and-savvidis-close-to-a-deal-for-the-open-for-a-price-of-e37-5-million/"
+   ]
+  },
+  {
+   "a": "Ιβάν Σαββίδης",
+   "b": "Ελληνικό Δημόσιο / λιμάνι Θεσσαλονίκης",
+   "type": "σύμβαση",
+   "detail": "Κατά την IPI η οικογένεια ελέγχει το 71,85% του λιμανιού Θεσσαλονίκης (πρώτη συμμετοχή 2017) και αγόρασε το λιμάνι του Βόλου τον Σεπτ. 2023. Δεν αναλύθηκε η σύμβαση.",
+   "since": "2017",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Δημήτρης Μελισσανίδης",
+   "b": "Ναυτεμπορική",
+   "type": "ιδιοκτησία",
+   "detail": "Ο Μελισσανίδης και ο γιος του απέκτησαν την εφημερίδα, το site και το τυπογραφείο (Απρ. 2021)· Naftemporiki TV από Σεπτ. 2022.",
+   "since": "2021-04",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Δημήτρης Μελισσανίδης",
+   "b": "Εφημερίδα των Συντακτών",
+   "type": "ιδιοκτησία",
+   "detail": "51% (από Σεπτ. 2025), 49% συνεταιρισμός εργαζομένων. Τίμημα >€5 εκατ. με επενδυτικό πρόγραμμα (δημοσίευμα). Wikipedia: μέσω Zofrank Holdings.",
+   "since": "2025-09",
+   "tier": "L3",
+   "sources": [
+    "https://en.protothema.gr/2025/09/22/to-dimitris-melissanidis-and-with-the-approval-of-the-workers-assembly-the-efimerida-ton-syntakton/",
+    "https://en.wikipedia.org/wiki/Efimerida_ton_Syntakton",
+    "https://cmpf.eui.eu/country/greece/"
+   ]
+  },
+  {
+   "a": "Δημήτρης Μελισσανίδης",
+   "b": "Ευάγγελος Μαρινάκης",
+   "type": "επιχειρηματική",
+   "detail": "Αθλητική/επιχειρηματική αντιπαλότητα (ΑΕΚ–Ολυμπιακός) που κατά την IPI μεταφέρεται σε δημοσιεύματα των ΜΜΕ τους (ot.gr, in.gr κατά Μελισσανίδη).",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Δημήτρης Γιαννακόπουλος",
+   "b": "DPG Digital Media",
+   "type": "ιδιοκτησία",
+   "detail": "Newsbomb.gr, CNN Greece, Onsports κ.ά.· πρόεδρος Vianex, ιδιοκτήτης Παναθηναϊκού ΚΑΕ.",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Κωνσταντίνος Ζούλας",
+   "type": "πολιτική",
+   "detail": "Ο πρωθυπουργός διόρισε τον πρώην επικεφαλής του γραφείου Τύπου της ΝΔ πρόεδρο της ΕΡΤ μετά το 2019 (IPI).",
+   "since": "2019",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "ΕΡΤ / ΑΠΕ-ΜΠΕ",
+   "type": "πολιτική",
+   "detail": "Η ΓΓΕΕ, που εποπτεύει ΕΡΤ και ΑΠΕ-ΜΠΕ, υπάγεται στο Πρωθυπουργικό Γραφείο με προεδρικό διάταγμα Ιουλίου 2019.",
+   "since": "2019-07",
+   "tier": "L1",
+   "sources": [
+    "https://www.hrw.org/report/2025/05/08/bad-worse/deterioration-media-freedom-greece",
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Στέλιος Πέτσας",
+   "b": "ΣΚΑΪ",
+   "type": "χρηματοδότηση",
+   "detail": "Λίστα Πέτσα 2020: ΣΚΑΪ €1.029.200 (με ΦΠΑ).",
+   "since": "2020",
+   "tier": "L3",
+   "sources": [
+    "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
+   ]
+  },
+  {
+   "a": "Στέλιος Πέτσας",
+   "b": "Antenna Group",
+   "type": "χρηματοδότηση",
+   "detail": "Λίστα Πέτσα 2020: ANTENNA €967.188,84 (με ΦΠΑ).",
+   "since": "2020",
+   "tier": "L3",
+   "sources": [
+    "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
+   ]
+  },
+  {
+   "a": "Στέλιος Πέτσας",
+   "b": "Star Channel",
+   "type": "χρηματοδότηση",
+   "detail": "Λίστα Πέτσα 2020: STAR €905.066,08 (με ΦΠΑ).",
+   "since": "2020",
+   "tier": "L3",
+   "sources": [
+    "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
+   ]
+  },
+  {
+   "a": "Στέλιος Πέτσας",
+   "b": "Alpha TV",
+   "type": "χρηματοδότηση",
+   "detail": "Λίστα Πέτσα 2020: ALPHA €842.558,92 (με ΦΠΑ).",
+   "since": "2020",
+   "tier": "L3",
+   "sources": [
+    "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
+   ]
+  },
+  {
+   "a": "Στέλιος Πέτσας",
+   "b": "Open",
+   "type": "χρηματοδότηση",
+   "detail": "Λίστα Πέτσα 2020: OPEN €557.566 (με ΦΠΑ).",
+   "since": "2020",
+   "tier": "L3",
+   "sources": [
+    "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/"
+   ]
+  },
+  {
+   "a": "Στέλιος Πέτσας",
+   "b": "Alter Ego Media",
+   "type": "χρηματοδότηση",
+   "detail": "Λίστα Πέτσα 2020: MEGA €470.526,06 (με ΦΠΑ), in.gr €253.000, Βήμα €96.000, Τα Νέα €63.000 (Wikipedia)· η Alter Ego επέστρεψε τα χρήματα (δήλωση ομάδας 8/7/2020).",
+   "since": "2020",
+   "tier": "L3",
+   "sources": [
+    "https://www.aftodioikisi.gr/politiki/koronoios-idoy-ta-mme-ton-20-ekat-amp-oi-quot-protathlites-quot-lista/",
+    "https://en.wikipedia.org/wiki/Petsas_list",
+    "https://www.tanea.gr/2020/07/08/media/epestrepse-ta-xrimata-tis-kampanias-menoume-spiti-i-alter-ego-media/amp/"
+   ]
+  },
+  {
+   "a": "Ελληνική κυβέρνηση",
+   "b": "Documento",
+   "type": "χρηματοδότηση",
+   "detail": "Το Documento αποκλείστηκε εντελώς από την καμπάνια του 2020· ο εκδότης το απέδωσε σε αντίποινα (IPI).",
+   "since": "2020",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Ελληνική κυβέρνηση",
+   "b": "Εθνικά κανάλια (ΣΚΑΪ, ANT1, Alpha, Star, Open, MEGA)",
+   "type": "χρηματοδότηση",
+   "detail": "Απαλλαγή από τέλος αδείας €21 εκατ. (Μάρτ. 2020)· €25,3 εκατ. σε κανάλια (2022)· €6,8 εκατ. ασφαλιστικές εισφορές (Οκτ. 2023) – IPI/MFRR. Κατανομές ανά κανάλι δεν βρέθηκαν.",
+   "since": "2020",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Γρηγόρης Δημητριάδης",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "οικογένεια",
+   "detail": "Ανιψιός του πρωθυπουργού και πρώην γραμματέας του Πρωθυπουργού· αγωγές SLAPP κατά ΕφΣυν, Reporters United, Alter Ego και δημοσιογράφων (Δεκ. 2023).",
+   "since": "",
+   "tier": "L1",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  },
+  {
+   "a": "Alter Ego Media",
+   "b": "Ντόρα Μπακογιάννη",
+   "type": "πολιτική",
+   "detail": "Προσωπικός δεσμός ιδιοκτήτη (βλ. σχέση Μαρινάκη–Μπακογιάννη)· δεν υπάρχει στοιχείο για κρατική υποστήριξη προς την ομάδα πέραν των αναφορών.",
+   "since": "",
+   "tier": "L3",
+   "sources": [
+    "https://ipi.media/wp-content/uploads/2024/01/IPI-Media-Capture-in-Greece-Report-MFRR-1.pdf"
+   ]
+  }
+ ]
+},
+"offices": {
+ "people": {
+  "Κυριάκος Μητσοτάκης": {
+   "source": "https://el.wikipedia.org/wiki/Κυριάκος_Μητσοτάκης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Β2΄ Αθηνών (2019–2023), Α΄ Θεσσαλονίκης (από 2023)",
+     "from": "2004-03-07",
+     "to": null
+    },
+    {
+     "t": "Πρόεδρος της Νέας Δημοκρατίας",
+     "from": "2016-01-11",
+     "to": null
+    },
+    {
+     "t": "Πρωθυπουργός της Ελληνικής Δημοκρατίας",
+     "from": "2019-07-08",
+     "to": "2023-05-25"
+    },
+    {
+     "t": "Πρωθυπουργός της Ελληνικής Δημοκρατίας",
+     "from": "2023-06-26",
+     "to": null
+    }
+   ],
+   "note": "Ανάμεσα στις δύο θητείες υπηρεσιακή κυβέρνηση Ιωάννη Σαρμά (25/5–26/6/2023). Infobox el.wikipedia, αναθεώρηση ~Δεκ 2026."
+  },
+  "Κώστας Τσιάρας": {
+   "source": "https://el.wikipedia.org/wiki/Κώστας_Τσιάρας",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Καρδίτσας",
+     "from": "2004-03-07",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Δικαιοσύνης",
+     "from": "2019-07-09",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2024-06-14",
+     "to": "2026-04-03"
+    }
+   ],
+   "note": "Το άρθρο γράφει ότι τον Ιούλιο 2023 ορίστηκε κοινοβουλευτικός εκπρόσωπος της ΝΔ, χωρίς ημερομηνία λήξης· δεν καταγράφηκε. Άρθρο με στοιχεία έως 28/05/2026."
+  },
+  "Γιώργος Φλωρίδης": {
+   "source": "https://el.wikipedia.org/wiki/Γιώργος_Φλωρίδης",
+   "offices": [
+    {
+     "t": "Υπουργός Δικαιοσύνης",
+     "from": "2023-06-27",
+     "to": null
+    }
+   ],
+   "note": "Ανεξάρτητος 2017–2023, ΝΔ από 2023 (infobox). Παλαιότερα υπουργός/υφυπουργός με ΠΑΣΟΚ (π.χ. Υπουργός Δημοσίας Τάξεως 2003-07-07 έως 2004-03-10)."
+  },
+  "Ισίδωρος Ντογιάκος": {
+   "source": "https://el.wikipedia.org/wiki/Ισίδωρος_Ντογιάκος",
+   "offices": [
+    {
+     "t": "Αντεισαγγελέας του Αρείου Πάγου",
+     "from": "2018",
+     "to": "2022-07-03"
+    },
+    {
+     "t": "Εισαγγελέας του Αρείου Πάγου",
+     "from": "2022-07-04",
+     "to": "2023-06-30"
+    }
+   ],
+   "note": "Ημερομηνίες Εισαγγελέα ΑΠ από τον κατάλογο https://el.wikipedia.org/wiki/Εισαγγελέας_του_Αρείου_Πάγου. Η λήξη του Αντεισαγγελέα (2022) είναι συμπέρασμα από την προαγωγή του στον Εισαγγελέα ΑΠ· το άρθρο δίνει μόνο έτος 2018 για την προαγωγή σε αντεισαγγελέα."
+  },
+  "Ιωάννα Κλάπα": {
+   "source": "https://el.wikipedia.org/wiki/Άρειος_Πάγος",
+   "offices": [
+    {
+     "t": "Πρόεδρος του Αρείου Πάγου",
+     "from": "2023-07-25",
+     "to": "2025-06-30"
+    }
+   ],
+   "note": "Δεν υπάρχει ξεχωριστό άρθρο· πίνακας προέδρων στο άρθρο «Άρειος Πάγος» (εμφανίζεται ως «Ιωάννα Κλάπα-Χριστοδουλέα»)."
+  },
+  "Γεωργία Αδειλίνη": {
+   "source": "https://el.wikipedia.org/wiki/Εισαγγελέας_του_Αρείου_Πάγου",
+   "offices": [
+    {
+     "t": "Εισαγγελέας του Αρείου Πάγου",
+     "from": "2023-07-25",
+     "to": "2025-06-30"
+    }
+   ],
+   "note": "Άρθρο: https://el.wikipedia.org/wiki/Γεωργία_Αδειλίνη (2023–2025). Ακριβείς ημερομηνίες από τον κατάλογο Εισαγγελέων ΑΠ."
+  },
+  "Κωνσταντίνος Τζαβέλλας": {
+   "source": "https://el.wikipedia.org/wiki/Εισαγγελέας_του_Αρείου_Πάγου",
+   "offices": [
+    {
+     "t": "Εποπτεύων εισαγγελέας της ΕΥΠ",
+     "from": "2020",
+     "to": "2020"
+    },
+    {
+     "t": "Εισαγγελέας του Αρείου Πάγου",
+     "from": "2025-07-04",
+     "to": "2026-06-30"
+    }
+   ],
+   "note": "Άρθρο: https://el.wikipedia.org/wiki/Κωνσταντίνος_Τζαβέλλας. Για την ΕΥΠ το άρθρο γράφει «από τις αρχές ως τα τέλη του 2020» (μόνο έτος). Ημερομηνίες Εισαγγελέα ΑΠ από τον κατάλογο."
+  },
+  "Ευάγγελος Μπακέλας": {
+   "source": "https://el.wikipedia.org/wiki/Εισαγγελέας_του_Αρείου_Πάγου",
+   "offices": [
+    {
+     "t": "Εισαγγελέας του Αρείου Πάγου",
+     "from": "2026-07",
+     "to": null
+    }
+   ],
+   "note": "Ο κατάλογος δεν δίνει ημερομηνία έναρξης· το άρθρο https://el.wikipedia.org/wiki/Ευάγγελος_Μπακέλας γράφει «από τον Ιούλιο του 2026». Εν ενεργεία κατά το άρθρο (Δεκ 2026)."
+  },
+  "Παναγιώτης Λυμπερόπουλος": {
+   "source": "https://el.wikipedia.org/wiki/Άρειος_Πάγος",
+   "offices": [
+    {
+     "t": "Πρόεδρος του Αρείου Πάγου",
+     "from": "2026-07-01",
+     "to": null
+    }
+   ],
+   "note": "Δεν υπάρχει ξεχωριστό άρθρο· πίνακας προέδρων στο άρθρο «Άρειος Πάγος». Ο μόνος Λυμπερόπουλος εκεί είναι ο Παναγιώτης (πρόεδρος από 1/7/2026)."
+  },
+  "Χρήστος Ράμμος": {
+   "source": "https://el.wikipedia.org/wiki/Χρήστος_Ράμμος",
+   "offices": [
+    {
+     "t": "Πρόεδρος της Αρχής Διασφάλισης του Απορρήτου των Επικοινωνιών (ΑΔΑΕ)",
+     "from": "2019-06-10",
+     "to": null
+    }
+   ],
+   "note": "Κατά το άρθρο «σήμερα είναι πρόεδρος» (Δεκ 2026). Παλαιότερα αντιπρόεδρος του ΣτΕ."
+  },
+  "Λάουρα Κοβέσι": {
+   "source": "https://el.wikipedia.org/wiki/Λάουρα_Κιόβεσι",
+   "offices": [
+    {
+     "t": "Ευρωπαία Γενική Εισαγγελέας (Ευρωπαϊκή Εισαγγελία, EPPO)",
+     "from": "2019-10",
+     "to": null
+    }
+   ],
+   "note": "El.wikipedia: «Τον Οκτώβριο του 2019 ... αναδείχθηκε πρώτη Ευρωπαία Γενική Εισαγγελέας» (ημερομηνία επιλογής, όχι ανάληψης καθηκόντων). Το άρθρο γράφει ότι «κατέχει τη θέση» (Δεκ 2026). Το επώνυμο στα ελληνικά: Κιόβεσι. Προηγουμένως επικεφαλής της DNA Ρουμανίας 2013–2018."
+  },
+  "Κώστας Αχ. Καραμανλής": {
+   "source": "https://el.wikipedia.org/wiki/Κώστας_Αχ._Καραμανλής",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Σερρών",
+     "from": "2015-01-25",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Υποδομών και Μεταφορών",
+     "from": "2019-07-09",
+     "to": "2023-03-01"
+    }
+   ],
+   "note": "ΕΠΙΒΕΒΑΙΩΘΗΚΕ ο Κώστας Αχ. Καραμανλής (γεν. 1974, του Αχιλλέα), όχι ο πρώην πρωθυπουργός."
+  },
+  "Χρήστος Τριαντόπουλος": {
+   "source": "https://el.wikipedia.org/wiki/Χρήστος_Τριαντόπουλος",
+   "offices": [
+    {
+     "t": "Γενικός Γραμματέας Οικονομικής Πολιτικής",
+     "from": "2019-07-16",
+     "to": "2021-08-13"
+    },
+    {
+     "t": "Υφυπουργός παρά τω Πρωθυπουργώ",
+     "from": "2021-08-13",
+     "to": "2023-05-25"
+    },
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Μαγνησίας",
+     "from": "2023-05-21",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Κλιματικής Κρίσης και Πολιτικής Προστασίας",
+     "from": "2023-06-27",
+     "to": "2025-03-04"
+    }
+   ]
+  },
+  "Χρήστος Σπίρτζης": {
+   "source": "https://el.wikipedia.org/wiki/Χρήστος_Σπίρτζης",
+   "offices": [
+    {
+     "t": "Υπουργός Υποδομών και Μεταφορών",
+     "from": "2016-11-05",
+     "to": "2019-07-09"
+    }
+   ],
+   "note": "ΣΥΡΙΖΑ. Βουλευτής 2015-09-20 έως 2023-05-29 (infobox)."
+  },
+  "Σπήλιος Λιβανός": {
+   "source": "https://el.wikipedia.org/wiki/Σπήλιος_Λιβανός",
+   "offices": [
+    {
+     "t": "Κοινοβουλευτικός Εκπρόσωπος ΝΔ",
+     "from": "2019-07",
+     "to": "2021-01"
+    },
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Αιτωλοακαρνανίας",
+     "from": "2019-07-07",
+     "to": "2023-04-22"
+    },
+    {
+     "t": "Υπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2021-01-04",
+     "to": "2022-02-07"
+    }
+   ]
+  },
+  "Φωτεινή Αραμπατζή": {
+   "source": "https://el.wikipedia.org/wiki/Φωτεινή_Αραμπατζή",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Σερρών",
+     "from": "2012-05-06",
+     "to": "2023-04-22"
+    },
+    {
+     "t": "Υφυπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2019-07-09",
+     "to": "2021-08-31"
+    },
+    {
+     "t": "Κοινοβουλευτική Εκπρόσωπος της Νέας Δημοκρατίας",
+     "from": "2021-09-01",
+     "to": "2023-04-22"
+    },
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Σερρών",
+     "from": "2023-06-25",
+     "to": null
+    }
+   ]
+  },
+  "Στέλιος Πέτσας": {
+   "source": "https://el.wikipedia.org/wiki/Στέλιος_Πέτσας",
+   "offices": [
+    {
+     "t": "Υφυπουργός παρά τω Πρωθυπουργώ και Κυβερνητικός Εκπρόσωπος",
+     "from": "2019-07-09",
+     "to": "2021-01-04"
+    },
+    {
+     "t": "Αναπληρωτής Υπουργός Εσωτερικών (θέματα Αυτοδιοίκησης)",
+     "from": "2021-01-05",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Βουλευτής",
+     "from": "2023-05-21",
+     "to": null
+    }
+   ],
+   "note": "Το infobox δεν δίνει κόμμα/περιφέρεια για τη βουλευτική θητεία."
+  },
+  "Παύλος Μαρινάκης": {
+   "source": "https://el.wikipedia.org/wiki/Παύλος_Μαρινάκης",
+   "offices": [
+    {
+     "t": "Πρόεδρος της ΟΝΝΕΔ",
+     "from": "2019",
+     "to": "2022"
+    },
+    {
+     "t": "Γραμματέας Πολιτικής Επιτροπής ΝΔ",
+     "from": "2021-12-10",
+     "to": "2023-11-20"
+    },
+    {
+     "t": "Κυβερνητικός Εκπρόσωπος",
+     "from": "2023-06-27",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός παρά τω Πρωθυπουργώ",
+     "from": "2024-01-04",
+     "to": null
+    }
+   ]
+  },
+  "Γρηγόρης Δημητριάδης": {
+   "source": "https://el.wikipedia.org/wiki/Γρηγόρης_Δημητριάδης",
+   "offices": [
+    {
+     "t": "Γενικός Γραμματέας του Πρωθυπουργού",
+     "from": "2019",
+     "to": "2022-08-05"
+    }
+   ],
+   "note": "Η αρχή δίνεται μόνο ως έτος 2019."
+  },
+  "Ντόρα Μπακογιάννη": {
+   "source": "https://el.wikipedia.org/wiki/Ντόρα_Μπακογιάννη",
+   "offices": [
+    {
+     "t": "Υπουργός Εξωτερικών",
+     "from": "2006-02-15",
+     "to": "2009-10-07"
+    },
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Χανίων",
+     "from": "2019",
+     "to": null
+    }
+   ],
+   "note": "Η πρώτη γραμμή είναι η παλαιότερη θέση για την οποία είναι γνωστή (πριν το 2019). Βουλευτής Χανίων με ΝΔ «από το 2019» κατά το lead."
+  },
+  "Κώστας Μπακογιάννης": {
+   "source": "https://el.wikipedia.org/wiki/Κώστας_Μπακογιάννης",
+   "offices": [
+    {
+     "t": "Περιφερειάρχης Στερεάς Ελλάδας",
+     "from": "2014-09-01",
+     "to": "2019-08-31"
+    },
+    {
+     "t": "Δήμαρχος Αθηναίων",
+     "from": "2019-09-01",
+     "to": "2023-12-31"
+    },
+    {
+     "t": "Δημοτικός Σύμβουλος Αθηναίων",
+     "from": "2024-01-01",
+     "to": null
+    }
+   ]
+  },
+  "Μάκης Βορίδης": {
+   "source": "https://el.wikipedia.org/wiki/Μάκης_Βορίδης",
+   "offices": [
+    {
+     "t": "Βουλευτής",
+     "from": "2007-09-16",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2019-07-09",
+     "to": "2021-01-05"
+    },
+    {
+     "t": "Υπουργός Εσωτερικών",
+     "from": "2021-01-05",
+     "to": "2023-04-23"
+    },
+    {
+     "t": "Υπουργός Επικρατείας",
+     "from": "2023-06-27",
+     "to": "2025-03-15"
+    },
+    {
+     "t": "Υπουργός Μετανάστευσης και Ασύλου",
+     "from": "2025-03-15",
+     "to": "2025-06-27"
+    }
+   ],
+   "note": "Το infobox δεν δίνει κόμμα/περιφέρεια για τη βουλευτική θητεία (ΝΔ κατά το lead)."
+  },
+  "Λευτέρης Αυγενάκης": {
+   "source": "https://el.wikipedia.org/wiki/Λευτέρης_Αυγενάκης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Ηρακλείου",
+     "from": "2007-09-16",
+     "to": null
+    },
+    {
+     "t": "Γραμματέας Πολιτικής Επιτροπής ΝΔ",
+     "from": "2016-04-27",
+     "to": "2019-07-08"
+    },
+    {
+     "t": "Υφυπουργός Αθλητισμού",
+     "from": "2019-07-09",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2023-06-27",
+     "to": "2024-06-14"
+    }
+   ]
+  },
+  "Κώστας Σκρέκας": {
+   "source": "https://el.wikipedia.org/wiki/Κώστας_Σκρέκας",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Τρικάλων",
+     "from": "2012-05-06",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Περιβάλλοντος και Ενέργειας",
+     "from": "2021-01-05",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Ανάπτυξης",
+     "from": "2023-06-27",
+     "to": "2024-06-14"
+    },
+    {
+     "t": "Γραμματέας Πολιτικής Επιτροπής ΝΔ",
+     "from": "2025-06-16",
+     "to": "2026-04-03"
+    }
+   ],
+   "note": "Το infobox δεν καταγράφει τυχόν θέση υφυπουργού 2019–2021· δεν προστέθηκε."
+  },
+  "Χρήστος Μπουκώρος": {
+   "source": "https://el.wikipedia.org/wiki/Χρήστος_Μπουκώρος",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Μαγνησίας",
+     "from": "2015-01-25",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Ψηφιακής Διακυβέρνησης",
+     "from": "2025-03-15",
+     "to": "2025-06-27"
+    }
+   ],
+   "note": "Το άρθρο δίνει μόνο αυτή την υπουργική θέση."
+  },
+  "Μάξιμος Σενετάκης": {
+   "source": "https://el.wikipedia.org/wiki/Μάξιμος_Σενετάκης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Ηρακλείου",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Ανάπτυξης",
+     "from": "2023-06-27",
+     "to": "2024-06-14"
+    }
+   ],
+   "note": "Το lead γράφει «από τον Ιούνιο 2023 έως τον Ιούνιο 2024»."
+  },
+  "Κατερίνα Παπακώστα": {
+   "source": "https://el.wikipedia.org/wiki/Κατερίνα_Παπακώστα-Παλιούρα",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Τρικάλων",
+     "from": "2019-07",
+     "to": "2023-04"
+    },
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Τρικάλων",
+     "from": "2023-06-25",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Κοινωνικής Συνοχής και Οικογένειας",
+     "from": "2024-06-14",
+     "to": "2025-03-15"
+    }
+   ],
+   "note": "ΠΡΟΣΟΧΗ namesake: υπάρχει και η Κατερίνα Παπακώστα-Σιδηροπούλου (Νέα Ελληνική Ορμή, Υφυπουργός Προστασίας του Πολίτη 2018-08-29 έως 2019-07-09, https://el.wikipedia.org/wiki/Κατερίνα_Παπακώστα-Σιδηροπούλου). Εδώ επελέγη η ΝΔ Παπακώστα-Παλιούρα (βρίσκεται στην κυβέρνηση Μητσοτάκη). Επιβεβαίωσε ποια εννοείς."
+  },
+  "Δημήτρης Μελάς": {
+   "source": "https://el.wikipedia.org/wiki/Οργανισμός_Πληρωμών_και_Ελέγχου_Κοινοτικών_Ενισχύσεων_Προσανατολισμού_και_Εγγυήσεων",
+   "offices": [
+    {
+     "t": "Πρόεδρος του ΟΠΕΚΕΠΕ",
+     "from": "2021-03-16",
+     "to": "2022-07-21"
+    }
+   ],
+   "note": "Στον πίνακα προέδρων ΟΠΕΚΕΠΕ εμφανίζεται ως «Μελλάς Δημήτριος» (και ένας «Μελάς Δημήτριος» 2008–2009). Δεν επιβεβαιώνεται ότι πρόκειται για το ίδιο πρόσωπο ή για αυτόν που εννοείς· ελέγξτε την ορθογραφία."
+  },
+  "Ευάγγελος Σημανδράκος": {
+   "source": "https://el.wikipedia.org/wiki/Οργανισμός_Πληρωμών_και_Ελέγχου_Κοινοτικών_Ενισχύσεων_Προσανατολισμού_και_Εγγυήσεων",
+   "offices": [
+    {
+     "t": "Πρόεδρος του ΟΠΕΚΕΠΕ",
+     "from": "2022-07-21",
+     "to": "2023-12-29"
+    }
+   ]
+  },
+  "Γρηγόρης Βάρρας": {
+   "source": "https://el.wikipedia.org/wiki/Οργανισμός_Πληρωμών_και_Ελέγχου_Κοινοτικών_Ενισχύσεων_Προσανατολισμού_και_Εγγυήσεων",
+   "offices": [
+    {
+     "t": "Πρόεδρος του ΟΠΕΚΕΠΕ",
+     "from": "2019-11-19",
+     "to": "2020-11-10"
+    }
+   ],
+   "note": "Στον πίνακα: «Βάρρας Γρηγόριος»."
+  },
+  "Κυριάκος Μπαμπασίδης": {
+   "source": "https://el.wikipedia.org/wiki/Οργανισμός_Πληρωμών_και_Ελέγχου_Κοινοτικών_Ενισχύσεων_Προσανατολισμού_και_Εγγυήσεων",
+   "offices": [
+    {
+     "t": "Πρόεδρος του ΟΠΕΚΕΠΕ",
+     "from": "2024-01-23",
+     "to": "2024-11-27"
+    }
+   ]
+  },
+  "Νίκος Σαλάτας": {
+   "source": "https://el.wikipedia.org/wiki/Οργανισμός_Πληρωμών_και_Ελέγχου_Κοινοτικών_Ενισχύσεων_Προσανατολισμού_και_Εγγυήσεων",
+   "offices": [
+    {
+     "t": "Πρόεδρος του ΟΠΕΚΕΠΕ",
+     "from": "2025-01-30",
+     "to": "2025-05-23"
+    }
+   ],
+   "note": "Στον πίνακα: «Σαλάτας Νικόλαος»."
+  },
+  "Γιάννης Μπρατάκος": {
+   "source": "https://el.wikipedia.org/wiki/Γιάννης_Μπρατάκος",
+   "offices": [
+    {
+     "t": "Γενικός Διευθυντής της Νέας Δημοκρατίας",
+     "from": "2019-07-24",
+     "to": "2023-01-10"
+    },
+    {
+     "t": "Υφυπουργός παρά τω Πρωθυπουργώ",
+     "from": "2022-09-02",
+     "to": "2023-05-25"
+    },
+    {
+     "t": "Υφυπουργός παρά τω Πρωθυπουργώ",
+     "from": "2023-06-27",
+     "to": "2024-03-28"
+    }
+   ],
+   "note": "Παραιτήθηκε 28/3/2024 (κυβέρνηση Μητσοτάκη 2023, σελίδα κυβέρνησης)."
+  },
+  "Διονύσης Σταμενίτης": {
+   "source": "https://el.wikipedia.org/wiki/Διονύσης_Σταμενίτης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Πέλλας",
+     "from": "2012-05-06",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2023-06-27",
+     "to": "2025-06-27"
+    }
+   ],
+   "note": "Το άρθρο γράφει ότι εξελέγη το 2012 (εκλογές 6/5/2012) και ξανά 2019, 2023."
+  },
+  "Τάσος Χατζηβασιλείου": {
+   "source": "https://el.wikipedia.org/wiki/Τάσος_Χατζηβασιλείου",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Σερρών",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Εξωτερικών",
+     "from": "2025-01-20",
+     "to": "2025-06-27"
+    },
+    {
+     "t": "Υφυπουργός Εξωτερικών",
+     "from": "2026-06-08",
+     "to": null
+    }
+   ]
+  },
+  "Χαράλαμπος Αθανασίου": {
+   "source": "https://el.wikipedia.org/wiki/Χαράλαμπος_Αθανασίου",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας",
+     "from": "2012-05-06",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Δικαιοσύνης, Διαφάνειας και Ανθρωπίνων Δικαιωμάτων",
+     "from": "2013-06-24",
+     "to": "2015-01-27"
+    },
+    {
+     "t": "Β΄ Αντιπρόεδρος της Βουλής των Ελλήνων",
+     "from": "2019-07-18",
+     "to": "2023-04-22"
+    }
+   ],
+   "note": "Η πρώτη γραμμή είναι η παλαιότερη θέση για την οποία είναι γνωστός. Βουλευτής ΝΔ «από το 2012» (lead). Δεν δίνεται περιφέρεια."
+  },
+  "Νότης Μηταράκης": {
+   "source": "https://el.wikipedia.org/wiki/Νότης_Μηταράκης",
+   "offices": [
+    {
+     "t": "Βουλευτής",
+     "from": "2015",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Εργασίας και Κοινωνικών Υποθέσεων",
+     "from": "2019-07-09",
+     "to": "2020-01-15"
+    },
+    {
+     "t": "Υπουργός Μετανάστευσης και Ασύλου",
+     "from": "2020-01-15",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Προστασίας του Πολίτη",
+     "from": "2023-06-27",
+     "to": "2023-07-28"
+    }
+   ],
+   "note": "Στο άρθρο του υπουργείου η λήξη στο Μετανάστευσης δίνεται 2023-05-25. Παραιτήθηκε 28/7/2023."
+  },
+  "Γιάννης Κεφαλογιάννης": {
+   "source": "https://el.wikipedia.org/wiki/Γιάννης_Α._Κεφαλογιάννης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Ρεθύμνου",
+     "from": "2012-06-17",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Μεταφορών",
+     "from": "2019",
+     "to": "2021-09-01"
+    },
+    {
+     "t": "Υφυπουργός Εθνικής Άμυνας",
+     "from": "2023-06-27",
+     "to": "2025-03-15"
+    },
+    {
+     "t": "Υπουργός Κλιματικής Κρίσης και Πολιτικής Προστασίας",
+     "from": "2025-03-15",
+     "to": "2026-04-03"
+    }
+   ],
+   "note": "ΠΡΟΣΟΧΗ: το άρθρο «Γιάννης Κεφαλογιάννης» είναι ο παλαιότερος (1932–2012)· εδώ χρησιμοποιήθηκε «Γιάννης Α. Κεφαλογιάννης» (γεν. 1982). Η έναρξη του υφυπουργού Μεταφορών δίνεται μόνο ως έτος 2019. Παραιτήθηκε 3/4/2026 (σελίδα κυβέρνησης)."
+  },
+  "Δημήτρης Βαρτζόπουλος": {
+   "source": "https://el.wikipedia.org/wiki/Δημήτρης_Βαρτζόπουλος",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Β΄ Θεσσαλονίκης",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Υγείας",
+     "from": "2023-06-27",
+     "to": "2026-04-03"
+    },
+    {
+     "t": "Υφυπουργός Υγείας",
+     "from": "2026-11-13",
+     "to": null
+    }
+   ],
+   "note": "Παραιτήθηκε 3/4/2026 μετά την εμπλοκή του στο σκάνδαλο ΟΠΕΚΕΠΕ (κατά το άρθρο) και επανήλθε 13/11/2026."
+  },
+  "Λάκης Βασιλειάδης": {
+   "source": "https://el.wikipedia.org/wiki/Λάκης_Βασιλειάδης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Πέλλας",
+     "from": "2019-07-07",
+     "to": null
+    }
+   ],
+   "note": "Εκλέχθηκε 7/7/2019 και εκλέχθηκε Γραμματέας της Βουλής στην πρώτη συνεδρίαση (χωρίς ημερομηνία λήξης στο άρθρο). Δεν βρέθηκε υπουργική θέση."
+  },
+  "Θεόφιλος Λεονταρίδης": {
+   "source": "https://el.wikipedia.org/wiki/Θεόφιλος_Λεονταρίδης",
+   "offices": [
+    {
+     "t": "Αναπληρωτής Υπουργός Εσωτερικών",
+     "from": "2014-06-10",
+     "to": "2015-01-27"
+    },
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Σερρών",
+     "from": "2019-07-07",
+     "to": "2023-04-22"
+    },
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Σερρών",
+     "from": "2023-06-25",
+     "to": null
+    }
+   ],
+   "note": "Η πρώτη γραμμή είναι παλαιότερη θέση. Δεν βρέθηκε υπουργική θέση μετά το 2019."
+  },
+  "Μαργαρίτης Σχοινάς": {
+   "source": "https://el.wikipedia.org/wiki/Μαργαρίτης_Σχοινάς",
+   "offices": [
+    {
+     "t": "Εκπρόσωπος Τύπου της Ευρωπαϊκής Επιτροπής",
+     "from": "2014-11-01",
+     "to": "2019-11-30"
+    },
+    {
+     "t": "Αντιπρόεδρος της Ευρωπαϊκής Επιτροπής για την Προώθηση του Ευρωπαϊκού Τρόπου Ζωής",
+     "from": "2019-12-01",
+     "to": "2024-11-30"
+    },
+    {
+     "t": "Υπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2026-04-04",
+     "to": null
+    }
+   ]
+  },
+  "Γιώργος Πιτσιλής": {
+   "source": "https://el.wikipedia.org/wiki/Γιώργος_Πιτσιλής",
+   "offices": [
+    {
+     "t": "Διοικητής της Ανεξάρτητης Αρχής Δημοσίων Εσόδων (ΑΑΔΕ)",
+     "from": "2017-01-01",
+     "to": null
+    }
+   ],
+   "note": "Εν ενεργεία κατά το infobox (δεν δίνεται λήξη). Προηγουμένως Γενικός Γραμματέας Δημοσίων Εσόδων 2016."
+  },
+  "Γιώργος Μυλωνάκης": {
+   "source": "https://el.wikipedia.org/wiki/Κυβέρνηση_Κυριάκου_Μητσοτάκη_2023",
+   "offices": [
+    {
+     "t": "Υφυπουργός παρά τω Πρωθυπουργώ",
+     "from": "2023-06-27",
+     "to": null,
+     "to_unknown": true
+    }
+   ],
+   "note": "Δεν υπάρχει ξεχωριστό άρθρο. Εμφανίζεται ως Υφυπουργός παρά τω Πρωθυπουργώ στις λίστες της κυβέρνησης 2023 (αρχική σύνθεση και ανασχηματισμός 14/6/2024) και στη σελίδα https://el.wikipedia.org/wiki/Υφυπουργός_παρά_τω_Πρωθυπουργώ· ημερομηνία λήξης δεν δίνεται — εν ενεργεία κατά τις σελίδες (Δεκ 2026) αλλά ΕΠΙΒΕΒΑΙΩΣΕ."
+  },
+  "Παναγιώτης Κοντολέων": {
+   "source": "https://el.wikipedia.org/wiki/Παναγιώτης_Κοντολέων",
+   "offices": [
+    {
+     "t": "Διοικητής της Εθνικής Υπηρεσίας Πληροφοριών (ΕΥΠ)",
+     "from": "2019-08-01",
+     "to": "2022-08-05"
+    }
+   ]
+  },
+  "Κωστής Χατζηδάκης": {
+   "source": "https://el.wikipedia.org/wiki/Κωστής_Χατζηδάκης",
+   "offices": [
+    {
+     "t": "Αντιπρόεδρος της Νέας Δημοκρατίας",
+     "from": "2016-01-18",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Περιβάλλοντος και Ενέργειας",
+     "from": "2019-07-09",
+     "to": "2021-01-04"
+    },
+    {
+     "t": "Υπουργός Εργασίας και Κοινωνικών Υποθέσεων",
+     "from": "2021-01-05",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Εθνικής Οικονομίας και Οικονομικών",
+     "from": "2023-06-27",
+     "to": "2025-03-15"
+    },
+    {
+     "t": "Αντιπρόεδρος της Ελληνικής Κυβέρνησης",
+     "from": "2025-03-15",
+     "to": null
+    }
+   ]
+  },
+  "Κωνσταντίνος Φλώρος": {
+   "source": "https://el.wikipedia.org/wiki/Κωνσταντίνος_Φλώρος_(στρατιωτικός)",
+   "offices": [
+    {
+     "t": "Αρχηγός του Γενικού Επιτελείου Εθνικής Άμυνας (ΓΕΕΘΑ)",
+     "from": "2020-01",
+     "to": "2024-01"
+    }
+   ],
+   "note": "Το «Κωνσταντίνος Φλώρος» είναι σελίδα αποσαφήνισης· επελέγη ο στρατιωτικός (στόχος Predator κατά το άρθρο)."
+  },
+  "Νίκος Δένδιας": {
+   "source": "https://el.wikipedia.org/wiki/Νίκος_Δένδιας",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας",
+     "from": "2004-03-07",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Εξωτερικών",
+     "from": "2019-07-09",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Εθνικής Άμυνας",
+     "from": "2023-06-27",
+     "to": null
+    }
+   ]
+  },
+  "Αντώνης Σαμαράς": {
+   "source": "https://el.wikipedia.org/wiki/Αντώνης_Σαμαράς",
+   "offices": [
+    {
+     "t": "Βουλευτής",
+     "from": "2007-09-16",
+     "to": null
+    },
+    {
+     "t": "Πρωθυπουργός της Ελληνικής Δημοκρατίας",
+     "from": "2012-06-20",
+     "to": "2015-01-26"
+    }
+   ],
+   "note": "Η πρώτη γραμμή είναι η παλαιότερη θέση για την οποία είναι γνωστός. Το infobox δεν δίνει κόμμα στη βουλευτική θητεία (δεν αναφέρεται τυχόν διαγραφή από ΝΔ)."
+  },
+  "Τάκης Θεοδωρικάκος": {
+   "source": "https://el.wikipedia.org/wiki/Τάκης_Θεοδωρικάκος",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Εσωτερικών",
+     "from": "2019-07-09",
+     "to": "2021-01-04"
+    },
+    {
+     "t": "Υπουργός Προστασίας του Πολίτη",
+     "from": "2021-08-31",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Ανάπτυξης",
+     "from": "2024-06-14",
+     "to": null
+    }
+   ]
+  },
+  "Άδωνις Γεωργιάδης": {
+   "source": "https://el.wikipedia.org/wiki/Άδωνις_Γεωργιάδης",
+   "offices": [
+    {
+     "t": "Αντιπρόεδρος της Νέας Δημοκρατίας",
+     "from": "2016-01-18",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Ανάπτυξης και Επενδύσεων",
+     "from": "2019-07-09",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Εργασίας και Κοινωνικής Ασφάλισης",
+     "from": "2023-06-27",
+     "to": "2024-01-04"
+    },
+    {
+     "t": "Υπουργός Υγείας",
+     "from": "2024-01-04",
+     "to": null
+    }
+   ]
+  },
+  "Βασίλης Κικίλιας": {
+   "source": "https://el.wikipedia.org/wiki/Βασίλης_Κικίλιας",
+   "offices": [
+    {
+     "t": "Υπουργός Υγείας",
+     "from": "2019-07-09",
+     "to": "2021-08-31"
+    },
+    {
+     "t": "Υπουργός Τουρισμού",
+     "from": "2021-08-31",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Κλιματικής Κρίσης και Πολιτικής Προστασίας",
+     "from": "2023-06-27",
+     "to": "2025-03-15"
+    },
+    {
+     "t": "Υπουργός Ναυτιλίας και Νησιωτικής Πολιτικής",
+     "from": "2025-03-15",
+     "to": null
+    }
+   ]
+  },
+  "Μιχάλης Χρυσοχοΐδης": {
+   "source": "https://el.wikipedia.org/wiki/Μιχάλης_Χρυσοχοΐδης",
+   "offices": [
+    {
+     "t": "Υπουργός Προστασίας του Πολίτη",
+     "from": "2019-07-09",
+     "to": "2021-08-31"
+    },
+    {
+     "t": "Υπουργός Υγείας",
+     "from": "2023-06-27",
+     "to": "2024-01-04"
+    },
+    {
+     "t": "Υπουργός Προστασίας του Πολίτη",
+     "from": "2024-01-04",
+     "to": null
+    }
+   ],
+   "note": "Εξωκοινοβουλευτικός υπουργός 2019 (διαγράφηκε από ΚΙΝ.ΑΛ.), ΝΔ από 3/2022. Βουλευτής από 21/5/2023."
+  },
+  "Θεμιστοκλής Μπουρολιάς": {
+   "source": "https://el.wikipedia.org/wiki/Κατάλογος_αρχηγών_του_Γενικού_Επιτελείου_Αεροπορίας_(Ελλάδα)",
+   "offices": [
+    {
+     "t": "Αρχηγός του Γενικού Επιτελείου Αεροπορίας (ΓΕΑ)",
+     "from": "2022-01-27",
+     "to": "2024-01-12"
+    }
+   ]
+  },
+  "Νικήτας Κακλαμάνης": {
+   "source": "https://el.wikipedia.org/wiki/Νικήτας_Κακλαμάνης",
+   "offices": [
+    {
+     "t": "Δήμαρχος Αθηναίων",
+     "from": "2007-01-01",
+     "to": "2010-12-31"
+    },
+    {
+     "t": "Δ΄ Αντιπρόεδρος της Βουλής των Ελλήνων",
+     "from": "2015-02-06",
+     "to": "2019-07-18"
+    },
+    {
+     "t": "Α΄ Αντιπρόεδρος της Βουλής των Ελλήνων",
+     "from": "2019-07-18",
+     "to": "2023-07-04"
+    },
+    {
+     "t": "Πρόεδρος της Βουλής των Ελλήνων",
+     "from": "2025-01-22",
+     "to": null
+    }
+   ],
+   "note": "Η πρώτη γραμμή είναι η παλαιότερη θέση για την οποία είναι γνωστός. Βουλευτής από 2012-05-06."
+  },
+  "Βασίλης Κοντοζαμάνης": {
+   "source": "https://el.wikipedia.org/wiki/Βασίλης_Κοντοζαμάνης",
+   "offices": [
+    {
+     "t": "Υφυπουργός Υγείας",
+     "from": "2019-07-09",
+     "to": "2021-01-05"
+    },
+    {
+     "t": "Αναπληρωτής Υπουργός Υγείας",
+     "from": "2021-01-05",
+     "to": "2021-08-31"
+    }
+   ],
+   "note": "Το άρθρο είναι σύντομο· πιθανώς δεν καταγράφει μεταγενέστερες θέσεις."
+  },
+  "Σταύρος Παπασταύρου": {
+   "source": "https://el.wikipedia.org/wiki/Σταύρος_Παπασταύρου_(πολιτικός)",
+   "offices": [
+    {
+     "t": "Υπουργός Επικρατείας",
+     "from": "2023-06-26",
+     "to": "2024-03-28"
+    },
+    {
+     "t": "Υπουργός Περιβάλλοντος και Ενέργειας",
+     "from": "2025-03-14",
+     "to": null
+    }
+   ],
+   "note": "Η σελίδα «Σταύρος Παπασταύρου» είναι αποσαφήνιση· επελέγη ο πολιτικός (γεν. 1967). Παραιτήθηκε 28/3/2024."
+  },
+  "Ανδρέας Πάτσης": {
+   "source": "https://el.wikipedia.org/wiki/Ανδρέας_Πάτσης",
+   "offices": [
+    {
+     "t": "Βουλευτής Γρεβενών",
+     "from": "2019-07-07",
+     "to": "2023-04-22"
+    }
+   ],
+   "note": "ΝΔ έως τη διαγραφή 25/10/2022, ανεξάρτητος ως τον Απρίλιο 2023."
+  },
+  "Κυριάκος Πιερρακάκης": {
+   "source": "https://el.wikipedia.org/wiki/Κυριάκος_Πιερρακάκης",
+   "offices": [
+    {
+     "t": "Υπουργός Επικρατείας και Υπουργός Ψηφιακής Διακυβέρνησης",
+     "from": "2019-07-09",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Βουλευτής",
+     "from": "2023-05-21",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Παιδείας, Θρησκευμάτων και Αθλητισμού",
+     "from": "2023-06-27",
+     "to": "2025-03-15"
+    },
+    {
+     "t": "Υπουργός Εθνικής Οικονομίας και Οικονομικών",
+     "from": "2025-03-15",
+     "to": null
+    },
+    {
+     "t": "Πρόεδρος του Eurogroup",
+     "from": "2025-12-11",
+     "to": null
+    }
+   ],
+   "note": "Ο τίτλος της πρώτης θέσης αντιγράφεται όπως στο infobox· έλεγξε τον ακριβή τίτλο."
+  },
+  "Λίνα Μενδώνη": {
+   "source": "https://el.wikipedia.org/wiki/Λίνα_Μενδώνη",
+   "offices": [
+    {
+     "t": "Υπουργός Πολιτισμού και Αθλητισμού",
+     "from": "2019-07-09",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Πολιτισμού",
+     "from": "2023-06-27",
+     "to": null
+    }
+   ]
+  },
+  "Θάνος Πλεύρης": {
+   "source": "https://el.wikipedia.org/wiki/Θάνος_Πλεύρης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Υγείας",
+     "from": "2021-08-31",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Μετανάστευσης και Ασύλου",
+     "from": "2025-06-30",
+     "to": null
+    }
+   ]
+  },
+  "Θεόδωρος Κλιάρης": {
+   "source": "https://el.wikipedia.org/wiki/Υπηρεσιακή_κυβέρνηση_Ιωάννη_Σαρμά_2023",
+   "offices": [
+    {
+     "t": "Υπουργός Ναυτιλίας και Νησιωτικής Πολιτικής (υπηρεσιακή κυβέρνηση Σαρμά)",
+     "from": "2023-05-25",
+     "to": "2023-06-26"
+    }
+   ],
+   "note": "Ημερομηνίες = σχηματισμός/διάλυση της υπηρεσιακής κυβέρνησης (ορκωμοσία 26/5). Δεν υπάρχει ξεχωριστό άρθρο."
+  },
+  "Δανιήλ Εσδράς": {
+   "source": "https://el.wikipedia.org/wiki/Υπουργείο_Μετανάστευσης_και_Ασύλου",
+   "offices": [
+    {
+     "t": "Υπουργός Μετανάστευσης και Ασύλου (υπηρεσιακή κυβέρνηση Σαρμά)",
+     "from": "2023-05-25",
+     "to": "2023-06-26"
+    }
+   ],
+   "note": "Από τον πίνακα υπουργών του Υπουργείου. Δεν υπάρχει ξεχωριστό άρθρο."
+  },
+  "Γιώργος Γεραπετρίτης": {
+   "source": "https://el.wikipedia.org/wiki/Γιώργος_Γεραπετρίτης",
+   "offices": [
+    {
+     "t": "Υπουργός Επικρατείας",
+     "from": "2019-07-09",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Υποδομών και Μεταφορών",
+     "from": "2023-03-01",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Εξωτερικών",
+     "from": "2023-06-27",
+     "to": null
+    }
+   ],
+   "note": "Πολιτικός του infobox: βουλευτής 2019-07-07 έως 2023-04-22."
+  },
+  "Δημήτρης Καιρίδης": {
+   "source": "https://el.wikipedia.org/wiki/Δημήτρης_Καιρίδης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Βόρειου Τομέα Αθηνών",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υπουργός Μετανάστευσης και Ασύλου",
+     "from": "2023-06-27",
+     "to": "2024-06-14"
+    }
+   ]
+  },
+  "Μιχάλης Σταυριανουδάκης": {
+   "source": "https://el.wikipedia.org/wiki/Μιχάλης_Σταυριανουδάκης",
+   "offices": [
+    {
+     "t": "Γενικός Γραμματέας Εσωτερικών και Οργάνωσης (Υπουργείο Εσωτερικών)",
+     "from": "2019-07",
+     "to": "2024-03"
+    }
+   ],
+   "note": "Παλαιότερα Δήμαρχος Δάφνης–Υμηττού (17 χρόνια, χωρίς ημερομηνίες στο άρθρο)."
+  },
+  "Νίκη Κεραμέως": {
+   "source": "https://el.wikipedia.org/wiki/Νίκη_Κεραμέως",
+   "offices": [
+    {
+     "t": "Κοινοβουλευτική Εκπρόσωπος ΝΔ",
+     "from": "2016-01",
+     "to": "2019-07"
+    },
+    {
+     "t": "Υπουργός Παιδείας και Θρησκευμάτων",
+     "from": "2019-07-09",
+     "to": "2023-05-26"
+    },
+    {
+     "t": "Υπουργός Εσωτερικών",
+     "from": "2023-06-27",
+     "to": "2024-06-14"
+    },
+    {
+     "t": "Υπουργός Εργασίας και Κοινωνικής Ασφάλισης",
+     "from": "2024-06-14",
+     "to": null
+    }
+   ]
+  },
+  "Μακάριος Λαζαρίδης": {
+   "source": "https://el.wikipedia.org/wiki/Μακάριος_Λαζαρίδης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Καβάλας",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2026-04-04",
+     "to": "2026-04-18"
+    }
+   ],
+   "note": "Παραιτήθηκε 18/4/2026 (αμφισβήτηση τίτλου σπουδών)."
+  },
+  "Βαγγέλης Λιάκος": {
+   "source": "https://el.wikipedia.org/wiki/Βαγγέλης_Λιάκος",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Δυτικής Αττικής",
+     "from": "2019-07-07",
+     "to": "2023-04-22"
+    },
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Δυτικής Αττικής",
+     "from": "2023-06-25",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Εσωτερικών",
+     "from": "2026-11-13",
+     "to": "2026-11-28"
+    }
+   ],
+   "note": "Διορισμός 12/11/2026, ορκωμοσία 13/11, παραίτηση 28/11/2026 (άρθρο)."
+  },
+  "Κώστας Αγοραστός": {
+   "source": "https://el.wikipedia.org/wiki/Κώστας_Αγοραστός",
+   "offices": [
+    {
+     "t": "Περιφερειάρχης Θεσσαλίας",
+     "from": "2011-01-01",
+     "to": "2023-12-31"
+    }
+   ],
+   "note": "Το άρθρο έχει τίτλο «Κωνσταντίνος Αγοραστός». Βουλευτής Λάρισας 2004–2009 (πριν την περίοδο)."
+  },
+  "Βασίλης Οικονόμου": {
+   "source": "https://el.wikipedia.org/wiki/Βασίλης_Οικονόμου",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Α΄ Ανατολικής Αττικής",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Υποδομών και Μεταφορών",
+     "from": "2024-06-14",
+     "to": null,
+     "to_unknown": true
+    }
+   ],
+   "note": "Το άρθρο τον αναφέρει «πρώην υφυπουργό» αλλά ΔΕΝ δίνει ημερομηνία λήξης· το 'to' είναι άγνωστο (to_unknown). Η έναρξη (14/6/2024) από το κείμενο του άρθρου."
+  },
+  "Γιάννης Οικονόμου": {
+   "source": "https://el.wikipedia.org/wiki/Γιάννης_Δ._Οικονόμου",
+   "offices": [
+    {
+     "t": "Υφυπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2021-01-05",
+     "to": "2021-08-13"
+    },
+    {
+     "t": "Υφυπουργός παρά τω Πρωθυπουργώ και Κυβερνητικός Εκπρόσωπος",
+     "from": "2021-08-13",
+     "to": "2023-04-22"
+    },
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Φθιώτιδας",
+     "from": "2023-06-25",
+     "to": null
+    },
+    {
+     "t": "Αναπληρωτής Υπουργός Παιδείας, Θρησκευμάτων και Αθλητισμού",
+     "from": "2023-06-27",
+     "to": "2023-07-28"
+    },
+    {
+     "t": "Υπουργός Προστασίας του Πολίτη",
+     "from": "2023-07-28",
+     "to": "2024-01-04"
+    }
+   ],
+   "note": "Το «Γιάννης Οικονόμου» είναι σελίδα αποσαφήνισης· ταύτιση με τον Γιάννη Δ. Οικονόμου (Φθιώτιδα) μέσω της σελίδας κυβέρνησης 2023 (αναπληρωτής υπουργός Αθλητισμού που αντικατέστησε τον Μηταράκη στο Προστασίας του Πολίτη). Διάκριση από τον Βασίλη Οικονόμου."
+  },
+  "Σταύρος Κελέτσης": {
+   "source": "https://el.wikipedia.org/wiki/Σταύρος_Κελέτσης",
+   "offices": [
+    {
+     "t": "Βουλευτής Νέας Δημοκρατίας Έβρου",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Αγροτικής Ανάπτυξης και Τροφίμων",
+     "from": "2023-06-27",
+     "to": "2024-06-14"
+    }
+   ]
+  },
+  "Ιωάννης Λαμπρόπουλος": {
+   "source": "https://el.wikipedia.org/wiki/Γιάννης_Λαμπρόπουλος",
+   "offices": [
+    {
+     "t": "Υφυπουργός Προστασίας του Πολίτη",
+     "from": "2025-03-15",
+     "to": null
+    }
+   ],
+   "note": "Το άρθρο έχει τίτλο «Γιάννης Λαμπρόπουλος» (γεν. 1955, Μεσσηνία)· ορίστηκε υφυπουργός τον Μάρτιο 2025. Παλαιότερα βουλευτής Μεσσηνίας 1989–2014 και υφυπουργός Άμυνας 2004–2007 και 2014–2015."
+  }
+ },
+ "not_found": [
+  "Ευαγγελία Νίκα",
+  "Μιχάλης Πικραμμένος",
+  "Βασιλική Βλάχου",
+  "Ευδοκία Πούλου",
+  "Κωνσταντίνος Ζούλας",
+  "Γεώργιος Ζερβός",
+  "Γιάννης Κοτσιόπουλος",
+  "Γιώργος Διδασκάλου",
+  "Νίκος Μαντζούφας",
+  "Σωτηρία Ντούνη",
+  "Τρύφων Κοντιζάς",
+  "Ιωάννα Τσιαπαρίκου",
+  "Δημήτρης Κυρανάκης"
+ ],
+ "possible_matches": {
+  "Μιχάλης Πικραμμένος": {
+   "source": "https://el.wikipedia.org/wiki/Παναγιώτης_Πικραμμένος",
+   "note": "Δεν υπάρχει «Μιχάλης Πικραμμένος». Πιθανώς εννοείται ο Παναγιώτης Πικραμμένος (γεν. 1945). ΕΠΙΒΕΒΑΙΩΣΕ πριν χρησιμοποιηθεί.",
+   "offices": [
+    {
+     "t": "Πρωθυπουργός της Ελληνικής Δημοκρατίας (υπηρεσιακός)",
+     "from": "2012-05-16",
+     "to": "2012-06-20"
+    },
+    {
+     "t": "Βουλευτής Επικρατείας ΝΔ",
+     "from": "2019-07-07",
+     "to": "2023-04-22"
+    },
+    {
+     "t": "Αντιπρόεδρος της Κυβέρνησης της Ελληνικής Δημοκρατίας",
+     "from": "2019-07-10",
+     "to": "2023-05-26"
+    }
+   ]
+  },
+  "Δημήτρης Κυρανάκης": {
+   "source": "https://el.wikipedia.org/wiki/Κωνσταντίνος_Κυρανάκης",
+   "note": "Δεν υπάρχει «Δημήτρης Κυρανάκης». Πιθανώς εννοείται ο Κωνσταντίνος (Κώστας) Κυρανάκης (γεν. 1987). ΕΠΙΒΕΒΑΙΩΣΕ πριν χρησιμοποιηθεί.",
+   "offices": [
+    {
+     "t": "Αναπληρωτής Εκπρόσωπος Τύπου ΝΔ",
+     "from": "2016-08-24",
+     "to": "2019-01-30"
+    },
+    {
+     "t": "Βουλευτής Νοτίου Τομέα Αθηνών (ΝΔ)",
+     "from": "2019-07-07",
+     "to": null
+    },
+    {
+     "t": "Υφυπουργός Ψηφιακής Διακυβέρνησης",
+     "from": "2023-06-27",
+     "to": "2025-03-15"
+    },
+    {
+     "t": "Αναπληρωτής Υπουργός Μεταφορών",
+     "from": "2025-03-15",
+     "to": "2026-06-10"
+    },
+    {
+     "t": "Γραμματέας Πολιτικής Επιτροπής ΝΔ",
+     "from": "2026-06-10",
+     "to": null
+    }
+   ]
+  }
+ },
+ "not_found_notes": {
+  "Ευαγγελία Νίκα": "Το el.wikipedia «Ευαγγελία Νίκα» είναι ηθοποιός (1881–1902) — namesake, απορρίφθηκε.",
+  "Γεώργιος Ζερβός": "Το el.wikipedia «Γεώργιος Ζερβός» είναι γιατρός/πολιτικός 1877–1940 — namesake, απορρίφθηκε.",
+  "Βασιλική Βλάχου": "Κανένα άρθρο σε el/en wikipedia.",
+  "Ευδοκία Πούλου": "Κανένα άρθρο σε el/en wikipedia.",
+  "Κωνσταντίνος Ζούλας": "Κανένα άρθρο.",
+  "Γιάννης Κοτσιόπουλος": "Κανένα άρθρο.",
+  "Γιώργος Διδασκάλου": "Κανένα άρθρο (η αναζήτηση έδωσε άλλα πρόσωπα).",
+  "Νίκος Μαντζούφας": "Κανένα άρθρο.",
+  "Σωτηρία Ντούνη": "Κανένα άρθρο.",
+  "Τρύφων Κοντιζάς": "Κανένα άρθρο.",
+  "Ιωάννα Τσιαπαρίκου": "Κανένα άρθρο."
+ }
+},
 "party_debt": {
  "topic": "Χρέη κομμάτων προς τράπεζες",
  "party_debt": [
@@ -12849,7 +13423,7 @@ window.EXTRA = {
    "summary_el": "Οι καταθέσεις ανέβηκαν από 67 χιλ. € (2021) σε 187 χιλ. € (2024) και το δάνειο μειώθηκε έως να μηδενιστεί. Το 2022 δηλώνονται 4 ακίνητα από κληρονομιά, που δεν εμφανίζονται στις δηλώσεις των επόμενων ετών."
   },
   {
-   "name": "Κώστας Α. Καραμανλής",
+   "name": "Κώστας Αχ. Καραμανλής",
    "match": "Karamanlis",
    "role_el": "Βουλευτής ΝΔ· υπουργός 7/2019–3/2023",
    "available": true,
@@ -16092,101 +16666,801 @@ window.EXTRA = {
  ]
 },
 "relations": {
-"relations": [
-{"a":"Κυριάκος Μητσοτάκης","b":"Γρηγόρης Δημητριάδης","type":"οικογένεια","detail":"Ο Δημητριάδης είναι ανιψιός του πρωθυπουργού (γιος της αδελφής του, Κατερίνας Μητσοτάκη, κατά το δημοσίευμα).","since":"2019","tier":"L3","sources":["https://www.tanea.gr/2019/07/09/politics/government/o-40aris-anipsios-tou-kyriakou-pou-einai-ta-matia-tou-kai-ta-aytia-tou/","https://www.protothema.gr/politics/article/903760/nea-dimokratia-poios-einai-o-grigoris-dimitriadis/"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Γρηγόρης Δημητριάδης","type":"ιεραρχία","detail":"Ο Δημητριάδης υπηρέτησε ως Γενικός Γραμματέας του Πρωθυπουργού (πολιτικός προϊστάμενος της ΕΥΠ βάσει του ν. 4622/2019) έως την παραίτησή του στις 5.8.2022.","since":"2019-07","tier":"L3","sources":["https://www.in.gr/2022/08/05/politics/paraitithike-o-genikos-grammateas-tou-prothypourgou-grigoris-dimitriadis/","https://www.reporter.gr/eidhseis/694648-ypoklopes-osa-eginan-sto-efeteio-oi-apokalypseis-dilian-kai-oi-neoi-martyres-dimitriadis-kontoleon"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"ΕΥΠ","type":"ιεραρχία","detail":"Με το άρθρο 5 §3 του π.δ. 81/2019 η ΕΥΠ μεταφέρθηκε ως σύνολο αρμοδιοτήτων, θέσεων και προσωπικού στον Πρωθυπουργό· η ρύθμιση παγιώθηκε με τον ν. 4622/2019.","since":"2019-07","tier":"T1","sources":["https://www.taxheaven.gr/law/Π.Δ.81/2019/arthro/5","https://dsanet.gr/Epikairothta/Nomothesia/n%204622_2019.htm"]},
-{"a":"Παναγιώτης Κοντολέων","b":"Κυριάκος Μητσοτάκης","type":"διορισμός","detail":"Ο Κοντολέων ανακοινώθηκε ως νέος Διοικητής της ΕΥΠ στις αρχές Αυγούστου 2019, μετά από συνάντηση του πρωθυπουργού με τον απερχόμενο διοικητή· ο ίδιος κατέθεσε ότι ενημέρωνε τον πρωθυπουργό για τα σοβαρά ζητήματα.","since":"2019-08","tier":"L3","sources":["https://www.in.gr/2019/08/01/politics/kyvernisi/o-panagiotis-kontoleon-neos-dioikitis-tis-eyp/","https://www.iefimerida.gr/politiki/neos-dioikitis-tis-eyp-o-panagiotis-kontoleon","https://www.powergame.gr/politiki/304307/vouli-ypoklopes-ti-katethese-stin-exetastiki-o-panagiotis-kontoleon/"]},
-{"a":"Παναγιώτης Κοντολέων","b":"ΕΥΠ","type":"ιεραρχία","detail":"Ο Κοντολέων διετέλεσε Διοικητής της ΕΥΠ από το 2019 έως την παραίτησή του στις 5.8.2022, λιγότερο από μία ώρα μετά την παραίτηση του Δημητριάδη.","since":"2019-08","tier":"L3","sources":["https://www.in.gr/2019/08/01/politics/kyvernisi/o-panagiotis-kontoleon-neos-dioikitis-tis-eyp/","https://www.cnn.gr/politiki/story/326779/kontoleon-den-enimeronotan-o-mitsotakis-gia-tis-parakoloythiseis-entasi-stin-epitropi-thesmon"]},
-{"a":"Γρηγόρης Δημητριάδης","b":"Παναγιώτης Κοντολέων","type":"ιεραρχία","detail":"Ο Κοντολέων κατέθεσε ότι με τον Δημητριάδη συζητούσε θέματα ρουτίνας και ότι αποχώρησε όταν ο Δημητριάδης του είπε ότι είχε δημιουργηθεί «μεγάλο πολιτικό πρόβλημα»· παραιτήθηκαν την ίδια ημέρα (5.8.2022).","since":"2022-08","tier":"L2","sources":["https://www.powergame.gr/politiki/304307/vouli-ypoklopes-ti-katethese-stin-exetastiki-o-panagiotis-kontoleon/","https://www.cnn.gr/politiki/story/326779/kontoleon-den-enimeronotan-o-mitsotakis-gia-tis-parakoloythiseis-entasi-stin-epitropi-thesmon"]},
-{"a":"Γρηγόρης Δημητριάδης","b":"Παναγιώτης Κοντολέων","type":"πολιτική","detail":"Το εφετείο κάλεσε και τους δύο ως μάρτυρες (11.12.2026)· τον Δημητριάδη αυτεπαγγέλτως, λόγω του ρόλου του ως πολιτικού προϊσταμένου της ΕΥΠ.","since":"2026-12","tier":"T2","sources":["https://www.thelevantfiles.org/2026/12/predator-trial-reopens-greeces-spyware.html","https://www.reporter.gr/eidhseis/694648-ypoklopes-osa-eginan-sto-efeteio-oi-apokalypseis-dilian-kai-oi-neoi-martyres-dimitriadis-kontoleon"]},
-{"a":"Γρηγόρης Δημητριάδης","b":"Γιάννης Λαβράνος","type":"οικογένεια","detail":"Κατά ρεπορτάζ (ΕφΣυν/Reporters United), ο Δημητριάδης βάπτισε το δεύτερο παιδί του Λαβράνου στις 28.5.2022 (σχέση κουμπαριάς)· ο ίδιος έχει πει δημόσια ότι τη γνωρίζει.","since":"2022-05","tier":"L3","sources":["https://www.tanea.gr/2022/11/12/politics/ypoklopes-o-enagkalismos-dimitriadi-kai-lavranou/","https://www.tovima.com/politics/10-points-raising-questions-in-greeces-predator-case"]},
-{"a":"Γρηγόρης Δημητριάδης","b":"Γιάννης Λαβράνος","type":"πολιτική","detail":"Το δημοσίευμα περιγράφει στενή προσωπική και επαγγελματική σχέση (π.χ. κοινή συνάντηση στο Λονδίνο, Νοέμβριος 2019)· δεν τεκμηριώνει επίσημη επιχειρηματική συνεργασία και οι δύο δεν απάντησαν στις ερωτήσεις.","since":"2019-11","tier":"L3","sources":["https://www.tanea.gr/2022/11/12/politics/ypoklopes-o-enagkalismos-dimitriadi-kai-lavranou/","https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/"]},
-{"a":"Γιάννης Λαβράνος","b":"Κυριάκος Μητσοτάκης","type":"πολιτική","detail":"Ο Λαβράνος δηλώνει ότι συνάντησε τον πρωθυπουργό μία φορά, παλαιότερα, με μεσολάβηση του Δημητριάδη (δική του εκδοχή).","since":"","tier":"L2","sources":["https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/"]},
-{"a":"Γρηγόρης Δημητριάδης","b":"Φέλιξ Μπίτζιος","type":"επιχειρηματική","detail":"Κατά ρεπορτάζ, ο Δημητριάδης αγόρασε την εταιρεία Canalis από πρόσωπο που εργαζόταν σε δύο εταιρείες συνδεδεμένες με τον Μπίτζιο· δεν τεκμηριώνεται άμεση επιχειρηματική συνεργασία και ο Δημητριάδης αρνείται ασυμβίβαστο.","since":"2022","tier":"L3","sources":["https://www.efsyn.gr/politiki/354434_mesotoihia-maximoy-me-predator","https://theprodigalreporter.substack.com/p/predator-maximou-mesochitia"]},
-{"a":"Γιάννης Λαβράνος","b":"Krikel","type":"επιχειρηματική","detail":"Ο Λαβράνος αρνούνταν σχέση με την Krikel και αργότερα παραδέχθηκε ότι συνεργάζεται μαζί της· δεν αναγνωρίζει μετοχική συμμετοχή.","since":"2022","tier":"L3","sources":["https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/"]},
-{"a":"Krikel","b":"Intellexa","type":"επιχειρηματική","detail":"Η Επιτροπή PEGA σημειώνει ότι η Krikel συνδέεται με πρόσωπα του περιβάλλοντος του Πρωθυπουργού και ότι ο Λαβράνος κατέχει φερόμενα το 50% μέσω της Mexal91· η ΕΑΔ δεν βρήκε σύμβαση του Δημοσίου με Krikel/Intellexa για το Predator.","since":"2023-05","tier":"L1","sources":["https://www.tanea.gr/2023/05/08/world/psifistike-to-porisma-kolafos-tis-pega-gia-tis-ypoklopes/","https://www.efsyn.gr/?p=1210317"]},
-{"a":"Krikel","b":"Υπουργείο Προστασίας του Πολίτη","type":"σύμβαση","detail":"Κατά δημοσιεύματα, η Krikel και ο Λαβράνος είχαν συμβάσεις με το Δημόσιο από το 2014 (επί Κικίλια) που συνεχίστηκαν επί Τόσκα, ενώ για την Αστυνομία αναφέρεται σύμβαση τον Νοέμβριο 2019· η ΕΑΔ μέτρησε έξι απόρρητες συμβάσεις το 2018–2020.","since":"2014","tier":"L3","sources":["https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/","https://www.efsyn.gr/?p=1207024"]},
-{"a":"Tal Dilian (Ταλ Ντίλιαν)","b":"Intellexa","type":"επιχειρηματική","detail":"Ο Ντίλιαν είναι ιδρυτής του ομίλου Intellexa· καταδικάστηκε πρωτοβάθμια στις 26.2.2026 μαζί με τους Χάμου, Λαβράνο και Μπίτζιο.","since":"2026-02","tier":"T2","sources":["https://www.aljazeera.com/news/2026/2/26/greek-court-finds-4-guilty-in-major-2022-spyware-scandal","https://www.icij.org/news/2026/02/greek-court-convicts-intellexa-founder-tal-dilian-three-others-in-wiretapping-scandal/"]},
-{"a":"Tal Dilian (Ταλ Ντίλιαν)","b":"Sara Hamou (Σάρα Χάμου)","type":"οικογένεια","detail":"Η Χάμου, διαχειρίστρια της Intellexa, περιγράφεται ως σύζυγος/πρώην σύζυγος του Ντίλιαν· καταδικάστηκαν από κοινού πρωτοβάθμια.","since":"","tier":"L3","sources":["https://www.icij.org/news/2026/02/greek-court-convicts-intellexa-founder-tal-dilian-three-others-in-wiretapping-scandal/"]},
-{"a":"Tal Dilian (Ταλ Ντίλιαν)","b":"Φέλιξ Μπίτζιος","type":"επιχειρηματική","detail":"Ο Μπίτζιος εμφανίζεται ως μέτοχος/διευθυντικό στέλεχος της Intellexa· συγκατηγορούμενος του Ντίλιαν· ΗΠΑ επέβαλαν κυρώσεις και στους δύο (2024).","since":"2020","tier":"T2","sources":["https://www.aljazeera.com/news/2026/2/26/greek-court-finds-4-guilty-in-major-2022-spyware-scandal","https://www.icij.org/news/2026/02/greek-court-convicts-intellexa-founder-tal-dilian-three-others-in-wiretapping-scandal/"]},
-{"a":"Γιάννης Λαβράνος","b":"Φέλιξ Μπίτζιος","type":"επιχειρηματική","detail":"Κατά δημοσίευμα, email που δημοσίευσε η Krikel δείχνουν άμεση σύνδεση Λαβράνου, Μπίτζιου και Krikel· ο Λαβράνος λέει ότι δεν τα έλαβε.","since":"","tier":"L3","sources":["https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/"]},
-{"a":"Tal Dilian (Ταλ Ντίλιαν)","b":"Παναγιώτης Κοντολέων","type":"σύμβαση","detail":"Στο εφετείο (11.12.2026) ο Ντίλιαν ισχυρίστηκε ότι η ΕΥΠ, επί Κοντολέοντα, αγόρασε και χειριζόταν αποκλειστικά το Predator μέσω της Krikel· ο Κοντολέων δεν είχε καταθέσει πρωτοβάθμια και το πόρισμα Ζήση έκρινε ότι δεν γνώριζε (ισχυρισμός, όχι εύρημα).","since":"2019","tier":"L2","sources":["https://www.thelevantfiles.org/2026/12/predator-trial-reopens-greeces-spyware.html","https://www.skai.gr/news/greece/ypothesi-ypoklopon-oi-apokalypseis-ntilian-ta-nea-dedomena-kai-oi-epomenes-kiniseis-tis-di"]},
-{"a":"Γιάννης Λαβράνος","b":"Παναγιώτης Κοντολέων","type":"σύμβαση","detail":"Ο Λαβράνος, μέσω του δικηγόρου του, δήλωσε ότι ήταν μόνο διαμεσολαβητής μεταξύ Intellexa και Κοντολέοντα (ισχυρισμός).","since":"2019","tier":"L2","sources":["https://www.thelevantfiles.org/2026/12/predator-trial-reopens-greeces-spyware.html","https://www.reporter.gr/eidhseis/694648-ypoklopes-osa-eginan-sto-efeteio-oi-apokalypseis-dilian-kai-oi-neoi-martyres-dimitriadis-kontoleon"]},
-{"a":"Ντόρα Μπακογιάννη","b":"Κυριάκος Μητσοτάκης","type":"οικογένεια","detail":"Η Ντόρα Μπακογιάννη είναι αδελφή του πρωθυπουργού (παιδιά του Κωνσταντίνου Μητσοτάκη).","since":"","tier":"L3","sources":["https://en.wikipedia.org/wiki/Dora_Bakoyannis"]},
-{"a":"Ντόρα Μπακογιάννη","b":"Κώστας Μπακογιάννης","type":"οικογένεια","detail":"Ο Κώστας Μπακογιάννης είναι γιος της Ντόρας Μπακογιάννη.","since":"","tier":"L3","sources":["https://en.wikipedia.org/wiki/Dora_Bakoyannis","https://www.wikipedia.org/wiki/Kostas_Bakoyannis"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Κώστας Μπακογιάννης","type":"οικογένεια","detail":"Ο Κώστας Μπακογιάννης είναι ανιψιός του πρωθυπουργού (γιος της αδελφής του Ντόρας Μπακογιάννη).","since":"","tier":"L3","sources":["https://en.wikipedia.org/wiki/Dora_Bakoyannis","https://www.wikipedia.org/wiki/Kostas_Bakoyannis"]},
-{"a":"Κώστας Μπακογιάννης","b":"Δήμος Αθηναίων","type":"ιεραρχία","detail":"Ο Μπακογιάννης διετέλεσε δήμαρχος Αθηναίων από 1.9.2019 έως 31.12.2023.","since":"2019-09","tier":"L3","sources":["https://www.wikipedia.org/wiki/Kostas_Bakoyannis"]},
-{"a":"Στέλιος Πέτσας","b":"Δήμος Αθηναίων","type":"χρηματοδότηση","detail":"Ο Πετσάς, ως Αναπληρωτής Υπουργός Εσωτερικών, υπέγραψε στη Διαύγεια την απόφαση ένταξης του προγράμματος διαλογής βιοαποβλήτων/γωνιών ανακύκλωσης του Δήμου Αθηναίων στο «Αντώνης Τρίτσης» (12.1.2022).","since":"2022-01","tier":"T1","sources":["https://diavgeia.gov.gr/doc/6ΒΥΞ46ΜΤΛ6-5ΡΥ"]},
-{"a":"Μάκης Βορίδης","b":"Στέλιος Πέτσας","type":"ιεραρχία","detail":"Ο Βορίδης ήταν Υπουργός Εσωτερικών (5.1.2021–23.4.2023) και ο Πετσάς Αναπληρωτής Υπουργός Εσωτερικών που υπέγραφε τις τροποποιήσεις της πρόσκλησης ΑΤ04 και τις εντάξεις (η θητεία Βορίδη από Wikipedia)· δεν αναφέρεται υπογραφή Βορίδη.","since":"2021-01","tier":"T1","sources":["https://diavgeia.gov.gr/doc/Ψ85Ζ46ΜΤΛ6-ΖΗ7","https://diavgeia.gov.gr/doc/ΨΘΓΖ46ΜΤΛ6-ΔΙΧ"]},
-{"a":"Τάκης Θεοδωρικάκος","b":"Στέλιος Πέτσας","type":"πολιτική","detail":"Η αρχική πρόσκληση ΑΤ04 εκδόθηκε επί Θεοδωρικάκου (Υπουργού Εσωτερικών έως 5.1.2021, δική του παραδοχή)· οι τέσσερις τροποποιήσεις υπογράφηκαν από τον Πετσά.","since":"2021","tier":"T1","sources":["https://diavgeia.gov.gr/doc/ΨΘΓΖ46ΜΤΛ6-ΔΙΧ","https://radar.gr/article/stelios-petsas-den-echo-kamia-ebloki-me-ta-spitakia-anakyklosis-ta-erotimata-omos-menoun"]},
-{"a":"Άδωνις Γεωργιάδης","b":"Γεώργιος Ζερβός","type":"ιεραρχία","detail":"Ο Ζερβός ήταν Ειδικός Γραμματέας ΕΣΠΑ (ΕΤΠΑ/Ταμείο Συνοχής) στο Υπουργείο Ανάπτυξης και Επενδύσεων από 7/2019· την περίοδο των εντάξεων του 2022 υπουργός ήταν ο Γεωργιάδης (κατά SKAI)· ο Ζερβός υπέγραψε τις αποφάσεις ένταξης ΥΜΕΠΕΡΑΑ 30–31.5.2022.","since":"2019-07","tier":"T1","sources":["https://diavgeia.gov.gr/doc/63ΜΤ46ΜΤΛΡ-Υ5Ω","https://www.powergame.gr/apopsis/111229/pros-mia-dynamiki-ekkinisi-ton-programmaton-tou-neou-espa/","https://www.skai.gr/news/greece/apokalypsi-skai-i-epistoli-tis-komision-apo-to-2022-gia-ta-amartola-spitakia-anakyklosis"]},
-{"a":"Άδωνις Γεωργιάδης","b":"Grant Thornton","type":"σύμβαση","detail":"Κατά τον SKAI, ο τότε υπουργός ανέθεσε στη Grant Thornton μελέτη κόστους-οφέλους 29.000 € (κάτω από το όριο απευθείας ανάθεσης), ολοκληρωμένη την άνοιξη 2023· το γραφείο του λέει ότι επελέγη εταιρεία παγκόσμιου κύρους.","since":"2023-04","tier":"L3","sources":["https://www.skai.gr/news/greece/spitakia-anakyklosis-ta-erotimata-tis-komision-kai-oi-epifylakseis-tis-es"]},
-{"a":"Μάκης Βορίδης","b":"Άδωνις Γεωργιάδης","type":"πολιτική","detail":"Και οι δύο προέρχονται από τον ΛΑΟΣ και προσχώρησαν στη Νέα Δημοκρατία το 2012 (κατά αναφορά της Wikipedia σε δημοσίευμα του Βήματος).","since":"2012","tier":"L3","sources":["https://en.wikipedia.com/wiki/Makis_Voridis"]},
-{"a":"Μάκης Βορίδης","b":"Γρηγόρης Βάρρας","type":"διορισμός","detail":"Με απόφαση του Υπουργού Αγροτικής Ανάπτυξης Βορίδη (30.10.2019) ο Βάρρας τοποθετήθηκε πρόεδρος του ΟΠΕΚΕΠΕ· αποχώρησε τον 11/2020 μετά από σύγκρουση με τον Βορίδη (διαφωνούν για τα αίτια).","since":"2019-10","tier":"L3","sources":["https://www.parapolitika.gr/politiki/article/1021554/apokleistiko-poioi-analamvanoun-tin-proedria-tou-opekepe-kai-tou-elga/","https://insidestory.gr/article/ti-ixere-o-kyriakos-mitsotakis-gia-ton-opekepe","https://www.tanea.gr/2025/10/07/politics/eksetastiki-gia-opekepe-katathesi-gr-varra-kamia-prostrivi-me-ton-k-voridi/"]},
-{"a":"Μάκης Βορίδης","b":"Δημήτρης Μελάς","type":"διορισμός","detail":"Με την ίδια απόφαση του Υπουργού Βορίδη (30.10.2019) ο Μελάς, συντονιστής του προγράμματος της ΝΔ για τον αγροδιατροφικό τομέα, τοποθετήθηκε αντιπρόεδρος του ΟΠΕΚΕΠΕ· αργότερα διετέλεσε πρόεδρος (6.4.2021–21.7.2022).","since":"2019-10","tier":"L3","sources":["https://www.parapolitika.gr/politiki/article/1021554/apokleistiko-poioi-analamvanoun-tin-proedria-tou-opekepe-kai-tou-elga/","https://insidestory.gr/article/ti-ixere-o-kyriakos-mitsotakis-gia-ton-opekepe"]},
-{"a":"Γρηγόρης Βάρρας","b":"Κυριάκος Μητσοτάκης","type":"πολιτική","detail":"Ο Βάρρας περιγράφεται ως πρώην συνεργάτης του Μαξίμου πριν αναλάβει την προεδρία του ΟΠΕΚΕΠΕ.","since":"2019","tier":"L3","sources":["https://insidestory.gr/article/ti-ixere-o-kyriakos-mitsotakis-gia-ton-opekepe"]},
-{"a":"Σπήλιος Λιβανός","b":"Δημήτρης Μελάς","type":"ιεραρχία","detail":"Ο Μελάς ανέλαβε πρόεδρος του ΟΠΕΚΕΠΕ στις 6.4.2021, όταν Υπουργός Αγροτικής Ανάπτυξης ήταν ο Λιβανός (5.1.2021–7.2.2022)· η πηγή δεν δείχνει ποιος υπέγραψε την απόφαση.","since":"2021-04","tier":"L3","sources":["https://www.cnn.gr/politiki/story/300568/neos-ypoyrgos-agrotikis-anaptyxis-o-giorgos-georgantas","https://insidestory.gr/article/ti-ixere-o-kyriakos-mitsotakis-gia-ton-opekepe"]},
-{"a":"Κώστας Σκρέκας","b":"Δημήτρης Μελάς","type":"πολιτική","detail":"Συγκατηγορούμενοι στην υπόθεση ΟΠΕΚΕΠΕ: η EPPO παρέπεμψε (16.7.2026) τον Σκρέκα για ηθική αυτουργία σε απιστία και τον Μελά, πρώην πρόεδρο, με πράξεις του 2021· και οι δύο αρνούνται ή αμφισβητούν τις κατηγορίες.","since":"2026-07","tier":"L1","sources":["https://www.eppo.europa.eu/media/news/greece-eppo-indicts-22-ongoing-probe-large-scale-agricultural-subsidy-fraud-2026-07-16_en","https://www.keeptalkinggreece.com/2026/07/16/opekepe-scandal-charges-suspects-four-new-democracy-mps/"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Μάκης Βορίδης","type":"ιεραρχία","detail":"Ο Βορίδης παραιτήθηκε από υπουργός Μετανάστευσης στις 27.6.2025 και ο πρωθυπουργός έκανε δεκτή την παραίτηση, στο πλαίσιο της υπόθεσης ΟΠΕΚΕΠΕ.","since":"2025-06","tier":"L3","sources":["https://www.tovima.gr/2025/06/27/politics/opekepe-paraitithikan-voridis-xatzivasileiou-stamenitis-mpoukoros-stratakos/"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Λευτέρης Αυγενάκης","type":"πολιτική","detail":"Ο πρωθυπουργός διέγραψε τον Αυγενάκη από την ΚΟ της ΝΔ στις 3.7.2024 και τον παρέπεμψε στην Επιτροπή Δεοντολογίας.","since":"2024-07","tier":"L3","sources":["https://www.cnn.gr/ellada/story/427382/o-mitsotakis-diagrafei-ton-avgenaki-parapemptetai-stin-epitropi-deontologias-tis-n-d","https://www.iefimerida.gr/politiki/diegrafi-aygenakis-ko-nd"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Σπήλιος Λιβανός","type":"ιεραρχία","detail":"Ο Λιβανός ήταν Υπουργός Αγροτικής Ανάπτυξης έως το 2022, οπότε αντικαταστάθηκε από τον Γ. Γεωργαντά.","since":"2021-01","tier":"L3","sources":["https://www.cnn.gr/politiki/story/300568/neos-ypoyrgos-agrotikis-anaptyxis-o-giorgos-georgantas"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Κώστας Αχ. Καραμανλής","type":"διορισμός","detail":"Ο Καραμανλής διορίστηκε Υπουργός Υποδομών και Μεταφορών τον Ιούλιο 2019 και παραιτήθηκε την 1.3.2023, μετά το δυστύχημα των Τεμπών.","since":"2019-07","tier":"L3","sources":["https://en.wikipedia.com/wiki/Kostas_Karamanlis_(politician,_born_1974)","https://www.skai.gr/news/politics/paraitithike-o-kostas-ax-karamanlis"]},
-{"a":"Κώστας Αχ. Καραμανλής","b":"Κώστας Καραμανλής (πρώην πρωθυπουργός, γεν. 1956)","type":"οικογένεια","detail":"Ο Κώστας Αχ. Καραμανλής (βουλευτής Σερρών) είναι ξάδελφος του πρώην πρωθυπουργού, γιος του Αχιλλέα Καραμανλή και ανιψιός του Κωνσταντίνου Καραμανλή (κατά Wikipedia).","since":"","tier":"L3","sources":["https://en.wikipedia.com/wiki/Kostas_Karamanlis_(politician,_born_1974)"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Χρήστος Τριαντόπουλος","type":"διορισμός","detail":"Ο Τριαντόπουλος υπηρετούσε ως υφυπουργός παρά τω Πρωθυπουργώ (αρμοδιότητα κρατική αρωγή/αποκατάσταση) και παραιτήθηκε στις 6.2.2025, ενόψει της προανακριτικής για το «μπάζωμα».","since":"2023","tier":"L3","sources":["https://www.tanea.gr/2025/02/06/politics/pros-paraitisi-o-xristos-triantopoulos/","https://www.parapolitika.gr/politiki/article/1356808/triadopoulos-apo-vouli-den-edosa-edoli-gia-bazoma-sto-simeio-tou-tragikou-dustuhimatos-sta-tebi/"]},
-{"a":"Χρήστος Τριαντόπουλος","b":"Κώστας Αγοραστός","type":"πολιτική","detail":"Το βούλευμα (29.9.2026) παραπέμπει τον Τριαντόπουλο και, ως συνεργούς, τον Αγοραστό και τρεις άλλους στο Ειδικό Δικαστήριο για το «μπάζωμα»· ο Αγοραστός δήλωσε ότι ακολούθησε εντολές του Τριαντόπουλου, ο οποίος το αρνείται· δίκη 20.1.2027.","since":"2023-03","tier":"T2","sources":["https://www.efsyn.gr/ellada/1476923/tempi-sto-eidiko-dikastirio-parapempetai-o-triantopoylos-gia-to-mpazoma/","https://thetoc.gr/politiki/630023/tempi-sto-eidiko-dikastirio-stis-20-ianouariou-2027-triantopoulos-kai-agorastos","https://www.parapolitika.gr/politiki/article/1356808/triadopoulos-apo-vouli-den-edosa-edoli-gia-bazoma-sto-simeio-tou-tragikou-dustuhimatos-sta-tebi/"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Κώστας Αγοραστός","type":"πολιτική","detail":"Ο πρωθυπουργός στήριξε δημόσια στη Λάρισα τον Αγοραστό, υποψήφιο της ΝΔ για την Περιφέρεια Θεσσαλίας, στον δεύτερο γύρο των εκλογών 2023.","since":"2023-10","tier":"L3","sources":["https://www.parapolitika.gr/politiki/article/1310753/autodioikitikes-ekloges-2023-o-kuriakos-mitsotakis-stirixe-ton-kosta-agorasto-sti-larisa/"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Παύλος Μαρινάκης","type":"διορισμός","detail":"Ο πρωθυπουργός όρισε τον Μαρινάκη κυβερνητικό εκπρόσωπο· στον ανασχηματισμό του Ιουνίου 2024 αναβαθμίστηκε σε υφυπουργό παρά τω Πρωθυπουργώ.","since":"2023","tier":"L3","sources":["https://www.iefimerida.gr/politiki/paylos-marinakis-anabathmisi","https://neoskosmos.com/el/2024/06/14/news/greece/i-nea-synthesi-tis-kyvernisis-tis-elladas-meta-ton-anaschimatismo/"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Βαγγέλης Λιάκος","type":"ιεραρχία","detail":"Με απόφαση του πρωθυπουργού αφαιρέθηκε από τον υφυπουργό Εσωτερικών Λιάκο η αρμοδιότητα Τοπικής Αυτοδιοίκησης (ΦΕΚ 26.11.2026)· ο Λιάκος παραιτήθηκε στις 28.11.2026 μετά από συνάντηση με τον πρωθυπουργό.","since":"2026-11","tier":"L3","sources":["https://www.alfavita.gr/politiki/569408_ektos-ota-o-baggelis-liakos-me-apofasi-mitsotaki","https://www.skai.gr/news/politics/paraitithike-o-vaggelis-liakos"]},
-{"a":"Λίνα Μενδώνη","b":"Δημήτρης Λιγνάδης","type":"διορισμός","detail":"Η Μενδώνη δήλωσε (1.3.2021) ότι ο διορισμός του Λιγνάδη ως καλλιτεχνικού διευθυντή του Εθνικού Θεάτρου ήταν δική της επιλογή με καλλιτεχνικά κριτήρια.","since":"2019","tier":"L2","sources":["https://www.cnn.gr/politiki/story/256392/mendoni-gia-lignadi-diki-moy-epilogi-o-diorismos-toy-sto-ethniko-theatro"]},
-{"a":"Κυριάκος Μητσοτάκης","b":"Κωνσταντίνος Ζούλας","type":"διορισμός","detail":"Κατά τα δημοσιεύματα, ο πρωθυπουργός επέλεξε τον Ζούλα (τότε επικεφαλής του γραφείου Τύπου του Μαξίμου) για πρόεδρο του ΔΣ της ΕΡΤ· η Επιτροπή Θεσμών της Βουλής ενέκρινε τον διορισμό.","since":"2019","tier":"L3","sources":["https://www.protothema.gr/greece/article/915923/o-zoulas-stin-ert-o-tsiodras-sto-maximou/","https://www.cnn.gr/politiki/story/190797/h-voyli-egkrinei-ton-diorismo-zoyla-kai-gampritsoy-stin-ert"]},
-{"a":"Κωνσταντίνος Ζούλας","b":"The Droners","type":"σύμβαση","detail":"Η ΕΡΤ ανέθεσε στην εταιρεία την εκπομπή «Χρώμα Ελλάδας» (2023)· ο Ζούλας ψήφισε υπέρ των αναθέσεων και κατά το δημοσίευμα είναι φίλος του ιδρυτή της.","since":"2023-02","tier":"L3","sources":["https://theprodigalreporter.substack.com/p/ert-zoulas-droners-anatheseis"]},
-{"a":"Βαγγέλης Λιόλιος","b":"Γιώργος Μαυραγάνης","type":"επιχειρηματική","detail":"Ο Μαυραγάνης περιγράφεται ως στενός συνεργάτης του Λιόλιου· προφυλακίστηκαν από κοινού στις 25.10.2026 (Basketgate) και αρνούνται τις κατηγορίες.","since":"2026-10","tier":"T2","sources":["https://www.cnn.gr/sports/story/558660/basketgate-sti-fylaki-odigoyntai-liolios-kai-mavraganis-gia-to-skandalo-ton-stimenon-agonon","https://www.protothema.gr/greece/article/1900482/profulakisteoi-liolios-kai-mauraganis-gia-to-skandalo-me-ta-stimena-sto-elliniko-basket-deite-ti-lene-oi-dikigoroi/"]},
-{"a":"Βαγγέλης Λιόλιος","b":"Ηλίας Κορομηλάς","type":"πολιτική","detail":"Συγκατηγορούμενοι στο Basketgate· χωριστή δίκη τους για καταγγελίες εκβιασμών/απειλών αναβλήθηκε για 4.2.2027.","since":"2026-10","tier":"T2","sources":["https://topontiki.gr/2026/12/11/basketgate-anavlithike-gia-ton-fevrouario-i-diki-lioliou-ke-koromila","https://greekcitytimes.com/2026/10/27/former-referee-ilias-koromilas-jailed-as-two-others-face-house-arrest/"]},
-{"a":"Βαγγέλης Λιόλιος","b":"ΕΟΚ","type":"ιεραρχία","detail":"Ο Λιόλιος διετέλεσε πρόεδρος της ΕΟΚ από 9/2021 έως την παραίτησή του στις 25.10.2026.","since":"2021-09","tier":"L3","sources":["https://el.wikipedia.org/wiki/%CE%92%CE%B1%CE%B3%CE%B3%CE%AD%CE%BB%CE%B7%CF%82_%CE%9B%CE%B9%CF%8C%CE%BB%CE%B9%CE%BF%CF%82","https://www.cnn.gr/sports/story/558660/basketgate-sti-fylaki-odigoyntai-liolios-kai-mavraganis-gia-to-skandalo-ton-stimenon-agonon"]}
-],
-"aliases": [
-{"canonical":"Κυριάκος Μητσοτάκης","also":["Kyriakos Mitsotakis"]},
-{"canonical":"Μάκης Βορίδης","also":["Makis (Mavroudis) Voridis"]},
-{"canonical":"Λευτέρης Αυγενάκης","also":["Lefteris (Eleftherios) Avgenakis"]},
-{"canonical":"Κώστας Σκρέκας","also":["Costas (Konstantinos) Skrekas"]},
-{"canonical":"Χρήστος Τριαντόπουλος","also":["Christos Triantopoulos"]},
-{"canonical":"Άδωνις Γεωργιάδης","also":["Adonis (Spyridon-Adonis) Georgiadis"]},
-{"canonical":"Γρηγόρης Δημητριάδης","also":["Grigoris Dimitriadis"]},
-{"canonical":"Κώστας Μπακογιάννης","also":["Kostas Bakoyannis"]},
-{"canonical":"Τάκης Θεοδωρικάκος","also":["Takis (Panagiotis) Theodorikakos"]},
-{"canonical":"Στέλιος Πέτσας","also":["Στυλιανός Πετσάς"]},
-{"canonical":"Κώστας Αχ. Καραμανλής","also":["Κώστας Καραμανλής","Kostas A. (Achilleas) Karamanlis"]},
-{"canonical":"Tal Dilian (Ταλ Ντίλιαν)","also":["Tal Dilian","Ταλ Ντίλιαν"]}
-],
-"alias_notes": [
-"Κώστας Καραμανλής (opekepe.json, βουλευτής ΝΔ, 11 της δικογραφίας EPPO, άρση ασυλίας 22.4.2026) = Κώστας Αχ. Καραμανλής, βουλευτής Σερρών (tanea.gr 22/4/2026 «Κώστας Αχ. Καραμανλής: Κρίνομαι γιατί φέρω ένα συγκεκριμένο επώνυμο», https://www.tanea.gr/2026/04/22/politics/kostas-ax-karamanlis-krinomai-giati-fero-ena-sygkekrimeno-eponymo/). Ο πρώην πρωθυπουργός Κώστας Καραμανλής (γεν. 1956) δεν εμφανίζεται στα αρχεία και είναι ξάδελφός του· δεν είναι alias.",
-"Μένιος (Αριστόδημος) Κορομηλάς (sweep_other.json: υπόθεση διαρροής email αποδήμων ΝΔ, ΣτΕ 657/2025 και καταδίκη 22.6.2026) και Ηλίας Κορομηλάς (taxfraud_basketgate.json: πρώην επικεφαλής ΚΕΔ, Basketgate) είναι διαφορετικά πρόσωπα: διαφορετικό όνομα, υπόθεση και ιδιότητα· ΜΗΝ συγχωνευθούν.",
-"Στέλιος Πέτσας / Στυλιανός Πετσάς: ίδιο πρόσωπο (Αναπληρωτής Υπουργός Εσωτερικών από 5.1.2021· στη λίστα Πέτσα είναι υφυπουργός παρά τω Πρωθυπουργώ/κυβερνητικός εκπρόσωπος)· η Διαύγεια (uid 100064185) αναφέρει «Στυλιανός Πετσάς»."
-],
-"entities": [
-{"name":"ΕΥΠ","kind":"φορέας","note":"Εθνική Υπηρεσία Πληροφοριών· υπάγεται στον Πρωθυπουργό από το π.δ. 81/2019."},
-{"name":"Intellexa","kind":"εταιρεία","note":"Όμιλος του Predator· ιδρυτής ο Tal Dilian. Κυρώσεις ΗΠΑ το 2024."},
-{"name":"Krikel","kind":"εταιρεία","note":"Ελληνική εταιρεία προμηθειών προς το Δημόσιο· συνδέεται με τον Λαβράνο (κατά PEGA/δημοσιεύματα)· αρνείται σχέση με Intellexa."},
-{"name":"Mexal91","kind":"εταιρεία","note":"Κατά το πόρισμα PEGA, μέσω αυτής ο Λαβράνος κατέχει φερόμενα 50% της Krikel."},
-{"name":"Υπουργείο Προστασίας του Πολίτη","kind":"φορέας","note":"Φορέας συμβάσεων με Krikel (κατά δημοσιεύματα)."},
-{"name":"Canalis","kind":"εταιρεία","note":"Εταιρεία που ο Δημητριάδης πούλησε/αγόρασε κατά το ρεπορτάζ Reporters United/ΕφΣυν (2022)· δεν έχει ελεγχθεί η κατεύθυνση της συναλλαγής σε πρωτογενή πηγή."},
-{"name":"ΟΠΕΚΕΠΕ","kind":"φορέας","note":"Οργανισμός Πληρωμών· πρόεδροι: Βάρρας 11/2019–11/2020, Μελάς 4/2021–7/2022· καταργείται το 2025–26 και ενσωματώνεται στην ΑΑΔΕ."},
-{"name":"ΑΑΔΕ","kind":"φορέας","note":"Ανεξάρτητη Αρχή Δημοσίων Εσόδων· διοικητής Γ. Πιτσιλής (σε θέση ήδη από το 2017 κατά δελτίο ΑΑΔΕ· δεν τεκμηριώθηκε σχέση διορισμού με την παρούσα κυβέρνηση)."},
-{"name":"Δήμος Αθηναίων","kind":"φορέας","note":"Δικαιούχος ένταξης στο «Αντώνης Τρίτσης»· δήμαρχος 2019–2023 ο Κ. Μπακογιάννης."},
-{"name":"Grant Thornton","kind":"εταιρεία","note":"Ανέλαβε μελέτη κόστους-οφέλους 29.000 € για το Υπουργείο Ανάπτυξης (2023, κατά SKAI)."},
-{"name":"ΕΡΤ","kind":"ΜΜΕ","note":"Δημόσιος ραδιοτηλεοπτικός φορέας· πρόεδρος ΔΣ ο Κ. Ζούλας από το 2019."},
-{"name":"The Droners","kind":"εταιρεία","note":"Παραγωγός της εκπομπής «Χρώμα Ελλάδας» για την ΕΡΤ (αναθέσεις 2023)."},
-{"name":"ΕΟΚ","kind":"φορέας","note":"Ελληνική Ομοσπονδία Καλαθοσφαίρισης· πρόεδρος ο Λιόλιος 2021–25.10.2026."},
-{"name":"Εθνικό Θέατρο","kind":"φορέας","note":"Καλλιτεχνικός διευθυντής ο Λιγνάδης (διορισμός από Υπουργείο Πολιτισμού)."},
-{"name":"Hellenic Train / ΟΣΕ","kind":"εταιρεία","note":"Αντικείμενο εποπτείας του Υπουργείου Υποδομών και Μεταφορών· σύμβαση 717 (Τέμπη)."}
-],
-"not_found": [
-"Δεν βρέθηκε πηγή για τον διορισμό του Γ. Πιτσιλή (ΑΑΔΕ είναι ανεξάρτητη αρχή· σε θέση ήδη από 2017).",
-"Δεν επαληθεύτηκε ποιος υπουργός υπέγραψε τον διορισμό των Μελά (2021) και Σημανδράκου (2022) στον ΟΠΕΚΕΠΕ.",
-"Δεν βρέθηκε πηγή για συνεργασία Θεοδωρικάκου–Σωτηρόπουλου (αναφέρεται μόνο στα αρχεία έρευνας χωρίς URL) ούτε για σχέση Τριαντόπουλου–Αγοραστού πριν το 2023.",
-"Mexal91: το 50% του Λαβράνου προέρχεται μόνο από το πόρισμα PEGA (φερόμενο)· δεν βρέθηκε πρωτογενές έγγραφο μητρώου."
-]
+ "relations": [
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Γρηγόρης Δημητριάδης",
+   "type": "οικογένεια",
+   "detail": "Ο Δημητριάδης είναι ανιψιός του πρωθυπουργού (γιος της αδελφής του, Κατερίνας Μητσοτάκη, κατά το δημοσίευμα).",
+   "since": "2019",
+   "tier": "L3",
+   "sources": [
+    "https://www.tanea.gr/2019/07/09/politics/government/o-40aris-anipsios-tou-kyriakou-pou-einai-ta-matia-tou-kai-ta-aytia-tou/",
+    "https://www.protothema.gr/politics/article/903760/nea-dimokratia-poios-einai-o-grigoris-dimitriadis/"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Γρηγόρης Δημητριάδης",
+   "type": "ιεραρχία",
+   "detail": "Ο Δημητριάδης υπηρέτησε ως Γενικός Γραμματέας του Πρωθυπουργού (πολιτικός προϊστάμενος της ΕΥΠ βάσει του ν. 4622/2019) έως την παραίτησή του στις 5.8.2022.",
+   "since": "2019-07",
+   "tier": "L3",
+   "sources": [
+    "https://www.in.gr/2022/08/05/politics/paraitithike-o-genikos-grammateas-tou-prothypourgou-grigoris-dimitriadis/",
+    "https://www.reporter.gr/eidhseis/694648-ypoklopes-osa-eginan-sto-efeteio-oi-apokalypseis-dilian-kai-oi-neoi-martyres-dimitriadis-kontoleon"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "ΕΥΠ",
+   "type": "ιεραρχία",
+   "detail": "Με το άρθρο 5 §3 του π.δ. 81/2019 η ΕΥΠ μεταφέρθηκε ως σύνολο αρμοδιοτήτων, θέσεων και προσωπικού στον Πρωθυπουργό· η ρύθμιση παγιώθηκε με τον ν. 4622/2019.",
+   "since": "2019-07",
+   "tier": "T1",
+   "sources": [
+    "https://www.taxheaven.gr/law/Π.Δ.81/2019/arthro/5",
+    "https://dsanet.gr/Epikairothta/Nomothesia/n%204622_2019.htm"
+   ]
+  },
+  {
+   "a": "Παναγιώτης Κοντολέων",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "διορισμός",
+   "detail": "Ο Κοντολέων ανακοινώθηκε ως νέος Διοικητής της ΕΥΠ στις αρχές Αυγούστου 2019, μετά από συνάντηση του πρωθυπουργού με τον απερχόμενο διοικητή· ο ίδιος κατέθεσε ότι ενημέρωνε τον πρωθυπουργό για τα σοβαρά ζητήματα.",
+   "since": "2019-08",
+   "tier": "L3",
+   "sources": [
+    "https://www.in.gr/2019/08/01/politics/kyvernisi/o-panagiotis-kontoleon-neos-dioikitis-tis-eyp/",
+    "https://www.iefimerida.gr/politiki/neos-dioikitis-tis-eyp-o-panagiotis-kontoleon",
+    "https://www.powergame.gr/politiki/304307/vouli-ypoklopes-ti-katethese-stin-exetastiki-o-panagiotis-kontoleon/"
+   ]
+  },
+  {
+   "a": "Παναγιώτης Κοντολέων",
+   "b": "ΕΥΠ",
+   "type": "ιεραρχία",
+   "detail": "Ο Κοντολέων διετέλεσε Διοικητής της ΕΥΠ από το 2019 έως την παραίτησή του στις 5.8.2022, λιγότερο από μία ώρα μετά την παραίτηση του Δημητριάδη.",
+   "since": "2019-08",
+   "tier": "L3",
+   "sources": [
+    "https://www.in.gr/2019/08/01/politics/kyvernisi/o-panagiotis-kontoleon-neos-dioikitis-tis-eyp/",
+    "https://www.cnn.gr/politiki/story/326779/kontoleon-den-enimeronotan-o-mitsotakis-gia-tis-parakoloythiseis-entasi-stin-epitropi-thesmon"
+   ]
+  },
+  {
+   "a": "Γρηγόρης Δημητριάδης",
+   "b": "Παναγιώτης Κοντολέων",
+   "type": "ιεραρχία",
+   "detail": "Ο Κοντολέων κατέθεσε ότι με τον Δημητριάδη συζητούσε θέματα ρουτίνας και ότι αποχώρησε όταν ο Δημητριάδης του είπε ότι είχε δημιουργηθεί «μεγάλο πολιτικό πρόβλημα»· παραιτήθηκαν την ίδια ημέρα (5.8.2022).",
+   "since": "2022-08",
+   "tier": "L2",
+   "sources": [
+    "https://www.powergame.gr/politiki/304307/vouli-ypoklopes-ti-katethese-stin-exetastiki-o-panagiotis-kontoleon/",
+    "https://www.cnn.gr/politiki/story/326779/kontoleon-den-enimeronotan-o-mitsotakis-gia-tis-parakoloythiseis-entasi-stin-epitropi-thesmon"
+   ]
+  },
+  {
+   "a": "Γρηγόρης Δημητριάδης",
+   "b": "Παναγιώτης Κοντολέων",
+   "type": "πολιτική",
+   "detail": "Το εφετείο κάλεσε και τους δύο ως μάρτυρες (11.12.2026)· τον Δημητριάδη αυτεπαγγέλτως, λόγω του ρόλου του ως πολιτικού προϊσταμένου της ΕΥΠ.",
+   "since": "2026-12",
+   "tier": "T2",
+   "sources": [
+    "https://www.thelevantfiles.org/2026/12/predator-trial-reopens-greeces-spyware.html",
+    "https://www.reporter.gr/eidhseis/694648-ypoklopes-osa-eginan-sto-efeteio-oi-apokalypseis-dilian-kai-oi-neoi-martyres-dimitriadis-kontoleon"
+   ]
+  },
+  {
+   "a": "Γρηγόρης Δημητριάδης",
+   "b": "Γιάννης Λαβράνος",
+   "type": "οικογένεια",
+   "detail": "Κατά ρεπορτάζ (ΕφΣυν/Reporters United), ο Δημητριάδης βάπτισε το δεύτερο παιδί του Λαβράνου στις 28.5.2022 (σχέση κουμπαριάς)· ο ίδιος έχει πει δημόσια ότι τη γνωρίζει.",
+   "since": "2022-05",
+   "tier": "L3",
+   "sources": [
+    "https://www.tanea.gr/2022/11/12/politics/ypoklopes-o-enagkalismos-dimitriadi-kai-lavranou/",
+    "https://www.tovima.com/politics/10-points-raising-questions-in-greeces-predator-case"
+   ]
+  },
+  {
+   "a": "Γρηγόρης Δημητριάδης",
+   "b": "Γιάννης Λαβράνος",
+   "type": "πολιτική",
+   "detail": "Το δημοσίευμα περιγράφει στενή προσωπική και επαγγελματική σχέση (π.χ. κοινή συνάντηση στο Λονδίνο, Νοέμβριος 2019)· δεν τεκμηριώνει επίσημη επιχειρηματική συνεργασία και οι δύο δεν απάντησαν στις ερωτήσεις.",
+   "since": "2019-11",
+   "tier": "L3",
+   "sources": [
+    "https://www.tanea.gr/2022/11/12/politics/ypoklopes-o-enagkalismos-dimitriadi-kai-lavranou/",
+    "https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/"
+   ]
+  },
+  {
+   "a": "Γιάννης Λαβράνος",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "πολιτική",
+   "detail": "Ο Λαβράνος δηλώνει ότι συνάντησε τον πρωθυπουργό μία φορά, παλαιότερα, με μεσολάβηση του Δημητριάδη (δική του εκδοχή).",
+   "since": "",
+   "tier": "L2",
+   "sources": [
+    "https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/"
+   ]
+  },
+  {
+   "a": "Γρηγόρης Δημητριάδης",
+   "b": "Φέλιξ Μπίτζιος",
+   "type": "επιχειρηματική",
+   "detail": "Κατά ρεπορτάζ, ο Δημητριάδης αγόρασε την εταιρεία Canalis από πρόσωπο που εργαζόταν σε δύο εταιρείες συνδεδεμένες με τον Μπίτζιο· δεν τεκμηριώνεται άμεση επιχειρηματική συνεργασία και ο Δημητριάδης αρνείται ασυμβίβαστο.",
+   "since": "2022",
+   "tier": "L3",
+   "sources": [
+    "https://www.efsyn.gr/politiki/354434_mesotoihia-maximoy-me-predator",
+    "https://theprodigalreporter.substack.com/p/predator-maximou-mesochitia"
+   ]
+  },
+  {
+   "a": "Γιάννης Λαβράνος",
+   "b": "Krikel",
+   "type": "επιχειρηματική",
+   "detail": "Ο Λαβράνος αρνούνταν σχέση με την Krikel και αργότερα παραδέχθηκε ότι συνεργάζεται μαζί της· δεν αναγνωρίζει μετοχική συμμετοχή.",
+   "since": "2022",
+   "tier": "L3",
+   "sources": [
+    "https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/"
+   ]
+  },
+  {
+   "a": "Krikel",
+   "b": "Intellexa",
+   "type": "επιχειρηματική",
+   "detail": "Η Επιτροπή PEGA σημειώνει ότι η Krikel συνδέεται με πρόσωπα του περιβάλλοντος του Πρωθυπουργού και ότι ο Λαβράνος κατέχει φερόμενα το 50% μέσω της Mexal91· η ΕΑΔ δεν βρήκε σύμβαση του Δημοσίου με Krikel/Intellexa για το Predator.",
+   "since": "2023-05",
+   "tier": "L1",
+   "sources": [
+    "https://www.tanea.gr/2023/05/08/world/psifistike-to-porisma-kolafos-tis-pega-gia-tis-ypoklopes/",
+    "https://www.efsyn.gr/?p=1210317"
+   ]
+  },
+  {
+   "a": "Krikel",
+   "b": "Υπουργείο Προστασίας του Πολίτη",
+   "type": "σύμβαση",
+   "detail": "Κατά δημοσιεύματα, η Krikel και ο Λαβράνος είχαν συμβάσεις με το Δημόσιο από το 2014 (επί Κικίλια) που συνεχίστηκαν επί Τόσκα, ενώ για την Αστυνομία αναφέρεται σύμβαση τον Νοέμβριο 2019· η ΕΑΔ μέτρησε έξι απόρρητες συμβάσεις το 2018–2020.",
+   "since": "2014",
+   "tier": "L3",
+   "sources": [
+    "https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/",
+    "https://www.efsyn.gr/?p=1207024"
+   ]
+  },
+  {
+   "a": "Tal Dilian (Ταλ Ντίλιαν)",
+   "b": "Intellexa",
+   "type": "επιχειρηματική",
+   "detail": "Ο Ντίλιαν είναι ιδρυτής του ομίλου Intellexa· καταδικάστηκε πρωτοβάθμια στις 26.2.2026 μαζί με τους Χάμου, Λαβράνο και Μπίτζιο.",
+   "since": "2026-02",
+   "tier": "T2",
+   "sources": [
+    "https://www.aljazeera.com/news/2026/2/26/greek-court-finds-4-guilty-in-major-2022-spyware-scandal",
+    "https://www.icij.org/news/2026/02/greek-court-convicts-intellexa-founder-tal-dilian-three-others-in-wiretapping-scandal/"
+   ]
+  },
+  {
+   "a": "Tal Dilian (Ταλ Ντίλιαν)",
+   "b": "Sara Hamou (Σάρα Χάμου)",
+   "type": "οικογένεια",
+   "detail": "Η Χάμου, διαχειρίστρια της Intellexa, περιγράφεται ως σύζυγος/πρώην σύζυγος του Ντίλιαν· καταδικάστηκαν από κοινού πρωτοβάθμια.",
+   "since": "",
+   "tier": "L3",
+   "sources": [
+    "https://www.icij.org/news/2026/02/greek-court-convicts-intellexa-founder-tal-dilian-three-others-in-wiretapping-scandal/"
+   ]
+  },
+  {
+   "a": "Tal Dilian (Ταλ Ντίλιαν)",
+   "b": "Φέλιξ Μπίτζιος",
+   "type": "επιχειρηματική",
+   "detail": "Ο Μπίτζιος εμφανίζεται ως μέτοχος/διευθυντικό στέλεχος της Intellexa· συγκατηγορούμενος του Ντίλιαν· ΗΠΑ επέβαλαν κυρώσεις και στους δύο (2024).",
+   "since": "2020",
+   "tier": "T2",
+   "sources": [
+    "https://www.aljazeera.com/news/2026/2/26/greek-court-finds-4-guilty-in-major-2022-spyware-scandal",
+    "https://www.icij.org/news/2026/02/greek-court-convicts-intellexa-founder-tal-dilian-three-others-in-wiretapping-scandal/"
+   ]
+  },
+  {
+   "a": "Γιάννης Λαβράνος",
+   "b": "Φέλιξ Μπίτζιος",
+   "type": "επιχειρηματική",
+   "detail": "Κατά δημοσίευμα, email που δημοσίευσε η Krikel δείχνουν άμεση σύνδεση Λαβράνου, Μπίτζιου και Krikel· ο Λαβράνος λέει ότι δεν τα έλαβε.",
+   "since": "",
+   "tier": "L3",
+   "sources": [
+    "https://www.parapolitika.gr/politiki/article/1229149/upoklopesgiannis-lavranos-oi-sheseis-me-maximou-dimitriadi-upourgous-nd-kai-suriza-kai-oi-plastes-tautotites/"
+   ]
+  },
+  {
+   "a": "Tal Dilian (Ταλ Ντίλιαν)",
+   "b": "Παναγιώτης Κοντολέων",
+   "type": "σύμβαση",
+   "detail": "Στο εφετείο (11.12.2026) ο Ντίλιαν ισχυρίστηκε ότι η ΕΥΠ, επί Κοντολέοντα, αγόρασε και χειριζόταν αποκλειστικά το Predator μέσω της Krikel· ο Κοντολέων δεν είχε καταθέσει πρωτοβάθμια και το πόρισμα Ζήση έκρινε ότι δεν γνώριζε (ισχυρισμός, όχι εύρημα).",
+   "since": "2019",
+   "tier": "L2",
+   "sources": [
+    "https://www.thelevantfiles.org/2026/12/predator-trial-reopens-greeces-spyware.html",
+    "https://www.skai.gr/news/greece/ypothesi-ypoklopon-oi-apokalypseis-ntilian-ta-nea-dedomena-kai-oi-epomenes-kiniseis-tis-di"
+   ]
+  },
+  {
+   "a": "Γιάννης Λαβράνος",
+   "b": "Παναγιώτης Κοντολέων",
+   "type": "σύμβαση",
+   "detail": "Ο Λαβράνος, μέσω του δικηγόρου του, δήλωσε ότι ήταν μόνο διαμεσολαβητής μεταξύ Intellexa και Κοντολέοντα (ισχυρισμός).",
+   "since": "2019",
+   "tier": "L2",
+   "sources": [
+    "https://www.thelevantfiles.org/2026/12/predator-trial-reopens-greeces-spyware.html",
+    "https://www.reporter.gr/eidhseis/694648-ypoklopes-osa-eginan-sto-efeteio-oi-apokalypseis-dilian-kai-oi-neoi-martyres-dimitriadis-kontoleon"
+   ]
+  },
+  {
+   "a": "Ντόρα Μπακογιάννη",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "οικογένεια",
+   "detail": "Η Ντόρα Μπακογιάννη είναι αδελφή του πρωθυπουργού (παιδιά του Κωνσταντίνου Μητσοτάκη).",
+   "since": "",
+   "tier": "L3",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dora_Bakoyannis"
+   ]
+  },
+  {
+   "a": "Ντόρα Μπακογιάννη",
+   "b": "Κώστας Μπακογιάννης",
+   "type": "οικογένεια",
+   "detail": "Ο Κώστας Μπακογιάννης είναι γιος της Ντόρας Μπακογιάννη.",
+   "since": "",
+   "tier": "L3",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dora_Bakoyannis",
+    "https://www.wikipedia.org/wiki/Kostas_Bakoyannis"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Κώστας Μπακογιάννης",
+   "type": "οικογένεια",
+   "detail": "Ο Κώστας Μπακογιάννης είναι ανιψιός του πρωθυπουργού (γιος της αδελφής του Ντόρας Μπακογιάννη).",
+   "since": "",
+   "tier": "L3",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dora_Bakoyannis",
+    "https://www.wikipedia.org/wiki/Kostas_Bakoyannis"
+   ]
+  },
+  {
+   "a": "Κώστας Μπακογιάννης",
+   "b": "Δήμος Αθηναίων",
+   "type": "ιεραρχία",
+   "detail": "Ο Μπακογιάννης διετέλεσε δήμαρχος Αθηναίων από 1.9.2019 έως 31.12.2023.",
+   "since": "2019-09",
+   "tier": "L3",
+   "sources": [
+    "https://www.wikipedia.org/wiki/Kostas_Bakoyannis"
+   ]
+  },
+  {
+   "a": "Στέλιος Πέτσας",
+   "b": "Δήμος Αθηναίων",
+   "type": "χρηματοδότηση",
+   "detail": "Ο Πετσάς, ως Αναπληρωτής Υπουργός Εσωτερικών, υπέγραψε στη Διαύγεια την απόφαση ένταξης του προγράμματος διαλογής βιοαποβλήτων/γωνιών ανακύκλωσης του Δήμου Αθηναίων στο «Αντώνης Τρίτσης» (12.1.2022).",
+   "since": "2022-01",
+   "tier": "T1",
+   "sources": [
+    "https://diavgeia.gov.gr/doc/6ΒΥΞ46ΜΤΛ6-5ΡΥ"
+   ]
+  },
+  {
+   "a": "Μάκης Βορίδης",
+   "b": "Στέλιος Πέτσας",
+   "type": "ιεραρχία",
+   "detail": "Ο Βορίδης ήταν Υπουργός Εσωτερικών (5.1.2021–23.4.2023) και ο Πετσάς Αναπληρωτής Υπουργός Εσωτερικών που υπέγραφε τις τροποποιήσεις της πρόσκλησης ΑΤ04 και τις εντάξεις (η θητεία Βορίδη από Wikipedia)· δεν αναφέρεται υπογραφή Βορίδη.",
+   "since": "2021-01",
+   "tier": "T1",
+   "sources": [
+    "https://diavgeia.gov.gr/doc/Ψ85Ζ46ΜΤΛ6-ΖΗ7",
+    "https://diavgeia.gov.gr/doc/ΨΘΓΖ46ΜΤΛ6-ΔΙΧ"
+   ]
+  },
+  {
+   "a": "Τάκης Θεοδωρικάκος",
+   "b": "Στέλιος Πέτσας",
+   "type": "πολιτική",
+   "detail": "Η αρχική πρόσκληση ΑΤ04 εκδόθηκε επί Θεοδωρικάκου (Υπουργού Εσωτερικών έως 5.1.2021, δική του παραδοχή)· οι τέσσερις τροποποιήσεις υπογράφηκαν από τον Πετσά.",
+   "since": "2021",
+   "tier": "T1",
+   "sources": [
+    "https://diavgeia.gov.gr/doc/ΨΘΓΖ46ΜΤΛ6-ΔΙΧ",
+    "https://radar.gr/article/stelios-petsas-den-echo-kamia-ebloki-me-ta-spitakia-anakyklosis-ta-erotimata-omos-menoun"
+   ]
+  },
+  {
+   "a": "Άδωνις Γεωργιάδης",
+   "b": "Γεώργιος Ζερβός",
+   "type": "ιεραρχία",
+   "detail": "Ο Ζερβός ήταν Ειδικός Γραμματέας ΕΣΠΑ (ΕΤΠΑ/Ταμείο Συνοχής) στο Υπουργείο Ανάπτυξης και Επενδύσεων από 7/2019· την περίοδο των εντάξεων του 2022 υπουργός ήταν ο Γεωργιάδης (κατά SKAI)· ο Ζερβός υπέγραψε τις αποφάσεις ένταξης ΥΜΕΠΕΡΑΑ 30–31.5.2022.",
+   "since": "2019-07",
+   "tier": "T1",
+   "sources": [
+    "https://diavgeia.gov.gr/doc/63ΜΤ46ΜΤΛΡ-Υ5Ω",
+    "https://www.powergame.gr/apopsis/111229/pros-mia-dynamiki-ekkinisi-ton-programmaton-tou-neou-espa/",
+    "https://www.skai.gr/news/greece/apokalypsi-skai-i-epistoli-tis-komision-apo-to-2022-gia-ta-amartola-spitakia-anakyklosis"
+   ]
+  },
+  {
+   "a": "Άδωνις Γεωργιάδης",
+   "b": "Grant Thornton",
+   "type": "σύμβαση",
+   "detail": "Κατά τον SKAI, ο τότε υπουργός ανέθεσε στη Grant Thornton μελέτη κόστους-οφέλους 29.000 € (κάτω από το όριο απευθείας ανάθεσης), ολοκληρωμένη την άνοιξη 2023· το γραφείο του λέει ότι επελέγη εταιρεία παγκόσμιου κύρους.",
+   "since": "2023-04",
+   "tier": "L3",
+   "sources": [
+    "https://www.skai.gr/news/greece/spitakia-anakyklosis-ta-erotimata-tis-komision-kai-oi-epifylakseis-tis-es"
+   ]
+  },
+  {
+   "a": "Μάκης Βορίδης",
+   "b": "Άδωνις Γεωργιάδης",
+   "type": "πολιτική",
+   "detail": "Και οι δύο προέρχονται από τον ΛΑΟΣ και προσχώρησαν στη Νέα Δημοκρατία το 2012 (κατά αναφορά της Wikipedia σε δημοσίευμα του Βήματος).",
+   "since": "2012",
+   "tier": "L3",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Makis_Voridis"
+   ]
+  },
+  {
+   "a": "Μάκης Βορίδης",
+   "b": "Γρηγόρης Βάρρας",
+   "type": "διορισμός",
+   "detail": "Με απόφαση του Υπουργού Αγροτικής Ανάπτυξης Βορίδη (30.10.2019) ο Βάρρας τοποθετήθηκε πρόεδρος του ΟΠΕΚΕΠΕ· αποχώρησε τον 11/2020 μετά από σύγκρουση με τον Βορίδη (διαφωνούν για τα αίτια).",
+   "since": "2019-10",
+   "tier": "L3",
+   "sources": [
+    "https://www.parapolitika.gr/politiki/article/1021554/apokleistiko-poioi-analamvanoun-tin-proedria-tou-opekepe-kai-tou-elga/",
+    "https://insidestory.gr/article/ti-ixere-o-kyriakos-mitsotakis-gia-ton-opekepe",
+    "https://www.tanea.gr/2025/10/07/politics/eksetastiki-gia-opekepe-katathesi-gr-varra-kamia-prostrivi-me-ton-k-voridi/"
+   ]
+  },
+  {
+   "a": "Μάκης Βορίδης",
+   "b": "Δημήτρης Μελάς",
+   "type": "διορισμός",
+   "detail": "Με την ίδια απόφαση του Υπουργού Βορίδη (30.10.2019) ο Μελάς, συντονιστής του προγράμματος της ΝΔ για τον αγροδιατροφικό τομέα, τοποθετήθηκε αντιπρόεδρος του ΟΠΕΚΕΠΕ· αργότερα διετέλεσε πρόεδρος (6.4.2021–21.7.2022).",
+   "since": "2019-10",
+   "tier": "L3",
+   "sources": [
+    "https://www.parapolitika.gr/politiki/article/1021554/apokleistiko-poioi-analamvanoun-tin-proedria-tou-opekepe-kai-tou-elga/",
+    "https://insidestory.gr/article/ti-ixere-o-kyriakos-mitsotakis-gia-ton-opekepe"
+   ]
+  },
+  {
+   "a": "Γρηγόρης Βάρρας",
+   "b": "Κυριάκος Μητσοτάκης",
+   "type": "πολιτική",
+   "detail": "Ο Βάρρας περιγράφεται ως πρώην συνεργάτης του Μαξίμου πριν αναλάβει την προεδρία του ΟΠΕΚΕΠΕ.",
+   "since": "2019",
+   "tier": "L3",
+   "sources": [
+    "https://insidestory.gr/article/ti-ixere-o-kyriakos-mitsotakis-gia-ton-opekepe"
+   ]
+  },
+  {
+   "a": "Σπήλιος Λιβανός",
+   "b": "Δημήτρης Μελάς",
+   "type": "ιεραρχία",
+   "detail": "Ο Μελάς ανέλαβε πρόεδρος του ΟΠΕΚΕΠΕ στις 6.4.2021, όταν Υπουργός Αγροτικής Ανάπτυξης ήταν ο Λιβανός (5.1.2021–7.2.2022)· η πηγή δεν δείχνει ποιος υπέγραψε την απόφαση.",
+   "since": "2021-04",
+   "tier": "L3",
+   "sources": [
+    "https://www.cnn.gr/politiki/story/300568/neos-ypoyrgos-agrotikis-anaptyxis-o-giorgos-georgantas",
+    "https://insidestory.gr/article/ti-ixere-o-kyriakos-mitsotakis-gia-ton-opekepe"
+   ]
+  },
+  {
+   "a": "Κώστας Σκρέκας",
+   "b": "Δημήτρης Μελάς",
+   "type": "πολιτική",
+   "detail": "Συγκατηγορούμενοι στην υπόθεση ΟΠΕΚΕΠΕ: η EPPO παρέπεμψε (16.7.2026) τον Σκρέκα για ηθική αυτουργία σε απιστία και τον Μελά, πρώην πρόεδρο, με πράξεις του 2021· και οι δύο αρνούνται ή αμφισβητούν τις κατηγορίες.",
+   "since": "2026-07",
+   "tier": "L1",
+   "sources": [
+    "https://www.eppo.europa.eu/media/news/greece-eppo-indicts-22-ongoing-probe-large-scale-agricultural-subsidy-fraud-2026-07-16_en",
+    "https://www.keeptalkinggreece.com/2026/07/16/opekepe-scandal-charges-suspects-four-new-democracy-mps/"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Μάκης Βορίδης",
+   "type": "ιεραρχία",
+   "detail": "Ο Βορίδης παραιτήθηκε από υπουργός Μετανάστευσης στις 27.6.2025 και ο πρωθυπουργός έκανε δεκτή την παραίτηση, στο πλαίσιο της υπόθεσης ΟΠΕΚΕΠΕ.",
+   "since": "2025-06",
+   "tier": "L3",
+   "sources": [
+    "https://www.tovima.gr/2025/06/27/politics/opekepe-paraitithikan-voridis-xatzivasileiou-stamenitis-mpoukoros-stratakos/"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Λευτέρης Αυγενάκης",
+   "type": "πολιτική",
+   "detail": "Ο πρωθυπουργός διέγραψε τον Αυγενάκη από την ΚΟ της ΝΔ στις 3.7.2024 και τον παρέπεμψε στην Επιτροπή Δεοντολογίας.",
+   "since": "2024-07",
+   "tier": "L3",
+   "sources": [
+    "https://www.cnn.gr/ellada/story/427382/o-mitsotakis-diagrafei-ton-avgenaki-parapemptetai-stin-epitropi-deontologias-tis-n-d",
+    "https://www.iefimerida.gr/politiki/diegrafi-aygenakis-ko-nd"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Σπήλιος Λιβανός",
+   "type": "ιεραρχία",
+   "detail": "Ο Λιβανός ήταν Υπουργός Αγροτικής Ανάπτυξης έως το 2022, οπότε αντικαταστάθηκε από τον Γ. Γεωργαντά.",
+   "since": "2021-01",
+   "tier": "L3",
+   "sources": [
+    "https://www.cnn.gr/politiki/story/300568/neos-ypoyrgos-agrotikis-anaptyxis-o-giorgos-georgantas"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Κώστας Αχ. Καραμανλής",
+   "type": "διορισμός",
+   "detail": "Ο Καραμανλής διορίστηκε Υπουργός Υποδομών και Μεταφορών τον Ιούλιο 2019 και παραιτήθηκε την 1.3.2023, μετά το δυστύχημα των Τεμπών.",
+   "since": "2019-07",
+   "tier": "L3",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kostas_Karamanlis_(politician,_born_1974)",
+    "https://www.skai.gr/news/politics/paraitithike-o-kostas-ax-karamanlis"
+   ]
+  },
+  {
+   "a": "Κώστας Αχ. Καραμανλής",
+   "b": "Κώστας Καραμανλής (πρώην πρωθυπουργός, γεν. 1956)",
+   "type": "οικογένεια",
+   "detail": "Ο Κώστας Αχ. Καραμανλής (βουλευτής Σερρών) είναι ξάδελφος του πρώην πρωθυπουργού, γιος του Αχιλλέα Καραμανλή και ανιψιός του Κωνσταντίνου Καραμανλή (κατά Wikipedia).",
+   "since": "",
+   "tier": "L3",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kostas_Karamanlis_(politician,_born_1974)"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Χρήστος Τριαντόπουλος",
+   "type": "διορισμός",
+   "detail": "Ο Τριαντόπουλος υπηρετούσε ως υφυπουργός παρά τω Πρωθυπουργώ (αρμοδιότητα κρατική αρωγή/αποκατάσταση) και παραιτήθηκε στις 6.2.2025, ενόψει της προανακριτικής για το «μπάζωμα».",
+   "since": "2023",
+   "tier": "L3",
+   "sources": [
+    "https://www.tanea.gr/2025/02/06/politics/pros-paraitisi-o-xristos-triantopoulos/",
+    "https://www.parapolitika.gr/politiki/article/1356808/triadopoulos-apo-vouli-den-edosa-edoli-gia-bazoma-sto-simeio-tou-tragikou-dustuhimatos-sta-tebi/"
+   ]
+  },
+  {
+   "a": "Χρήστος Τριαντόπουλος",
+   "b": "Κώστας Αγοραστός",
+   "type": "πολιτική",
+   "detail": "Το βούλευμα (29.9.2026) παραπέμπει τον Τριαντόπουλο και, ως συνεργούς, τον Αγοραστό και τρεις άλλους στο Ειδικό Δικαστήριο για το «μπάζωμα»· ο Αγοραστός δήλωσε ότι ακολούθησε εντολές του Τριαντόπουλου, ο οποίος το αρνείται· δίκη 20.1.2027.",
+   "since": "2023-03",
+   "tier": "T2",
+   "sources": [
+    "https://www.efsyn.gr/ellada/1476923/tempi-sto-eidiko-dikastirio-parapempetai-o-triantopoylos-gia-to-mpazoma/",
+    "https://thetoc.gr/politiki/630023/tempi-sto-eidiko-dikastirio-stis-20-ianouariou-2027-triantopoulos-kai-agorastos",
+    "https://www.parapolitika.gr/politiki/article/1356808/triadopoulos-apo-vouli-den-edosa-edoli-gia-bazoma-sto-simeio-tou-tragikou-dustuhimatos-sta-tebi/"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Κώστας Αγοραστός",
+   "type": "πολιτική",
+   "detail": "Ο πρωθυπουργός στήριξε δημόσια στη Λάρισα τον Αγοραστό, υποψήφιο της ΝΔ για την Περιφέρεια Θεσσαλίας, στον δεύτερο γύρο των εκλογών 2023.",
+   "since": "2023-10",
+   "tier": "L3",
+   "sources": [
+    "https://www.parapolitika.gr/politiki/article/1310753/autodioikitikes-ekloges-2023-o-kuriakos-mitsotakis-stirixe-ton-kosta-agorasto-sti-larisa/"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Παύλος Μαρινάκης",
+   "type": "διορισμός",
+   "detail": "Ο πρωθυπουργός όρισε τον Μαρινάκη κυβερνητικό εκπρόσωπο· στον ανασχηματισμό του Ιουνίου 2024 αναβαθμίστηκε σε υφυπουργό παρά τω Πρωθυπουργώ.",
+   "since": "2023",
+   "tier": "L3",
+   "sources": [
+    "https://www.iefimerida.gr/politiki/paylos-marinakis-anabathmisi",
+    "https://neoskosmos.com/el/2024/06/14/news/greece/i-nea-synthesi-tis-kyvernisis-tis-elladas-meta-ton-anaschimatismo/"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Βαγγέλης Λιάκος",
+   "type": "ιεραρχία",
+   "detail": "Με απόφαση του πρωθυπουργού αφαιρέθηκε από τον υφυπουργό Εσωτερικών Λιάκο η αρμοδιότητα Τοπικής Αυτοδιοίκησης (ΦΕΚ 26.11.2026)· ο Λιάκος παραιτήθηκε στις 28.11.2026 μετά από συνάντηση με τον πρωθυπουργό.",
+   "since": "2026-11",
+   "tier": "L3",
+   "sources": [
+    "https://www.alfavita.gr/politiki/569408_ektos-ota-o-baggelis-liakos-me-apofasi-mitsotaki",
+    "https://www.skai.gr/news/politics/paraitithike-o-vaggelis-liakos"
+   ]
+  },
+  {
+   "a": "Λίνα Μενδώνη",
+   "b": "Δημήτρης Λιγνάδης",
+   "type": "διορισμός",
+   "detail": "Η Μενδώνη δήλωσε (1.3.2021) ότι ο διορισμός του Λιγνάδη ως καλλιτεχνικού διευθυντή του Εθνικού Θεάτρου ήταν δική της επιλογή με καλλιτεχνικά κριτήρια.",
+   "since": "2019",
+   "tier": "L2",
+   "sources": [
+    "https://www.cnn.gr/politiki/story/256392/mendoni-gia-lignadi-diki-moy-epilogi-o-diorismos-toy-sto-ethniko-theatro"
+   ]
+  },
+  {
+   "a": "Κυριάκος Μητσοτάκης",
+   "b": "Κωνσταντίνος Ζούλας",
+   "type": "διορισμός",
+   "detail": "Κατά τα δημοσιεύματα, ο πρωθυπουργός επέλεξε τον Ζούλα (τότε επικεφαλής του γραφείου Τύπου του Μαξίμου) για πρόεδρο του ΔΣ της ΕΡΤ· η Επιτροπή Θεσμών της Βουλής ενέκρινε τον διορισμό.",
+   "since": "2019",
+   "tier": "L3",
+   "sources": [
+    "https://www.protothema.gr/greece/article/915923/o-zoulas-stin-ert-o-tsiodras-sto-maximou/",
+    "https://www.cnn.gr/politiki/story/190797/h-voyli-egkrinei-ton-diorismo-zoyla-kai-gampritsoy-stin-ert"
+   ]
+  },
+  {
+   "a": "Κωνσταντίνος Ζούλας",
+   "b": "The Droners",
+   "type": "σύμβαση",
+   "detail": "Η ΕΡΤ ανέθεσε στην εταιρεία την εκπομπή «Χρώμα Ελλάδας» (2023)· ο Ζούλας ψήφισε υπέρ των αναθέσεων και κατά το δημοσίευμα είναι φίλος του ιδρυτή της.",
+   "since": "2023-02",
+   "tier": "L3",
+   "sources": [
+    "https://theprodigalreporter.substack.com/p/ert-zoulas-droners-anatheseis"
+   ]
+  },
+  {
+   "a": "Βαγγέλης Λιόλιος",
+   "b": "Γιώργος Μαυραγάνης",
+   "type": "επιχειρηματική",
+   "detail": "Ο Μαυραγάνης περιγράφεται ως στενός συνεργάτης του Λιόλιου· προφυλακίστηκαν από κοινού στις 25.10.2026 (Basketgate) και αρνούνται τις κατηγορίες.",
+   "since": "2026-10",
+   "tier": "T2",
+   "sources": [
+    "https://www.cnn.gr/sports/story/558660/basketgate-sti-fylaki-odigoyntai-liolios-kai-mavraganis-gia-to-skandalo-ton-stimenon-agonon",
+    "https://www.protothema.gr/greece/article/1900482/profulakisteoi-liolios-kai-mauraganis-gia-to-skandalo-me-ta-stimena-sto-elliniko-basket-deite-ti-lene-oi-dikigoroi/"
+   ]
+  },
+  {
+   "a": "Βαγγέλης Λιόλιος",
+   "b": "Ηλίας Κορομηλάς",
+   "type": "πολιτική",
+   "detail": "Συγκατηγορούμενοι στο Basketgate· χωριστή δίκη τους για καταγγελίες εκβιασμών/απειλών αναβλήθηκε για 4.2.2027.",
+   "since": "2026-10",
+   "tier": "T2",
+   "sources": [
+    "https://topontiki.gr/2026/12/11/basketgate-anavlithike-gia-ton-fevrouario-i-diki-lioliou-ke-koromila",
+    "https://greekcitytimes.com/2026/10/27/former-referee-ilias-koromilas-jailed-as-two-others-face-house-arrest/"
+   ]
+  },
+  {
+   "a": "Βαγγέλης Λιόλιος",
+   "b": "ΕΟΚ",
+   "type": "ιεραρχία",
+   "detail": "Ο Λιόλιος διετέλεσε πρόεδρος της ΕΟΚ από 9/2021 έως την παραίτησή του στις 25.10.2026.",
+   "since": "2021-09",
+   "tier": "L3",
+   "sources": [
+    "https://el.wikipedia.org/wiki/%CE%92%CE%B1%CE%B3%CE%B3%CE%AD%CE%BB%CE%B7%CF%82_%CE%9B%CE%B9%CF%8C%CE%BB%CE%B9%CE%BF%CF%82",
+    "https://www.cnn.gr/sports/story/558660/basketgate-sti-fylaki-odigoyntai-liolios-kai-mavraganis-gia-to-skandalo-ton-stimenon-agonon"
+   ]
+  }
+ ],
+ "aliases": [
+  {
+   "canonical": "Κυριάκος Μητσοτάκης",
+   "also": [
+    "Kyriakos Mitsotakis"
+   ]
+  },
+  {
+   "canonical": "Μάκης Βορίδης",
+   "also": [
+    "Makis (Mavroudis) Voridis"
+   ]
+  },
+  {
+   "canonical": "Λευτέρης Αυγενάκης",
+   "also": [
+    "Lefteris (Eleftherios) Avgenakis"
+   ]
+  },
+  {
+   "canonical": "Κώστας Σκρέκας",
+   "also": [
+    "Costas (Konstantinos) Skrekas"
+   ]
+  },
+  {
+   "canonical": "Χρήστος Τριαντόπουλος",
+   "also": [
+    "Christos Triantopoulos"
+   ]
+  },
+  {
+   "canonical": "Άδωνις Γεωργιάδης",
+   "also": [
+    "Adonis (Spyridon-Adonis) Georgiadis"
+   ]
+  },
+  {
+   "canonical": "Γρηγόρης Δημητριάδης",
+   "also": [
+    "Grigoris Dimitriadis"
+   ]
+  },
+  {
+   "canonical": "Κώστας Μπακογιάννης",
+   "also": [
+    "Kostas Bakoyannis"
+   ]
+  },
+  {
+   "canonical": "Τάκης Θεοδωρικάκος",
+   "also": [
+    "Takis (Panagiotis) Theodorikakos"
+   ]
+  },
+  {
+   "canonical": "Στέλιος Πέτσας",
+   "also": [
+    "Στυλιανός Πετσάς"
+   ]
+  },
+  {
+   "canonical": "Κώστας Αχ. Καραμανλής",
+   "also": [
+    "Kostas A. (Achilleas) Karamanlis"
+   ]
+  },
+  {
+   "canonical": "Tal Dilian (Ταλ Ντίλιαν)",
+   "also": [
+    "Tal Dilian",
+    "Ταλ Ντίλιαν"
+   ]
+  },
+  {
+   "canonical": "Tal Dilian (Ταλ Ντίλιαν)",
+   "also": [
+    "Ταλ Ντίλιαν"
+   ]
+  },
+  {
+   "canonical": "Sara Hamou (Σάρα Χάμου)",
+   "also": [
+    "Σάρα Αλεξάνδρα Χάμου"
+   ]
+  },
+  {
+   "canonical": "Γιάννης Κεφαλογιάννης",
+   "also": [
+    "Ιωάννης Κεφαλογιάννης"
+   ]
+  },
+  {
+   "canonical": "Φέλιξ Μπίτζιος",
+   "also": [
+    "Φέλιξ Μπιτζιός"
+   ]
+  },
+  {
+   "canonical": "Γιάννης Λαβράνος",
+   "also": [
+    "Ιωάννης Λαβράνος"
+   ]
+  }
+ ],
+ "alias_notes": [
+  "Κώστας Καραμανλής (opekepe.json, βουλευτής ΝΔ, 11 της δικογραφίας EPPO, άρση ασυλίας 22.4.2026) = Κώστας Αχ. Καραμανλής, βουλευτής Σερρών (tanea.gr 22/4/2026 «Κώστας Αχ. Καραμανλής: Κρίνομαι γιατί φέρω ένα συγκεκριμένο επώνυμο», https://www.tanea.gr/2026/04/22/politics/kostas-ax-karamanlis-krinomai-giati-fero-ena-sygkekrimeno-eponymo/). Ο πρώην πρωθυπουργός Κώστας Καραμανλής (γεν. 1956) δεν εμφανίζεται στα αρχεία και είναι ξάδελφός του· δεν είναι alias.",
+  "Μένιος (Αριστόδημος) Κορομηλάς (sweep_other.json: υπόθεση διαρροής email αποδήμων ΝΔ, ΣτΕ 657/2025 και καταδίκη 22.6.2026) και Ηλίας Κορομηλάς (taxfraud_basketgate.json: πρώην επικεφαλής ΚΕΔ, Basketgate) είναι διαφορετικά πρόσωπα: διαφορετικό όνομα, υπόθεση και ιδιότητα· ΜΗΝ συγχωνευθούν.",
+  "Στέλιος Πέτσας / Στυλιανός Πετσάς: ίδιο πρόσωπο (Αναπληρωτής Υπουργός Εσωτερικών από 5.1.2021· στη λίστα Πέτσα είναι υφυπουργός παρά τω Πρωθυπουργώ/κυβερνητικός εκπρόσωπος)· η Διαύγεια (uid 100064185) αναφέρει «Στυλιανός Πετσάς»."
+ ],
+ "entities": [
+  {
+   "name": "ΕΥΠ",
+   "kind": "φορέας",
+   "note": "Εθνική Υπηρεσία Πληροφοριών· υπάγεται στον Πρωθυπουργό από το π.δ. 81/2019."
+  },
+  {
+   "name": "Intellexa",
+   "kind": "εταιρεία",
+   "note": "Όμιλος του Predator· ιδρυτής ο Tal Dilian. Κυρώσεις ΗΠΑ το 2024."
+  },
+  {
+   "name": "Krikel",
+   "kind": "εταιρεία",
+   "note": "Ελληνική εταιρεία προμηθειών προς το Δημόσιο· συνδέεται με τον Λαβράνο (κατά PEGA/δημοσιεύματα)· αρνείται σχέση με Intellexa."
+  },
+  {
+   "name": "Mexal91",
+   "kind": "εταιρεία",
+   "note": "Κατά το πόρισμα PEGA, μέσω αυτής ο Λαβράνος κατέχει φερόμενα 50% της Krikel."
+  },
+  {
+   "name": "Υπουργείο Προστασίας του Πολίτη",
+   "kind": "φορέας",
+   "note": "Φορέας συμβάσεων με Krikel (κατά δημοσιεύματα)."
+  },
+  {
+   "name": "Canalis",
+   "kind": "εταιρεία",
+   "note": "Εταιρεία που ο Δημητριάδης πούλησε/αγόρασε κατά το ρεπορτάζ Reporters United/ΕφΣυν (2022)· δεν έχει ελεγχθεί η κατεύθυνση της συναλλαγής σε πρωτογενή πηγή."
+  },
+  {
+   "name": "ΟΠΕΚΕΠΕ",
+   "kind": "φορέας",
+   "note": "Οργανισμός Πληρωμών· πρόεδροι: Βάρρας 11/2019–11/2020, Μελάς 4/2021–7/2022· καταργείται το 2025–26 και ενσωματώνεται στην ΑΑΔΕ."
+  },
+  {
+   "name": "ΑΑΔΕ",
+   "kind": "φορέας",
+   "note": "Ανεξάρτητη Αρχή Δημοσίων Εσόδων· διοικητής Γ. Πιτσιλής (σε θέση ήδη από το 2017 κατά δελτίο ΑΑΔΕ· δεν τεκμηριώθηκε σχέση διορισμού με την παρούσα κυβέρνηση)."
+  },
+  {
+   "name": "Δήμος Αθηναίων",
+   "kind": "φορέας",
+   "note": "Δικαιούχος ένταξης στο «Αντώνης Τρίτσης»· δήμαρχος 2019–2023 ο Κ. Μπακογιάννης."
+  },
+  {
+   "name": "Grant Thornton",
+   "kind": "εταιρεία",
+   "note": "Ανέλαβε μελέτη κόστους-οφέλους 29.000 € για το Υπουργείο Ανάπτυξης (2023, κατά SKAI)."
+  },
+  {
+   "name": "ΕΡΤ",
+   "kind": "ΜΜΕ",
+   "note": "Δημόσιος ραδιοτηλεοπτικός φορέας· πρόεδρος ΔΣ ο Κ. Ζούλας από το 2019."
+  },
+  {
+   "name": "The Droners",
+   "kind": "εταιρεία",
+   "note": "Παραγωγός της εκπομπής «Χρώμα Ελλάδας» για την ΕΡΤ (αναθέσεις 2023)."
+  },
+  {
+   "name": "ΕΟΚ",
+   "kind": "φορέας",
+   "note": "Ελληνική Ομοσπονδία Καλαθοσφαίρισης· πρόεδρος ο Λιόλιος 2021–25.10.2026."
+  },
+  {
+   "name": "Εθνικό Θέατρο",
+   "kind": "φορέας",
+   "note": "Καλλιτεχνικός διευθυντής ο Λιγνάδης (διορισμός από Υπουργείο Πολιτισμού)."
+  },
+  {
+   "name": "Hellenic Train / ΟΣΕ",
+   "kind": "εταιρεία",
+   "note": "Αντικείμενο εποπτείας του Υπουργείου Υποδομών και Μεταφορών· σύμβαση 717 (Τέμπη)."
+  }
+ ],
+ "not_found": [
+  "Δεν βρέθηκε πηγή για τον διορισμό του Γ. Πιτσιλή (ΑΑΔΕ είναι ανεξάρτητη αρχή· σε θέση ήδη από 2017).",
+  "Δεν επαληθεύτηκε ποιος υπουργός υπέγραψε τον διορισμό των Μελά (2021) και Σημανδράκου (2022) στον ΟΠΕΚΕΠΕ.",
+  "Δεν βρέθηκε πηγή για συνεργασία Θεοδωρικάκου–Σωτηρόπουλου (αναφέρεται μόνο στα αρχεία έρευνας χωρίς URL) ούτε για σχέση Τριαντόπουλου–Αγοραστού πριν το 2023.",
+  "Mexal91: το 50% του Λαβράνου προέρχεται μόνο από το πόρισμα PEGA (φερόμενο)· δεν βρέθηκε πρωτογενές έγγραφο μητρώου."
+ ]
 },
 "stats": {
 "series":[
@@ -16290,4 +17564,4 @@ window.EXTRA = {
 ]
 }
 };
-window.BUILT = '2026-12-13 18:42';
+window.BUILT = '2026-12-13 19:34';
