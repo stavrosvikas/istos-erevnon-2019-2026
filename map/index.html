@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ο ιστός · Υποθέσεις 2019–2026</title>
 <meta name="claude:search" content="Διαδραστικός χάρτης-ιστός με τις υποθέσεις διακυβέρνησης στην Ελλάδα 2019–2026: πρόσωπα, υποθέσεις, σχέσεις και γεγονότα με πηγές και βαθμό απόδειξης. Πατάς μια υπόθεση για να την απομονώσεις, βλέπεις το δικό της χρονολόγιο, κείμενο σε ενότητες και στατιστικά. Σκούρο investigation board σε 3D με κύκλους, ρόμβους και κλωστές."><style>
-:root{--bg:#06080c;--ink:#e8ecf1;--mute:#8d97a6;--panel:#0d121acc;
+:root{--bg:#04060d;--ink:#e8ecf1;--mute:#8d97a6;--panel:#0d121acc;
   --t1:#3ddc97;--t2:#2bb3ff;--l1:#ffb020;--l2:#c792ea;--l3:#9aa4b2;--l4:#ff5d73}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#121a27 0%,#06080c 70%);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -250,32 +250,32 @@ const TIERS = {
 };
 const GROUPS = {
   hub: {n:'Κυβέρνηση (κέντρο)', col:'#ffd166', r:0},
-  gov: {n:'Υπουργοί, υφυπουργοί, βουλευτές ΝΔ, Μαξίμου', col:'#ff7a45', r:280},
-  state:{n:'Διορισμένοι στο κράτος (ΕΥΠ, ΟΠΕΚΕΠΕ, ΑΑΔΕ, ΛΣ…)', col:'#f2a65a', r:470},
-  priv:{n:'Ιδιώτες / επιχειρήσεις', col:'#b08cff', r:1050},
-  just:{n:'Δικαιοσύνη & ελεγκτικές αρχές', col:'#4cc9f0', r:1100},
-  opp: {n:'Αντιπολίτευση', col:'#9aa4b2', r:1100},
-  vict:{n:'Θύματα, δημοσιογράφοι, πολίτες', col:'#ef476f', r:1150},
+  gov: {n:'Υπουργοί, υφυπουργοί, βουλευτές ΝΔ, Μαξίμου', col:'#ff5a36', r:280},
+  state:{n:'Διορισμένοι στο κράτος (ΕΥΠ, ΟΠΕΚΕΠΕ, ΑΑΔΕ, ΛΣ…)', col:'#ffa630', r:470},
+  priv:{n:'Ιδιώτες / επιχειρήσεις', col:'#9d7bff', r:1050},
+  just:{n:'Δικαιοσύνη & ελεγκτικές αρχές', col:'#6fd6ff', r:1100},
+  opp: {n:'Αντιπολίτευση', col:'#7d8796', r:1100},
+  vict:{n:'Θύματα, δημοσιογράφοι, πολίτες', col:'#ff5c8a', r:1150},
   other:{n:'Άλλοι', col:'#6c7686', r:1050},
-  ent: {n:'Εταιρείες, ΜΜΕ & ιδιοκτήτες', col:'#2ec4b6', r:1250},
-  link:{n:'Πρόσωπα μόνο μέσω σχέσεων', col:'#8ecae6', r:1180},
+  ent: {n:'Εταιρείες, ΜΜΕ & ιδιοκτήτες', col:'#2fd3b5', r:1250},
+  link:{n:'Πρόσωπα μόνο μέσω σχέσεων', col:'#7f9cc0', r:1180},
 };
 const CATS = [
-  {n:'Δικαιοσύνη', col:'#e6e6e6', re:/^justice_|Δικαιοσύνη\//i},
-  {n:'Παρακολουθήσεις', col:'#b07cff', re:/predator|υποκλοπ|ΕΥΠ|παρακολ|κένταυρ|υπερίων|αποδήμ|ασημακοπ/i},
-  {n:'Τέμπη', col:'#ff3d3d', re:/tempi|τέμπ|717|hellenic train/i},
+  {n:'Δικαιοσύνη', col:'#eaf2ff', re:/^justice_|Δικαιοσύνη\//i},
+  {n:'Παρακολουθήσεις', col:'#b388ff', re:/predator|υποκλοπ|ΕΥΠ|παρακολ|κένταυρ|υπερίων|αποδήμ|ασημακοπ/i},
+  {n:'Τέμπη', col:'#ff2d55', re:/tempi|τέμπ|717|hellenic train/i},
   {n:'Εξωτερική πολιτική / πόλεμοι', col:'#c9ada7', re:/^war_|Εξωτερική πολιτική/i},
   {n:'Σύνορα / ΑΟΖ', col:'#48cae4', re:/^brd_|Σύνορα \/ ΑΟΖ/i},
-  {n:'Μεγάλα έργα / παραχωρήσεις', col:'#4d96ff', re:/^ath_|metro_line4|ellinikon|golden_visa|concession|rrf_loans|superfund|Μεγάλα έργα|παραχώρ|Κράτος και επιχειρήσεις|tv_licences|novartis/i},
-  {n:'Πολιτική Προστασία / Σώματα ασφαλείας', col:'#ff9f1c', re:/Πολιτική Προστασία|Πυρόσβεσ|Σώματα ασφαλείας|πυρκαγ|πλημμύρ|Daniel/i},
-  {n:'Ευρωπαϊκά κονδύλια', col:'#ffd60a', re:/opekepe|ΟΠΕΚΕΠΕ|ευρωπαϊκ|recycl|ανακύκλ|eppo|ταμείο ανάκαμψης|eu_funds|LNG|υδρομετρ/i},
+  {n:'Μεγάλα έργα / παραχωρήσεις', col:'#3d8bff', re:/^ath_|metro_line4|ellinikon|golden_visa|concession|rrf_loans|superfund|Μεγάλα έργα|παραχώρ|Κράτος και επιχειρήσεις|tv_licences|novartis/i},
+  {n:'Πολιτική Προστασία / Σώματα ασφαλείας', col:'#ff8a1f', re:/Πολιτική Προστασία|Πυρόσβεσ|Σώματα ασφαλείας|πυρκαγ|πλημμύρ|Daniel/i},
+  {n:'Ευρωπαϊκά κονδύλια', col:'#ffd23f', re:/opekepe|ΟΠΕΚΕΠΕ|ευρωπαϊκ|recycl|ανακύκλ|eppo|ταμείο ανάκαμψης|eu_funds|LNG|υδρομετρ/i},
   {n:'Αθλητικά', col:'#ffafcc', re:/basket|μπάσκετ|ποδόσφ|διαιτητ/i},
   {n:'Φορολογικά', col:'#3ddc97', re:/tax|pizza|χωριάτ|φορολογ|ΑΑΔΕ|αχυράνθρωπ/i},
-  {n:'Μεταναστευτικό / Λιμενικό', col:'#f15bb5', re:/pylos|πύλ|pushback|επαναπροωθ|έβρ|μεταναστ|λιμενικ/i},
-  {n:'Τύπος / κράτος δικαίου', col:'#00d1d1', re:/πέτσα|ΜΜΕ|τύπου|RSF|καραϊβάζ|κράτους δικαίου|rule|GRECO|ΕΡΤ|αστυνομικ/i},
-  {n:'Παιδεία / υγεία / ενέργεια / οικονομία', col:'#90be6d', re:/^edu_|^hen_|^nrg_|πανεπιστ|νοσοκομ|ΜΕΘ|ρεύματ|ενέργει|ΕΛΤΑ|ΛΑΡΚΟ|servicer/i},
-  {n:'Συμβάσεις / διορισμοί', col:'#c08552', re:/συμβάσ|πανδημ|μετρό|λιγνάδ|διορισ/i},
-  {n:'Πρόσωπα / παραιτήσεις', col:'#8d99ae', re:/./},
+  {n:'Μεταναστευτικό / Λιμενικό', col:'#e040fb', re:/pylos|πύλ|pushback|επαναπροωθ|έβρ|μεταναστ|λιμενικ/i},
+  {n:'Τύπος / κράτος δικαίου', col:'#18e0ff', re:/πέτσα|ΜΜΕ|τύπου|RSF|καραϊβάζ|κράτους δικαίου|rule|GRECO|ΕΡΤ|αστυνομικ/i},
+  {n:'Παιδεία / υγεία / ενέργεια / οικονομία', col:'#6dff8a', re:/^edu_|^hen_|^nrg_|πανεπιστ|νοσοκομ|ΜΕΘ|ρεύματ|ενέργει|ΕΛΤΑ|ΛΑΡΚΟ|servicer/i},
+  {n:'Συμβάσεις / διορισμοί', col:'#2ee6c0', re:/συμβάσ|πανδημ|μετρό|λιγνάδ|διορισ/i},
+  {n:'Πρόσωπα / παραιτήσεις', col:'#a9b8d6', re:/./},
 ];
 const STATUS = {
   'καταδικασμένος':{n:'Καταδικασμένος', col:'#ff2e3b'},
@@ -293,7 +293,7 @@ const LROLE = {
   acq:{n:'Αθωώθηκε', col:'#9be564', o:4},
   resp:{n:'Θεσμική ευθύνη (δεν κατηγορείται)', col:'#ffd166', o:5},
   biz:{n:'Επιχειρηματική πλευρά (ανάδοχος, ιδιοκτήτης)', col:'#2ec4b6', o:6},
-  fam:{n:'Οικογενειακή / προσωπική σχέση', col:'#ff70a6', o:7},
+  fam:{n:'Οικογενειακή / προσωπική σχέση', col:'#d68cff', o:7},
   inv:{n:'Ερευνά / δικάζει / καταγγέλλει', col:'#4cc9f0', o:8},
   seek:{n:'Ζητά διερεύνηση / δικαίωση', col:'#64dfdf', o:9},
   expert:{n:'Πραγματογνώμονας / ειδικός', col:'#a0c4ff', o:10},
@@ -331,7 +331,7 @@ function linkRole(p, c){
 }
 const caseLink = (n, ci) => (cases[ci]?.persons||[]).find(p => personKey(p.name)===personKey(n.full));
 const RTYPES = {
-  'οικογένεια':{n:'Οικογένεια', col:'#ff70a6'}, 'διορισμός':{n:'Διορισμός / ιεραρχία', col:'#ffd166'}, 'ιεραρχία':{n:'Διορισμός / ιεραρχία', col:'#ffd166'},
+  'οικογένεια':{n:'Οικογένεια', col:'#d68cff'}, 'διορισμός':{n:'Διορισμός / ιεραρχία', col:'#ffd166'}, 'ιεραρχία':{n:'Διορισμός / ιεραρχία', col:'#ffd166'},
   'ιδιοκτησία':{n:'Ιδιοκτησία / επιχειρηματική σχέση', col:'#2ec4b6'}, 'επιχειρηματική':{n:'Ιδιοκτησία / επιχειρηματική σχέση', col:'#2ec4b6'},
   'σύμβαση':{n:'Σύμβαση / χρηματοδότηση από το Δημόσιο', col:'#06d6a0'}, 'χρηματοδότηση':{n:'Σύμβαση / χρηματοδότηση από το Δημόσιο', col:'#06d6a0'},
   'πολιτική':{n:'Πολιτική σχέση', col:'#a0c4ff'},
@@ -568,23 +568,41 @@ function draw(){
   g.lineWidth = 1;
   if (!iso) for (const [k, gr] of Object.entries(GROUPS)) { if (!gr.r || k==='just'||k==='opp'||k==='vict'||k==='other'||k==='ent'||k==='link') continue;
     const s = cam.F/cam.dist; g.strokeStyle = gr.col+'1c'; g.beginPath(); g.arc(CX - (cam.tx)*s, CY - cam.ty*s, gr.r*s, 0, 7); g.stroke(); }
+  // soft glow behind the heavy cases (additive light, so overlaps bloom)
+  const tNow = performance.now()/1000;
+  if (!iso) { g.save(); g.globalCompositeOperation = 'lighter';
+    for (const n of caseNodes) { if (!visible(n) || n.sx==null || (F && !F.has(n)) || n.t > cutoff) continue; const k = n.imp||0; if (k < .25) continue;
+      const r = Math.max(6, n.size*n.ss) * (2.2 + 3.2*k) * (k > .8 ? 1 + .08*Math.sin(tNow*2 + n.ci) : 1);
+      const gr = g.createRadialGradient(n.sx,n.sy,0,n.sx,n.sy,r); const c = CATS[n.cat].col;
+      gr.addColorStop(0, c + (k > .8 ? '66' : '3a')); gr.addColorStop(.35, c + '1e'); gr.addColorStop(1, c + '00');
+      g.globalAlpha = Math.min(1, 1500/n.sz); g.fillStyle = gr; g.beginPath(); g.arc(n.sx,n.sy,r,0,7); g.fill(); }
+    g.restore(); }
   // edges
   const E = edges.filter(e => visible(e.a) && visible(e.b) && (iso || e.t <= cutoff));
   E.sort((p,q)=> (q.a.sz+q.b.sz)-(p.a.sz+p.b.sz));
   for (const e of E) {
     const on = !F || (F.has(e.a) && F.has(e.b) && (e.a===hoverN||e.b===hoverN||e.a===selN||e.b===selN || (playing && tourF && !hoverN && (tourP.includes(e.a)||tourP.includes(e.b)))));
+    const ce = e.a.type==='case' ? e.a : e.b.type==='case' ? e.b : null, ek = ce ? (ce.imp||0) : Math.max(e.a.imp||0, e.b.imp||0)*.5;
     let col = e.status==='hub' ? '#ffd166' : e.status==='rel' ? (RTYPES[e.rtype]?.col || '#a0c4ff') : STATUS[e.status]?.col || '#4a5262';
+    if (!iso && ce && !F) col = CATS[ce.cat].col;   // overview: a case's links glow in its own colour
     if (iso && iso.type==='case' && e.status!=='rel' && e.status!=='hub') { const pn = e.a===iso ? e.b : e.b===iso ? e.a : null; const lk = pn && caseLink(pn, iso.ci); if (lk) col = LROLE[linkRole(lk, cases[iso.ci])].col; }
     g.setLineDash(e.status==='rel' ? [7,5] : []);
     const depth = iso ? 1 : Math.min(1, 1600/((e.a.sz+e.b.sz)/2));
     if (iso && e.status==='hub') continue;
-    g.globalAlpha = (on ? (F? .95 : iso ? .7 : .17) : .05) * depth;
-    g.strokeStyle = col; g.lineWidth = (e.status==='hub'? .8 : .6 + e.w*.35) * (iso ? 1.6 : 1) * (F&&on? 1.6 : 1);
+    g.globalAlpha = (on ? (F? .95 : iso ? .7 : .07 + .33*ek*ek) : .05) * depth;
+    g.globalCompositeOperation = (!iso && !F) ? 'lighter' : 'source-over';
+    g.strokeStyle = col; g.lineWidth = (e.status==='hub'? .8 : .5 + e.w*.25 + (!iso && !F ? 1.1*ek : 0)) * (iso ? 1.6 : 1) * (F&&on? 1.6 : 1);
     g.beginPath(); g.moveTo(e.a.sx, e.a.sy);
     if (iso) g.lineTo(e.b.sx, e.b.sy);
     else { const mx=(e.a.sx+e.b.sx)/2, my=(e.a.sy+e.b.sy)/2 - 12; g.quadraticCurveTo(mx, my, e.b.sx, e.b.sy); }
     g.stroke();
+    // living network: light pulses run from the heaviest cases out to their people
+    if (!iso && !F && ce && ek > .72 && e.status!=='rel' && !playing) { const o = ce===e.a ? e.a : e.b, q = ce===e.a ? e.b : e.a;
+      const u = ((tNow*.35 + (e.a.id.length*7 + e.b.id.length*13 + e.w)*.137) % 1), mx=(e.a.sx+e.b.sx)/2, my=(e.a.sy+e.b.sy)/2 - 12;
+      const t = ce===e.a ? u : 1-u, x = (1-t)*(1-t)*e.a.sx + 2*(1-t)*t*mx + t*t*e.b.sx, y = (1-t)*(1-t)*e.a.sy + 2*(1-t)*t*my + t*t*e.b.sy;
+      g.globalAlpha = .9*depth*Math.sin(Math.PI*u); g.fillStyle = col; g.beginPath(); g.arc(x, y, 1.6 + 1.4*ek, 0, 7); g.fill(); }
   }
+  g.globalCompositeOperation = 'source-over';
   g.setLineDash([]);
   // nodes back-to-front
   const N = nodes.filter(visible).sort((a,b)=>b.sz-a.sz);
@@ -607,7 +625,7 @@ function draw(){
       g.save(); g.clip(); const s = Math.max(2*r/img.naturalWidth, 2*r/img.naturalHeight);
       const w = img.naturalWidth*s, h = img.naturalHeight*s; g.drawImage(img, n.sx-w/2, n.sy-r*1.05, w, h); g.restore();
       g.lineWidth = Math.max(2, r*.12); g.strokeStyle = col; g.stroke();
-    } else { g.fillStyle = col; g.fill(); }
+    } else { g.fillStyle = col; g.fill(); if (n.type==='case' && !iso && (n.imp||0) > .6) { g.lineWidth = 1.2; g.strokeStyle = '#ffffffaa'; g.stroke(); } }
     if (n===selN || n===hoverN || n===iso) { g.strokeStyle='#fff'; g.lineWidth=2.5; g.stroke(); }
     // labels
     const front = n.sz < cam.dist + 150;
@@ -962,6 +980,10 @@ const caseWeight = ci => { const c = cases[ci], ev = events.filter(e => +e._c===
   if (/εκατοντάδες αγνοο/.test(txt)) dead = Math.max(dead, 500);   // Pylos: 82 bodies, hundreds missing
   const stats = /^Στατιστικά|Εκθέσεις|αξιολογήσεις/i.test(c.title) ? .5 : 1;
   return stats * (Math.min(60, ev.reduce((s,e)=>s + (TW[e._tier]??1), 0)) + acc*6 + Math.min(20, (c.persons||[]).length) + (money ? Math.log10(money)*2 : 0) + (dead ? 18*Math.log10(dead+1) : 0)); };
+// how heavy each case is, 0..1 by rank: the heaviest look bigger, glow brighter and send pulses along their links
+{ const Wc = cases.map((c,ci)=>caseWeight(ci)), order = [...Wc].sort((a,b)=>a-b);
+  caseNodes.forEach(cn => { const k = order.indexOf(Wc[cn.ci]) / Math.max(1, order.length-1); cn.imp = k; cn.size = 7 + 15*k*k + Math.sqrt(cn.nev)*.6; });
+  nodes.forEach(n => { if (n.type!=='person') return; let m = 0; n.cases.forEach((v,ci) => { const cn = caseNodes.find(x=>x.ci===+ci); if (cn) m = Math.max(m, cn.imp); }); n.imp = m; }); }
 const evScore = e => (TW[e._tier]??1)*3 + (e.persons||[]).length + (+e.amount_eur>0 ? 3 : 0);
 const tourEv = (() => { const out = []; const W = cases.map((c,ci) => caseWeight(ci)), sorted = [...W].sort((a,b)=>b-a);
   const big = sorted[Math.min(9, sorted.length-1)], mid = sorted[Math.min(24, sorted.length-1)];
@@ -1291,18 +1313,18 @@ document.getElementById('bCases').onclick = () => open(casesHTML());
 document.getElementById('bPothen').onclick = () => open(pothenHTML());
 // ranking: government people by how many cases they appear in, weighted by their role in each
 const RK = {conv:{w:6,n:'Καταδικάστηκε (έστω πρωτόδικα)',c:'#ef476f'}, acc:{w:5,n:'Κατηγορείται / παραπέμφθηκε',c:'#ff7b54'}, probe:{w:4,n:'Ερευνάται',c:'#ffb703'},
-  resp:{w:2,n:'Αποφάσισε / υπεύθυνος',c:'#ffd166'}, subj:{w:2,n:'Κεντρικό πρόσωπο',c:'#ffd166'}, inst:{w:1,n:'Θεσμικά αρμόδιος',c:'#8fa3bf'}, other:{w:.5,n:'Αναφέρεται / δήλωσε',c:'#4a5668'}};
+  resp:{w:2,n:'Αποφάσισε / υπεύθυνος',c:'#ffd166'}, subj:{w:2,n:'Κεντρικό πρόσωπο',c:'#ffd166'}, inst:{w:1,n:'Θεσμικά αρμόδιος',c:'#8fa3bf'}, other:{w:0,n:'Αναφέρεται / δήλωσε',c:'#4a5668'}};
 const PM_RE = /Μητσοτάκης/;
 function rankHTML(){
   const rows = nodes.filter(n => n.type==='person' && n.group==='gov' && n.cases.size && !PM_RE.test(n.full)).map(n => {
     const items = [...n.cases.keys()].filter(ci => caseNodes.some(x=>x.ci===ci)).map(ci => { const p = caseLink(n, ci); let r = linkRole(p, cases[ci]);
       if (r==='resp' && /θεσμικ/i.test(p?.role_at_time||'') && (p?.legal_status||'κανένα')==='κανένα') r = 'inst';
-      if (!RK[r]) r = 'other'; return {ci, r}; });
+      if (!RK[r]) r = 'other'; return {ci, r}; }).filter(x => RK[x.r].w > 0);   // a plain mention or a statement does not count
     return {n, items, sc: items.reduce((a,x)=>a+RK[x.r].w,0)}; }).filter(x=>x.items.length).sort((a,b)=>b.sc-a.sc || b.items.length-a.items.length).slice(0,30);
   const max = rows[0]?.sc || 1, pm = nodes.find(n=>n.type==='person'&&PM_RE.test(n.full));
   return `<h2>Ποιος εμφανίζεται στις περισσότερες υποθέσεις</h2>
-  <p class="muted">Μόνο μέλη της κυβέρνησης, διορισμένοι της και στελέχη της ΝΔ. Κάθε υπόθεση μετράει ανάλογα με τον ρόλο του προσώπου σε αυτήν. Η εμφάνιση σε υπόθεση <b>δεν σημαίνει ενοχή</b>.</p>
-  <div class="rkl">${Object.values(RK).filter((v,i,a)=>a.findIndex(x=>x.n===v.n)===i).map(v=>`<span><b style="background:${v.c}"></b>${esc(v.n)} (×${v.w})</span>`).join('')}</div>
+  <p class="muted">Μόνο μέλη της κυβέρνησης, διορισμένοι της και στελέχη της ΝΔ. Κάθε υπόθεση μετράει ανάλογα με τον ρόλο του προσώπου σε αυτήν· μια απλή δήλωση ή αναφορά δεν μετράει. Η εμφάνιση σε υπόθεση <b>δεν σημαίνει ενοχή</b>.</p>
+  <div class="rkl">${Object.values(RK).filter((v,i,a)=>v.w>0 && a.findIndex(x=>x.n===v.n)===i).map(v=>`<span><b style="background:${v.c}"></b>${esc(v.n)} (×${v.w})</span>`).join('')}</div>
   ${pm?`<div class="govlink" style="margin-bottom:8px">Ο πρωθυπουργός (${esc(pm.full)}) δεν μπαίνει στη λίστα: ως επικεφαλής της κυβέρνησης έχει θεσμική ευθύνη για όλες. Εμφανίζεται ονομαστικά σε ${[...pm.cases.keys()].filter(ci=>caseNodes.some(x=>x.ci===ci)).length} υποθέσεις.</div>`:''}
   ${rows.map((x,i)=>`<div class="rk" data-node="${x.n.id}"><div class="hd"><span class="muted">${i+1}.</span><span class="nm">${esc(x.n.full)}</span><span class="muted">${x.items.length} υποθ.</span><span class="sc">${x.sc%1?x.sc.toFixed(1):x.sc}</span></div>
     <div class="bar" style="width:${Math.max(4,x.sc/max*100).toFixed(1)}%">${x.items.slice().sort((a,b)=>RK[b.r].w-RK[a.r].w).map(it=>`<i style="flex:${RK[it.r].w};background:${RK[it.r].c}" title="${esc(cases[it.ci].title)} · ${esc(RK[it.r].n)}"></i>`).join('')}</div>
