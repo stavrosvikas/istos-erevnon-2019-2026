@@ -197,7 +197,6 @@ details.sec summary::-webkit-details-marker{display:none}
     <button id="bReset" title="Επιστροφή στην αρχική όψη">Επαναφορά</button>
     <button id="bSpin" title="Αυτόματη αργή περιστροφή">⟳ Περιστροφή</button>
     <i class="sep"></i>
-    <button id="bAdv" title="Δείξε και αμφιλεγόμενα θέματα χωρίς επίσημο εύρημα">Προχωρημένη προβολή</button>
   </nav>
   <div class="spacer"></div>
   <input id="search" placeholder="Βρες πρόσωπο ή υπόθεση…" autocomplete="off">
@@ -236,7 +235,7 @@ details.sec summary::-webkit-details-marker{display:none}
   <button id="go" class="on" style="font-size:14px;padding:10px 18px">Μπες στον ιστό</button>
 </div></div>
 
-<script src="data.js?v=202612131943"></script>
+<script src="data.js?v=202612131947"></script>
 <script>
 (() => {
 // ================= vocab (all Greek) =================
@@ -400,7 +399,7 @@ const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(
 // ================= graph data =================
 const ADV = localStorage.getItem('adv')==='1';
 addEventListener('DOMContentLoaded', () => { const b = document.getElementById('bAdv'); if (!b) return; b.classList.toggle('on', ADV); b.textContent = ADV ? '✓ Προχωρημένη προβολή' : 'Προχωρημένη προβολή'; b.onclick = () => { localStorage.setItem('adv', ADV ? '0' : '1'); location.reload(); }; });   // advanced view: also controversies without an official finding, and older governments' cases
-const cases = (window.CASES||[]).filter(c => c && c.case_id && (ADV || c.level!=='advanced'));
+const cases = (window.CASES||[]).filter(c => c && c.case_id);   // 13/12: one view, everything together
 const events = [];
 cases.forEach((c, ci) => (c.events||[]).forEach(e => { const t = parseDate(e.date); if (t!=null) events.push({...e, _t:t, _c:ci, _tier: TIERS[e.tier]?e.tier:'L3'}); }));
 (EX.relations?.aliases||[]).forEach(a => (a.also||[]).forEach(x => ALIAS.set(norm(x), a.canonical)));
@@ -1167,7 +1166,7 @@ function caseHTML(ci){
   const pg = {}; (c.persons||[]).forEach(p => { const k = linkRole(p, c); (pg[k] = pg[k]||[]).push(p); });
   const ppl = (c.persons||[]).length ? `<p class="muted" style="font-size:12.5px;margin:2px 0 8px">Ο λόγος γράφεται κάτω από κάθε όνομα. Νομική εμπλοκή έχουν μόνο όσοι είναι στις ομάδες «Κατηγορείται» ή «Καταδικάστηκε». Το «Υπό έρευνα» σημαίνει ότι γίνεται έρευνα ή ζητήθηκε άρση ασυλίας, χωρίς να έχει ασκηθεί κατηγορία.</p>`
     + Object.keys(pg).sort((a,b)=>LROLE[a].o-LROLE[b].o).map(k=>`<div style="margin:10px 0 4px;font-weight:700;color:${LROLE[k].col}">● ${esc(LROLE[k].n)} <span class="muted">(${pg[k].length})</span></div>` + pg[k].map(pRow).join('')).join('') : '';
-  return `<div class="muted">${esc(CATS[n.cat].n)}</div><h2>${esc(c.title)}</h2>${c.gov_link_el?`<div class="govlink"><b>${({minister_involved:'Εμπλέκεται μέλος της κυβέρνησης',gov_decision:'Απόφαση της κυβέρνησης',omission:'Παράλειψη',institutional:'Θεσμική ευθύνη'})[c.gov_link_type]||'Τι σχέση έχει η κυβέρνηση'}</b> · ${esc(c.gov_link_el)}</div>`:''}${(() => { const g = caseGrav(n.ci); return `<div class="muted" style="margin:4px 0"><b>Βαρύτητα: ${GRAV_N[g.g]}</b> · ${esc(g.why)}</div>`; })()}${c.level==='advanced'?`<div class="nowbox" style="border-color:#8d99ae"><b>Προχωρημένη προβολή</b><br>${esc(c.level_note_el||'Αμφιλεγόμενο θέμα: δεν υπάρχει επίσημο εύρημα παρανομίας (έγγραφο, απόφαση ή δίωξη). Καταγράφεται για την εικόνα.')}</div>`:''}
+  return `<div class="muted">${esc(CATS[n.cat].n)}</div><h2>${esc(c.title)}</h2>${c.gov_link_el?`<div class="govlink"><b>${({minister_involved:'Εμπλέκεται μέλος της κυβέρνησης',gov_decision:'Απόφαση της κυβέρνησης',omission:'Παράλειψη',institutional:'Θεσμική ευθύνη'})[c.gov_link_type]||'Τι σχέση έχει η κυβέρνηση'}</b> · ${esc(c.gov_link_el)}</div>`:''}${(() => { const g = caseGrav(n.ci); return `<div class="muted" style="margin:4px 0"><b>Βαρύτητα: ${GRAV_N[g.g]}</b> · ${esc(g.why)}</div>`; })()}${c.level==='advanced'?`<div class="nowbox" style="border-color:#8d99ae"><b>Χωρίς επίσημο εύρημα ακόμα</b><br>${esc(c.level_note_el||'Αμφιλεγόμενο θέμα: δεν υπάρχει επίσημο εύρημα παρανομίας (έγγραφο, απόφαση ή δίωξη). Καταγράφεται για την εικόνα.')}</div>`:''}
   ${img?`<img class="hero" src="${esc(imgSrc(img.url))}" alt="" onerror="this.remove()">`:''}
   <div class="glance"><div><b>${ev.length}</b>γεγονότα</div><div><b>${L(c.persons)}</b>πρόσωπα</div><div><b>${L(c.contradictions)}</b>αντιφάσεις</div><div><b>${ev.length?fmt(ev[0].date).replace(/^\d+ /,''):'—'}</b>από</div></div>
   <div style="margin:6px 0 2px">${counts.map(([k,m])=>`<span class="tag ${k}">${esc(TIERS[k].n)}: ${m}</span>`).join(' ')}</div>
@@ -1369,7 +1368,7 @@ document.getElementById('bCases').onclick = () => open(casesHTML());
 document.getElementById('bPothen').onclick = () => open(pothenHTML());
 // ranking: government people by how many cases they appear in, weighted by their role in each
 const RK = {conv:{w:6,n:'Καταδικάστηκε (έστω πρωτόδικα)',c:'#ef476f'}, acc:{w:5,n:'Κατηγορείται / παραπέμφθηκε',c:'#ff7b54'}, probe:{w:4,n:'Ερευνάται',c:'#ffb703'},
-  resp:{w:2,n:'Αποφάσισε / υπεύθυνος',c:'#ffd166'}, subj:{w:2,n:'Δική του πράξη ή απόφαση (χωρίς κατηγορία)',c:'#ffd166'}, shield:{w:4,n:'Η Βουλή δεν επέτρεψε τη δίωξη',c:'#ff9e6b'}, inst:{w:1,n:'Θεσμικά αρμόδιος',c:'#8fa3bf'}, order:{w:1,n:'Διέταξε έρευνα (αρμόδιος)',c:'#6f86a8'}, other:{w:0,n:'Αναφέρεται / δήλωσε',c:'#4a5668'}};
+  resp:{w:3,n:'Αποφάσισε / υπεύθυνος',c:'#ffd166'}, subj:{w:3,n:'Δική του πράξη ή απόφαση (χωρίς κατηγορία)',c:'#ffd166'}, shield:{w:4,n:'Η Βουλή δεν επέτρεψε τη δίωξη',c:'#ff9e6b'}, inst:{w:2,n:'Θεσμικά αρμόδιος',c:'#8fa3bf'}, order:{w:2,n:'Διέταξε έρευνα (αρμόδιος)',c:'#6f86a8'}, other:{w:0,n:'Αναφέρεται / δήλωσε',c:'#4a5668'}};
 const PM_RE = /Μητσοτάκης/;
 const GRAV = (EX.case_gravity && EX.case_gravity.cases) || {};
 const GRAV_N = {1:'Ελαφριά', 2:'Μεσαία', 3:'Βαριά'};
@@ -1391,7 +1390,7 @@ function rankHTML(){
   return `<h2>Ποιος εμφανίζεται στις περισσότερες υποθέσεις</h2>
   <p class="muted">Μόνο μέλη της κυβέρνησης, διορισμένοι της και στελέχη της ΝΔ. Σε κάθε υπόθεση ο βαθμός του ρόλου πολλαπλασιάζεται με τη βαρύτητα της υπόθεσης (ελαφριά ×1, μεσαία ×2, βαριά ×3: χαμένες ζωές, παρακολουθήσεις, εκατοντάδες εκατομμύρια, παράθυρα στη δικαιοσύνη)· μια απλή δήλωση ή αναφορά δεν μετράει, και η ίδια πράξη μετράει μία φορά (π.χ. η παραπομπή για τα Τέμπη δεν ξαναμετράει στην υπόθεση «άρθρο 86»). Η εμφάνιση σε υπόθεση <b>δεν σημαίνει ενοχή</b>.</p>
   <div class="rkl">${Object.values(RK).filter((v,i,a)=>v.w>0 && a.findIndex(x=>x.n===v.n)===i).map(v=>`<span><b style="background:${v.c}"></b>${esc(v.n)} (×${v.w})</span>`).join('')}</div>
-  ${pm?`<div class="govlink" style="margin-bottom:8px">Ο πρωθυπουργός (${esc(pm.full)}) μετράει όπως όλοι, στις υποθέσεις όπου κατονομάζεται: σε καθεμία παίρνει τουλάχιστον 1 (θεσμική ευθύνη) ή περισσότερο αν ο ρόλος του εκεί είναι βαρύτερος. Ως επικεφαλής της κυβέρνησης έχει θεσμική ευθύνη και για τις υπόλοιπες, όπου δεν κατονομάζεται.</div>`:''}
+  ${pm?`<div class="govlink" style="margin-bottom:8px">Ο πρωθυπουργός (${esc(pm.full)}) μετράει όπως όλοι, στις υποθέσεις όπου κατονομάζεται: σε καθεμία παίρνει τουλάχιστον 2 (θεσμική ευθύνη) ή περισσότερο αν ο ρόλος του εκεί είναι βαρύτερος. Ως επικεφαλής της κυβέρνησης έχει θεσμική ευθύνη και για τις υπόλοιπες, όπου δεν κατονομάζεται.</div>`:''}
   ${rows.map((x,i)=>`<div class="rk" data-node="${x.n.id}"><div class="hd"><span class="muted">${i+1}.</span><span class="nm">${esc(x.n.full)}</span><span class="muted">${x.items.length} υποθ.</span><span class="sc">${x.sc%1?x.sc.toFixed(1):x.sc}</span></div>
     <div class="bar" style="width:${Math.max(4,x.sc/max*100).toFixed(1)}%">${x.items.slice().sort((a,b)=>RK[b.r].w*b.g-RK[a.r].w*a.g).map(it=>`<i style="flex:${RK[it.r].w*it.g};background:${RK[it.r].c}" title="${esc(cases[it.ci].title)} · ${esc(RK[it.r].n)} ×${RK[it.r].w} · βαρύτητα ×${it.g}"></i>`).join('')}</div>
     <div class="cs">${x.items.map(it=>esc(shortTitle(cases[it.ci].title))+' ('+RK[it.r].w+'×'+it.g+')').join(' · ')}</div></div>`).join('')}`;
