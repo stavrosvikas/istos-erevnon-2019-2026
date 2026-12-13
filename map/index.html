@@ -43,7 +43,15 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 #catbar{position:fixed;left:14px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;pointer-events:none}
 #catbar .k{pointer-events:auto;display:flex;align-items:center;gap:5px;background:#0e131bcc;border:1px solid #222b3a;border-radius:999px;padding:3px 9px 3px 7px;cursor:pointer;color:#cfd6e0;white-space:nowrap}
 #catbar .k i{width:9px;height:9px;transform:rotate(45deg);border-radius:2px;flex:none}
-#catbar .k.off{opacity:.35}#catbar .t{color:var(--mute);pointer-events:none;margin-right:2px}
+#panel .govlink{margin:6px 0 10px;padding:8px 10px;border-left:3px solid #ffd166;background:#1a1810;border-radius:6px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}#panel .govlink b{color:#ffd166}
+#catbar .k.all{display:none;border-color:#ffd166;color:#ffd166;font-weight:600}body.catfoc #catbar .k.all{display:flex}#catbar .k.off{opacity:.35}#catbar .k.dim{opacity:.4}#catbar .k.on{border-color:#ffd166;background:#2a2410;color:#fff}
+#catbar.mR{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+#catbar.mL{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%);mask-image:linear-gradient(90deg,transparent,#000 15%)}
+#catbar.mL.mR{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#legend .dim{opacity:.4}#legend .on{outline:1px solid #ffd166;border-radius:6px}#catbar .t{color:var(--mute);pointer-events:none;margin-right:2px}
+@media (min-width:701px){#catbar{flex-direction:column-reverse;align-items:stretch;flex-wrap:nowrap;gap:3px;max-width:215px;overflow-y:auto;scrollbar-width:thin;pointer-events:auto;background:#0b0f15d9;border:1px solid #222b3a;border-radius:12px;padding:7px 7px 8px;-webkit-mask-image:none!important;mask-image:none!important}
+ #catbar .k{padding:2px 8px 2px 6px;white-space:normal;line-height:1.25}#catbar .t{pointer-events:auto;cursor:pointer;color:#cfd6e0;font-weight:600;margin:0 2px 3px;display:flex;justify-content:space-between;gap:8px}
+ #catbar.closed .k{display:none!important}#catbar.closed .t{margin:0}#catbar.closed .t b{transform:rotate(180deg)}#catbar .t b{transition:transform .2s;color:var(--mute)}}
 @media (max-width:700px){#catbar{left:8px;right:8px!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}#catbar::-webkit-scrollbar{display:none}#catbar .t{display:none}}
 #legend h4{margin:10px 0 6px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 #legend h4:first-child{margin-top:0}
@@ -80,6 +88,10 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 .row{padding:8px 0;border-bottom:1px solid #1a2130;min-width:0;overflow-wrap:anywhere}
 .row > *{max-width:100%}
 #panel{overflow-x:hidden}
+#isoKey{position:fixed;left:14px;bottom:96px;z-index:6;display:none;max-width:290px;font-size:12px;padding:8px 11px;max-height:45vh;overflow:auto}
+body.iso #isoKey{display:block}#isoKey summary{cursor:pointer;font-weight:700;font-size:12.5px}
+#isoKey .k{display:flex;align-items:center;gap:7px;margin:4px 0;line-height:1.25}#isoKey svg{flex:none}
+@media (max-width:700px){#isoKey{bottom:auto;top:150px;left:8px;max-width:calc(100vw - 16px)}}
 #panel .gtag,#panel .tag{white-space:normal}
 .click{cursor:pointer} .click:hover{background:#ffffff08}
 .gtag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:99px;border:1px solid #5a6578;color:#aeb7c6;white-space:nowrap;font-weight:600}
@@ -177,6 +189,8 @@ details.sec summary::-webkit-details-marker{display:none}
     <button id="bLegend">Υπόμνημα</button>
     <button id="bReset" title="Επιστροφή στην αρχική όψη">Επαναφορά</button>
     <button id="bSpin" title="Αυτόματη αργή περιστροφή">⟳ Περιστροφή</button>
+    <i class="sep"></i>
+    <button id="bAdv" title="Δείξε και αμφιλεγόμενα θέματα χωρίς επίσημο εύρημα">Προχωρημένη προβολή</button>
   </nav>
   <div class="spacer"></div>
   <input id="search" placeholder="Βρες πρόσωπο ή υπόθεση…" autocomplete="off">
@@ -186,6 +200,7 @@ details.sec summary::-webkit-details-marker{display:none}
 <div class="box" id="legend"></div>
 <div id="sugg" role="listbox"></div>
 <div class="box" id="focus"></div>
+<details class="box" id="isoKey"><summary>Τι σημαίνουν γραμμές και χρώματα</summary><div id="isoKeyB"></div></details>
 <div class="box" id="hover"></div>
 <div class="box" id="tourCap"></div>
 <svg id="tourSvg"><line id="tourLine" stroke="#ffd166" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/></svg>
@@ -214,7 +229,7 @@ details.sec summary::-webkit-details-marker{display:none}
   <button id="go" class="on" style="font-size:14px;padding:10px 18px">Μπες στον ιστό</button>
 </div></div>
 
-<script src="data.js?v=202612131604"></script>
+<script src="data.js?v=202612131649"></script>
 <script>
 (() => {
 // ================= vocab (all Greek) =================
@@ -242,12 +257,16 @@ const CATS = [
   {n:'Δικαιοσύνη', col:'#e6e6e6', re:/^justice_|Δικαιοσύνη\//i},
   {n:'Παρακολουθήσεις', col:'#b07cff', re:/predator|υποκλοπ|ΕΥΠ|παρακολ|κένταυρ|υπερίων|αποδήμ|ασημακοπ/i},
   {n:'Τέμπη', col:'#ff3d3d', re:/tempi|τέμπ|717|hellenic train/i},
-  {n:'Μεγάλα έργα / παραχωρήσεις', col:'#4d96ff', re:/metro_line4|ellinikon|golden_visa|concession|rrf_loans|superfund|Μεγάλα έργα|παραχώρ|Κράτος και επιχειρήσεις|tv_licences|novartis/i},
+  {n:'Εξωτερική πολιτική / πόλεμοι', col:'#c9ada7', re:/^war_|Εξωτερική πολιτική/i},
+  {n:'Σύνορα / ΑΟΖ', col:'#48cae4', re:/^brd_|Σύνορα \/ ΑΟΖ/i},
+  {n:'Μεγάλα έργα / παραχωρήσεις', col:'#4d96ff', re:/^ath_|metro_line4|ellinikon|golden_visa|concession|rrf_loans|superfund|Μεγάλα έργα|παραχώρ|Κράτος και επιχειρήσεις|tv_licences|novartis/i},
   {n:'Πολιτική Προστασία / Σώματα ασφαλείας', col:'#ff9f1c', re:/Πολιτική Προστασία|Πυρόσβεσ|Σώματα ασφαλείας|πυρκαγ|πλημμύρ|Daniel/i},
   {n:'Ευρωπαϊκά κονδύλια', col:'#ffd60a', re:/opekepe|ΟΠΕΚΕΠΕ|ευρωπαϊκ|recycl|ανακύκλ|eppo|ταμείο ανάκαμψης|eu_funds|LNG|υδρομετρ/i},
-  {n:'Φορολογικά / αθλητικά', col:'#3ddc97', re:/tax|basket|pizza|χωριάτ|φορολογ|μπάσκετ/i},
+  {n:'Αθλητικά', col:'#ffafcc', re:/basket|μπάσκετ|ποδόσφ|διαιτητ/i},
+  {n:'Φορολογικά', col:'#3ddc97', re:/tax|pizza|χωριάτ|φορολογ|ΑΑΔΕ|αχυράνθρωπ/i},
   {n:'Μεταναστευτικό / Λιμενικό', col:'#f15bb5', re:/pylos|πύλ|pushback|επαναπροωθ|έβρ|μεταναστ|λιμενικ/i},
   {n:'Τύπος / κράτος δικαίου', col:'#00d1d1', re:/πέτσα|ΜΜΕ|τύπου|RSF|καραϊβάζ|κράτους δικαίου|rule|GRECO|ΕΡΤ|αστυνομικ/i},
+  {n:'Παιδεία / υγεία / ενέργεια / οικονομία', col:'#90be6d', re:/^edu_|^hen_|^nrg_|πανεπιστ|νοσοκομ|ΜΕΘ|ρεύματ|ενέργει|ΕΛΤΑ|ΛΑΡΚΟ|servicer/i},
   {n:'Συμβάσεις / διορισμοί', col:'#c08552', re:/συμβάσ|πανδημ|μετρό|λιγνάδ|διορισ/i},
   {n:'Πρόσωπα / παραιτήσεις', col:'#8d99ae', re:/./},
 ];
@@ -356,11 +375,15 @@ const govTag = s => { const g=govOf(s); if(!g) return ''; return ` <span class="
 const MONTHS = ['Ιαν','Φεβ','Μάρ','Απρ','Μάι','Ιούν','Ιούλ','Αύγ','Σεπ','Οκτ','Νοέ','Δεκ'];
 const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : null;
 const link = u => { const s = safeUrl(u); return s ? `<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${esc(s.replace(/^https?:\/\/(www\.)?/,'').slice(0,72))}</a>` : esc(u); };
-const shortTitle = t => { let s = String(t||'').split(/[:(«–—]/)[0].trim(); if (s.length < 6) s = String(t); return s.length > 38 ? s.slice(0,36)+'…' : s; };
+const SMALLW = /^(με|και|της|του|των|τον|την|σε|στο|στη|στην|στον|στα|για|από|το|τη|η|ο|οι|τα|ή|κατά|μετά|προς|ως|χωρίς)$/i;
+const shortTitle = t => { let s = String(t||'').split(/[:(«–—]/)[0].trim(); if (s.length < 6) s = String(t); if (s.length <= 38) return s;
+  const w = s.slice(0,38).split(' '); if (w.length > 1) w.pop(); while (w.length > 1 && SMALLW.test(w[w.length-1])) w.pop(); return w.join(' '); };   // whole words, never ending on «με», «της»…
 const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)/g,'').replace(/[«»".]/g,'').trim().toLowerCase();
 
 // ================= graph data =================
-const cases = (window.CASES||[]).filter(c => c && c.case_id);
+const ADV = localStorage.getItem('adv')==='1';
+addEventListener('DOMContentLoaded', () => { const b = document.getElementById('bAdv'); if (!b) return; b.classList.toggle('on', ADV); b.textContent = ADV ? '✓ Προχωρημένη προβολή' : 'Προχωρημένη προβολή'; b.onclick = () => { localStorage.setItem('adv', ADV ? '0' : '1'); location.reload(); }; });   // advanced view: also controversies without an official finding, and older governments' cases
+const cases = (window.CASES||[]).filter(c => c && c.case_id && (ADV || c.level!=='advanced'));
 const events = [];
 cases.forEach((c, ci) => (c.events||[]).forEach(e => { const t = parseDate(e.date); if (t!=null) events.push({...e, _t:t, _c:ci, _tier: TIERS[e.tier]?e.tier:'L3'}); }));
 (EX.relations?.aliases||[]).forEach(a => (a.also||[]).forEach(x => ALIAS.set(norm(x), a.canonical)));
@@ -463,11 +486,20 @@ function photoImg(n){
   }
   return n._img;
 }
-const hiddenGroups = new Set(), hiddenCats = new Set();
+const hiddenGroups = new Set(), hiddenCats = new Set(), focusCats = new Set(); let catF = null;
+// tapping a colour focuses that kind of case (several can be picked); everything else dims instead of disappearing
+function toggleFocusCat(c){ focusCats.has(c) ? focusCats.delete(c) : focusCats.add(c); catF = null;
+  document.querySelectorAll('#catbar .k[data-cat], #legend [data-cat]').forEach(x => { const k = +x.dataset.cat; x.classList.toggle('on', focusCats.has(k)); x.classList.toggle('dim', focusCats.size > 0 && !focusCats.has(k)); x.classList.remove('off'); }); document.body.classList.toggle('catfoc', focusCats.size > 0); }
+function catFocus(){ if (!focusCats.size) return null; if (catF) return catF; catF = new Set([hub]);
+  for (const n of caseNodes) if (focusCats.has(n.cat)) { catF.add(n); adj.get(n).forEach(m => catF.add(m)); } return catF; }
 { const cb = document.getElementById('catbar'); const used = [...new Set(caseNodes.map(n=>n.cat))].sort((a,b)=>a-b);
-  cb.innerHTML = '<span class="t">Χρώμα ρόμβου = είδος υπόθεσης:</span>' + used.map(k => `<span class="k" data-cat="${k}" title="Πάτα για να κρύψεις/δείξεις"><i style="background:${CATS[k].col}"></i>${esc(CATS[k].n)}</span>`).join('');
-  cb.addEventListener('click', e => { const k = e.target.closest('.k'); if (!k) return; const c = +k.dataset.cat; hiddenCats.has(c) ? hiddenCats.delete(c) : hiddenCats.add(c); k.classList.toggle('off', hiddenCats.has(c));
-    document.querySelectorAll(`#legend [data-cat="${c}"]`).forEach(x => x.classList.toggle('off', hiddenCats.has(c))); }); }
+  cb.innerHTML = '<span class="t" title="Κάθε χρώμα ρόμβου είναι ένα είδος υπόθεσης. Πάτα ένα είδος για να εστιάσεις σε αυτό.">Είδη υποθέσεων <b>▾</b></span><span class="k all" data-all="1" title="Ξανά όλος ο ιστός">✕ Όλα</span>' + used.map(k => `<span class="k" data-cat="${k}" title="Πάτα για να εστιάσεις σε αυτό το είδος (ξανά πάτημα: όλα)"><i style="background:${CATS[k].col}"></i>${esc(CATS[k].n)}</span>`).join('');
+  if (localStorage.getItem('catClosed')!=='0' && innerWidth > 700) cb.classList.add('closed');   // desktop: starts folded, opens upwards
+  cb.addEventListener('click', e => { if (e.target.closest('.t')) { cb.classList.toggle('closed'); localStorage.setItem('catClosed', cb.classList.contains('closed')?'1':'0'); FA = null; return; } const k = e.target.closest('.k'); if (!k) return; if (k.dataset.all) { [...focusCats].forEach(toggleFocusCat); return; } toggleFocusCat(+k.dataset.cat); });
+  // the mouse wheel scrolls the bar sideways when it does not fit; fades at the edges show there is more
+  const edge = () => { const more = cb.scrollWidth > cb.clientWidth + 2; cb.classList.toggle('mL', more && cb.scrollLeft > 2); cb.classList.toggle('mR', more && cb.scrollLeft + cb.clientWidth < cb.scrollWidth - 2); };
+  cb.addEventListener('wheel', e => { if (cb.scrollWidth <= cb.clientWidth + 2) return; e.preventDefault(); cb.scrollLeft += (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX); edge(); }, {passive:false});
+  cb.addEventListener('scroll', edge); addEventListener('resize', edge); setTimeout(edge, 500); }
 function resize(){ DPR = devicePixelRatio||1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W*DPR; cv.height = H*DPR; }
 addEventListener('resize', resize); resize();
 let iso = null, isoSet = null, isoEvents = null;
@@ -478,11 +510,13 @@ let isoK = 0, lastPW = -1;
 let frameN = 0, FA = null; addEventListener('resize', () => { FA = null; if (typeof tourCap!=='undefined') tourCap._w = tourCap._h = 0; });
 function placeCatbar(){ const cb = document.getElementById('catbar'), t = document.getElementById('time').getBoundingClientRect(); if (!cb) return;
   let top = t.top; const f = document.getElementById('focus').getBoundingClientRect(); if (f.height && f.top > innerHeight/2) top = Math.min(top, f.top);
-  cb.style.bottom = (innerHeight - top + 6) + 'px'; cb.style.right = (innerWidth > 700 ? 14 + panelW() : 8) + 'px';
+  if (innerWidth > 700) { const tb = document.getElementById('top').getBoundingClientRect().bottom, fb = document.getElementById('focus').getBoundingClientRect();   // desktop: a side column, so the web keeps the whole middle
+    const y0 = Math.max(tb, fb.height && fb.left < 250 ? fb.bottom : 0) + 10; cb.style.top = 'auto'; cb.style.bottom = (innerHeight - top + 8) + 'px'; cb.style.right = 'auto'; cb.style.maxHeight = Math.max(80, top - y0 - 16) + 'px'; }
+  else { cb.style.top = 'auto'; cb.style.maxHeight = ''; cb.style.bottom = (innerHeight - top + 6) + 'px'; cb.style.right = '8px'; }
   cb.style.display = (iso || (playing && innerWidth <= 700)) ? 'none' : ''; }
 function freeArea(){
   const H0 = innerHeight; let top = 0, bot = H0;
-  const els = [...document.getElementById('top').children, document.getElementById('focus'), document.getElementById('time'), document.getElementById('catbar')];
+  const els = [...document.getElementById('top').children, document.getElementById('focus'), document.getElementById('time'), innerWidth <= 700 ? document.getElementById('catbar') : null];
   for (const el of els) { if (!el) continue; const r = el.getBoundingClientRect(); if (!r.height) continue;
     if (r.top + r.height/2 < H0/2) top = Math.max(top, r.bottom); else bot = Math.min(bot, r.top); }
   return {top: top + 8, bot: bot - 8};
@@ -507,7 +541,7 @@ function project(n){
   n.sx = CX + x*s; n.sy = CY + y*s; n.sz = zz; n.ss = s;
 }
 let tourF = null, tourP = [];
-const focusSet = () => { if (playing && tourF && !hoverN) return tourF; const f = hoverN || selN; if (!f) return null; const s = new Set([f, ...adj.get(f)]); return s; };
+const focusSet = () => { if (playing && tourF && !hoverN) return tourF; const f = hoverN || selN; if (!f) return catFocus(); const s = new Set([f, ...adj.get(f)]); return s; };
 function draw(){
   // during playback the camera moves on a critically damped spring: it starts and stops gently, no jolts
   { const now = performance.now(), dt = Math.min(.05, (now - (cam._t||now)) / 1000); cam._t = now; cam._v = cam._v || {};
@@ -580,7 +614,7 @@ function draw(){
         lx = n.sx + c*(r+6); ty = n.sy + s*(r+6) + (Math.abs(c) <= .25 ? (s>0 ? fs : -fs*.3 - (n.type==='person'?fs:0)) : fs*.35 - (n.type==='person'?fs*.45:0));
         if (isoRowPx < 99) { align = c >= 0 ? 'left' : 'right'; lx = n.sx + (c >= 0 ? 1 : -1)*(r+7); ty = n.sy + fs*.35 - (n.type==='person' && isoRowPx >= 30 ? fs*.45 : 0); }   // columns: names straight out to the side
       }
-      const lab = iso && n===iso ? shortTitle(n.full).replace('…','') : n.label;
+      const lab = iso && n===iso ? shortTitle(n.full) : n.label;
       let role = null, roleCol = '#aab3c0';
       if (iso && n!==iso && n.type==='person') {
         const lk = iso.type==='case' ? caseLink(n, iso.ci) : null, lr = lk ? LROLE[linkRole(lk, cases[iso.ci])] : null;
@@ -604,13 +638,19 @@ function draw(){
     if (L.role) { g.font = rf; w = Math.max(w, g.measureText(L.role).width); g.font = `${n.type==='person'?600:700} ${L.fs}px system-ui,Segoe UI,sans-serif`; }
     let x0 = L.align==='left' ? L.lx : L.align==='right' ? L.lx - w : L.lx - w/2, y0 = L.ty - L.fs, y1 = L.ty + (L.role ? L.fs : 0) + 4;
     const xmax = W - (innerWidth > 700 ? panelW() : 0) - 6;
+    if (iso && n===iso && w > W - 24) { let t = L.lab; while (t.length > 6 && g.measureText(t+'…').width > W - 24) t = t.slice(0,-1); L.lab = t.trimEnd()+'…'; w = g.measureText(L.lab).width; }
     if (iso && isoRowPx < 99 && n!==iso && L.align!=='center') { const room = L.align==='left' ? xmax - L.lx : L.lx - 6;
       if (w > room && room > 40) { let t = L.lab; while (t.length > 4 && g.measureText(t+'…').width > room) t = t.slice(0,-1); L.lab = t.trimEnd()+'…'; w = Math.min(w, room); } }
     if (L.align!=='center' && (x0 < 6 || x0 + w > xmax)) {   // no room beside the node: put the label above it instead
       L.align = 'center'; L.lx = n.sx; L.ty = n.sy - (n.sr||8) - 6 - (L.role ? L.fs : 0); x0 = L.lx - w/2; y0 = L.ty - L.fs; y1 = L.ty + (L.role ? L.fs : 0) + 4; }
     const sh = x0 < 6 ? 6 - x0 : x0 + w > xmax ? xmax - (x0 + w) : 0;   // keep labels on screen
     if (sh) { x0 += sh; L.lx += sh; }
-    const blocked = L.pri < 8e5 && hit(x0-3, y0, x0+w+3, y1);
+    let blocked = L.pri < 8e5 && hit(x0-3, y0, x0+w+3, y1);
+    if (blocked && iso) {   // in an opened case try other spots around the dot before hiding the name
+      const r0 = n.sr||8, hh = y1 - y0, opts = [[n.sx - w/2, n.sy - r0 - 6 - hh + L.fs, 'center'], [n.sx - w/2, n.sy + r0 + 6 + L.fs, 'center'], [n.sx + r0 + 6, n.sy + L.fs*.35, 'left'], [n.sx - r0 - 6 - w, n.sy + L.fs*.35, 'right']];
+      for (const [ax, ty, al] of opts) { const ay0 = ty - L.fs, ay1 = ty + (L.role ? L.fs : 0) + 4;
+        if (ax < 6 || ax + w > xmax || ay0 < 4) continue;
+        if (!hit(ax-3, ay0, ax+w+3, ay1)) { x0 = ax; y0 = ay0; y1 = ay1; L.ty = ty; L.align = al; L.lx = al==='center' ? ax + w/2 : al==='left' ? ax : ax + w; blocked = false; break; } } }
     n._lshow = !blocked; n._la = (n._la ?? 0) + ((blocked ? 0 : 1) - (n._la ?? 0)) * 0.18;   // fade in/out instead of blinking
     if (n._la < 0.04) continue;
     if (!blocked) { placed.push([x0-3, y0, x0+w+3, y1]); labelHits.push([n, x0-4, y0-3, x0+w+4, y1+2]); }   // the text is clickable too
@@ -715,7 +755,7 @@ function isolate(n){
   n.ix = n.x; n.iy = n.y; n.iz = n.z; n.ia = null;
   // stretch the ring into an ellipse that fills the free screen area (screens are wider than tall: more room for names on the sides)
   const fa0 = freeArea(), aW = innerWidth - (innerWidth > 700 && panel.classList.contains('open') ? panel.offsetWidth : 0) - (innerWidth <= 700 ? 90 : 300), aH = Math.max(200, (fa0.bot - fa0.top) - 60);
-  const AX = Math.max(1, Math.min(2.4, aW / aH));
+  const AX = Math.max(innerWidth <= 700 ? .5 : 1, Math.min(2.4, aW / aH));   // phones: a tall ellipse uses the free height
   const ang = new Map();
   // weight of each link: convicted/accused sit closest to the centre, probed/responsible in the middle, the rest further out
   const IMP = {conv:0, acc:0, probe:1, subj:1, resp:1, acq:1, biz:2, inv:2, fam:2, seek:2, expert:2, wit:2, vic:2, say:2, ment:2};
@@ -748,8 +788,21 @@ const panelW = () => (panel.classList.contains('open') && innerWidth > 700) ? pa
 let isoNodeR = 22;
 function unisolate(){ navStack.length = 0; iso = null; isoSet = null; isoEvents = null; selN = null; closePanel();
   Object.assign(goal, {pitch:-.25, dist:D0(), tx:0,ty:0,tz:0}); renderFocus(); }
+function renderIsoKey(){
+  const B = document.getElementById('isoKeyB'); if (!B || !iso) return;
+  const sw = (col, dash) => `<svg width="30" height="8"><line x1="1" y1="4" x2="29" y2="4" stroke="${col}" stroke-width="3" ${dash?'stroke-dasharray="6 4"':''}/></svg>`;
+  const roles = new Map(), rels = new Map();
+  if (iso.type==='case') for (const m of isoSet) if (m.type==='person') { const lk = caseLink(m, iso.ci); if (lk) { const k = linkRole(lk, cases[iso.ci]); roles.set(k, (roles.get(k)||0)+1); } }
+  for (const e of edges) if (e.status==='rel' && isoSet.has(e.a) && isoSet.has(e.b)) { const t = RTYPES[e.rtype] || {n:'Άλλη σχέση', col:'#a0c4ff'}; rels.set(t.n, t.col); }
+  let h = '';
+  if (roles.size) h += `<div class="muted" style="margin-top:6px">Συνεχής γραμμή από την υπόθεση: γιατί είναι εκεί το πρόσωπο</div>` + [...roles.keys()].sort((a,b)=>LROLE[a].o-LROLE[b].o).map(k=>`<div class="k">${sw(LROLE[k].col)}<span>${esc(LROLE[k].n)}</span></div>`).join('');
+  else h += `<div class="k">${sw('#8892a3')}<span>Συνεχής γραμμή: το πρόσωπο εμφανίζεται στην υπόθεση</span></div>`;
+  if (rels.size) h += `<div class="muted" style="margin-top:6px">Διακεκομμένη γραμμή: σχέση ανάμεσα σε δύο πρόσωπα</div>` + [...rels].map(([n,c])=>`<div class="k">${sw(c,1)}<span>${esc(n)}</span></div>`).join('');
+  h += `<div class="muted" style="margin-top:6px">Πέρασε το ποντίκι ή πάτα ένα πρόσωπο για να δεις τι ακριβώς ισχύει.</div>`;
+  B.innerHTML = h; const K = document.getElementById('isoKey'); if (!K.dataset.init) { K.open = false; K.dataset.init = 1; }
+}
 function renderFocus(){
-  document.body.classList.toggle('iso', !!iso);
+  document.body.classList.toggle('iso', !!iso); renderIsoKey();
   if (!iso) {
     const np = nodes.filter(n=>n.type==='person').length;
     focusEl.innerHTML = `<span class="fk">Βλέπεις</span><b>Όλο τον ιστό</b><span class="fm">${cases.length} υποθέσεις · ${np} πρόσωπα & εταιρείες · ${events.length} γεγονότα</span><span class="fh">Πάτα μια υπόθεση (ρόμβο) για να την απομονώσεις</span>`;
@@ -818,7 +871,7 @@ function buildLegend(){
 buildLegend();
 legend.addEventListener('click', e => { const li = e.target.closest('.li'); if (!li) return;
   if (li.dataset.g && li.dataset.g!=='hub') { const k=li.dataset.g; hiddenGroups.has(k)? hiddenGroups.delete(k) : hiddenGroups.add(k); li.classList.toggle('off'); }
-  if (li.dataset.cat) { const k=+li.dataset.cat; hiddenCats.has(k)? hiddenCats.delete(k) : hiddenCats.add(k); li.classList.toggle('off'); } });
+  if (li.dataset.cat) toggleFocusCat(+li.dataset.cat); });
 function setLegend(open){ legend.classList.toggle('open', open); document.getElementById('bLegend').classList.toggle('on', open); }
 document.getElementById('bLegend').onclick = () => setLegend(!legend.classList.contains('open'));
 legend.addEventListener('click', e => { if (e.target.id==='lClose') setLegend(false); });
@@ -1048,7 +1101,7 @@ function caseHTML(ci){
   const pg = {}; (c.persons||[]).forEach(p => { const k = linkRole(p, c); (pg[k] = pg[k]||[]).push(p); });
   const ppl = (c.persons||[]).length ? `<p class="muted" style="font-size:12.5px;margin:2px 0 8px">Ο λόγος γράφεται κάτω από κάθε όνομα. Νομική εμπλοκή έχουν μόνο όσοι είναι στις ομάδες «Κατηγορείται» ή «Καταδικάστηκε». Το «Υπό έρευνα» σημαίνει ότι γίνεται έρευνα ή ζητήθηκε άρση ασυλίας, χωρίς να έχει ασκηθεί κατηγορία.</p>`
     + Object.keys(pg).sort((a,b)=>LROLE[a].o-LROLE[b].o).map(k=>`<div style="margin:10px 0 4px;font-weight:700;color:${LROLE[k].col}">● ${esc(LROLE[k].n)} <span class="muted">(${pg[k].length})</span></div>` + pg[k].map(pRow).join('')).join('') : '';
-  return `<div class="muted">${esc(CATS[n.cat].n)}</div><h2>${esc(c.title)}</h2>
+  return `<div class="muted">${esc(CATS[n.cat].n)}</div><h2>${esc(c.title)}</h2>${c.gov_link_el?`<div class="govlink"><b>${({minister_involved:'Εμπλέκεται μέλος της κυβέρνησης',gov_decision:'Απόφαση της κυβέρνησης',omission:'Παράλειψη',institutional:'Θεσμική ευθύνη'})[c.gov_link_type]||'Τι σχέση έχει η κυβέρνηση'}</b> · ${esc(c.gov_link_el)}</div>`:''}${c.level==='advanced'?`<div class="nowbox" style="border-color:#8d99ae"><b>Προχωρημένη προβολή</b><br>${esc(c.level_note_el||'Αμφιλεγόμενο θέμα: δεν υπάρχει επίσημο εύρημα παρανομίας (έγγραφο, απόφαση ή δίωξη). Καταγράφεται για την εικόνα.')}</div>`:''}
   ${img?`<img class="hero" src="${esc(imgSrc(img.url))}" alt="" onerror="this.remove()">`:''}
   <div class="glance"><div><b>${ev.length}</b>γεγονότα</div><div><b>${L(c.persons)}</b>πρόσωπα</div><div><b>${L(c.contradictions)}</b>αντιφάσεις</div><div><b>${ev.length?fmt(ev[0].date).replace(/^\d+ /,''):'—'}</b>από</div></div>
   <div style="margin:6px 0 2px">${counts.map(([k,m])=>`<span class="tag ${k}">${esc(TIERS[k].n)}: ${m}</span>`).join(' ')}</div>

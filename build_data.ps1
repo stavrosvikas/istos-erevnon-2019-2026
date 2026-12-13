@@ -1,4 +1,4 @@
-# Merges research/*.json into map/data.js so map/*.html work from file:// or a static server.
+﻿# Merges research/*.json into map/data.js so map/*.html work from file:// or a static server.
 # Case files (object with case_id, or array of them) -> window.CASES
 # pothen_esches.json -> window.POTHEN ; any other object file -> window.EXTRA[<basename>]
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -7,6 +7,7 @@ $out  = Join-Path $root 'map\data.js'
 New-Item -ItemType Directory -Force (Join-Path $root 'map') | Out-Null
 $cases = @(); $extra = @(); $pothen = 'null'
 foreach ($f in Get-ChildItem "$res\*.json") {
+  if ($f.BaseName -like 'cand_*' -or $f.BaseName.StartsWith('_')) { continue }   # unreviewed research drafts and work files stay out of the page
   $raw = Get-Content $f.FullName -Raw -Encoding utf8
   try { $obj = $raw | ConvertFrom-Json } catch { Write-Warning "Skipping invalid JSON: $($f.Name)"; continue }
   $t = $raw.Trim()
