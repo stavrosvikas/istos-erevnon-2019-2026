@@ -57,6 +57,12 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 #help b{color:#fff}
 #hover{position:fixed;pointer-events:none;z-index:7;max-width:300px;font-size:12.5px;display:none}
 #strip{cursor:ew-resize}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pcard{background:#141a23;border:1px solid #232b37;border-radius:10px;padding:10px;min-width:0}
+.pcard.click{cursor:pointer}.pcard.click:hover{border-color:#4d96ff}
+.ph-row{display:flex;gap:9px;align-items:center;margin-bottom:6px;min-width:0}.ph-row>div{min-width:0}
+.ph-row img,.noph{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:#222a36;display:flex;align-items:center;justify-content:center}
+
 #time{position:fixed;left:14px;right:14px;bottom:12px;z-index:5;display:flex;gap:10px;align-items:center;user-select:none;-webkit-user-select:none;touch-action:none}
 #time .box{flex:1;padding:6px 10px;position:relative}
 #strip{width:100%;height:46px;display:block;cursor:pointer}
@@ -68,6 +74,7 @@ button:hover{border-color:#fff} button.on{background:#fff;color:#000}
 #panel h2{margin:4px 0 6px;font-size:20px;line-height:1.25}
 #panel h3{margin:20px 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 #panel .x{position:sticky;top:0;float:right;z-index:2}
+#panel .x.back{float:left;margin-right:8px}
 #panel a{color:#7cc4ff;word-break:break-all}
 .src{font-size:12px}
 .row{padding:8px 0;border-bottom:1px solid #1a2130;min-width:0;overflow-wrap:anywhere}
@@ -484,11 +491,14 @@ let isoFitP = null, labelHits = [];
 function fitIso(){ if (!iso || !isoFitP) return; const {outer, R1, n1, two} = isoFitP, mob = innerWidth <= 700;
   const fa = freeArea(); const availW = innerWidth - panelW() - (mob ? 90 : 260), availH = (fa.bot - fa.top) - (mob ? 50 : 60);  // side room for labels, vertical room for top/bottom labels
   goal.dist = Math.max(200, outer * cam.F / (Math.max(300, Math.min(availW, availH))/2));
-  const sc = cam.F/goal.dist; isoNodeR = Math.max(7, Math.min(22, (2*Math.PI*R1/Math.max(1,n1))*(two?2:1)*sc*.3)); }
+  const sc = cam.F/goal.dist; isoNodeR = Math.max(7, Math.min(22, Math.sqrt(4*Math.PI*R1*R1/Math.max(1,n1))*sc*.3)); }
 const posOf = n => (iso && n.ix!=null && isoSet?.has(n)) ? [n.ix, n.iy, n.iz] : [n.x, n.y, n.z];
 function project(n){
   let X=n.x, Y=n.y, Z=n.z;
-  if (iso && n.ix!=null && isoSet.has(n)) { X += (n.ix-X)*isoK; Y += (n.iy-Y)*isoK; Z += (n.iz-Z)*isoK; }
+  if (iso && n.ix!=null && isoSet.has(n)) { let k = Math.max(0, Math.min(1, (isoK - (n._idl||0)) / (1 - (n._idl||0) + 1e-6)));
+    k = 1 + 2.2*Math.pow(k-1, 3) + 1.2*Math.pow(k-1, 2);   // ease-out with a slight overshoot
+    const t = performance.now()/1000 + (n._idl||0)*40, w = isoK > .95 ? 6 : 0;   // gentle float once settled
+    X += (n.ix-X)*k + Math.sin(t*.7)*w; Y += (n.iy-Y)*k + Math.cos(t*.6)*w; Z += (n.iz-Z)*k; }
   let x=X-cam.tx, y=Y-cam.ty, z=Z-cam.tz;
   const cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw); [x,z] = [x*cy - z*sy, x*sy + z*cy];
   const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch); [y,z] = [y*cp - z*sp, y*sp + z*cp];
@@ -503,10 +513,10 @@ function draw(){
     for (const k of ['yaw','pitch','dist','tx','ty','tz']) {
       if (playing) { const w = 2.4, v = cam._v[k] || 0, a = w*w*(goal[k]-cam[k]) - 2*w*v; cam._v[k] = v + a*dt; cam[k] += cam._v[k]*dt; }
       else { cam._v[k] = 0; cam[k] += (goal[k]-cam[k])*0.12; } } }
-  isoK += ((iso?1:0) - isoK) * 0.1;
+  isoK += ((iso?1:0) - isoK) * (iso ? 0.045 : 0.1);
   if (!(frameN = (frameN+1) % 15)) { placeCatbar(); FA = null; } if (typeof tourCap !== 'undefined') { anchorCap(); document.getElementById('tourSvg').classList.toggle('on', tourCap.classList.contains('show') && innerWidth > 700 && !iso); }
   const pw = panelW(); if (pw !== lastPW) { lastPW = pw; fitIso(); document.body.style.setProperty('--pw', pw+'px'); document.body.classList.toggle('po', pw > 0 && innerWidth < 1200); } CX += ((W - pw)/2 - CX) * 0.15; if (iso) { const fa = freeArea(); CY += ((fa.top + fa.bot)/2 - CY) * 0.2; } else CY += (H/2 - CY) * 0.2;
-  if (spin && !dragging && !iso) goal.yaw += 0.0008;
+  if (!dragging && ((spin && !iso) || (iso && isoK > .9 && !hoverN))) goal.yaw += iso ? 0.0011 : 0.0008;   // an opened case slowly turns, so it reads as a sphere
   g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
   nodes.forEach(project);
   const F = iso ? (hoverN ? new Set([hoverN, ...[...adj.get(hoverN)].filter(m=>isoSet.has(m))]) : null) : focusSet();
@@ -563,7 +573,7 @@ function draw(){
       const fs = iso ? (n===iso ? 18 : 14) : n.type==='hub' ? 17 : n.type==='case' ? 13.5 : 12.5;
       let lx = n.sx, ty = n.sy + r + fs + 3, align = 'center';
       if (iso && n!==iso && n.ia!=null && isoK > .5) {               // labels point outward from the centre
-        const c = Math.cos(n.ia), s = Math.sin(n.ia);
+        const dx = n.sx - iso.sx, dy = n.sy - iso.sy, dl = Math.hypot(dx, dy) || 1, c = dx/dl, s = dy/dl;
         align = c > .25 ? 'left' : c < -.25 ? 'right' : 'center';
         lx = n.sx + c*(r+6); ty = n.sy + s*(r+6) + (Math.abs(c) <= .25 ? (s>0 ? fs : -fs*.3 - (n.type==='person'?fs:0)) : fs*.35 - (n.type==='person'?fs*.45:0));
       }
@@ -693,17 +703,26 @@ function isolate(n){
     if (e.a===n && !s.has(e.b)) parent.set(e.b, n); if (e.b===n && !s.has(e.a)) parent.set(e.a, n); });
   const ring2 = innerWidth <= 700 && ring1.length > 14 ? [] : [...parent.keys()]; ring2.forEach(m => s.add(m));   // phones: keep only the direct ring
   nodes.forEach(m => { m.ix = m.iy = m.iz = null; });
-  const two = ring1.length > 18;                       // many people → stagger on two radii
-  const R1 = Math.max(300, ring1.length*(two?95:150)/(2*Math.PI)), R1b = R1 + (two ? 150 : 0), R2 = R1b + 300;
+  // the opened case becomes its own sphere: direct links spread evenly over a sphere (Fibonacci), their own links on an outer shell
+  const two = false, R1 = Math.max(300, Math.sqrt(ring1.length) * 120), R1b = R1, R2 = R1 + 230;
   n.ix = n.x; n.iy = n.y; n.iz = n.z; n.ia = null;
-  const ang = new Map();
-  ring1.forEach((m,i) => { const a = -Math.PI/2 + i/ring1.length*2*Math.PI, r = (two && i%2) ? R1b : R1; ang.set(m,a); m.ia = a; m.ix = n.x + Math.cos(a)*r; m.iy = n.y + Math.sin(a)*r; m.iz = n.z; });
+  const dir = new Map(), GA = Math.PI * (3 - Math.sqrt(5)), N1 = Math.max(1, ring1.length);
+  ring1.forEach((m,i) => { const yy = N1 === 1 ? 0 : 1 - 2*(i + .5)/N1, rr = Math.sqrt(1 - yy*yy), th = i*GA - Math.PI/2;
+    const d = [Math.cos(th)*rr, yy*.92, Math.sin(th)*rr]; dir.set(m, d); m.ia = 0;
+    m.ix = n.x + d[0]*R1; m.iy = n.y + d[1]*R1; m.iz = n.z + d[2]*R1; });
   const kids = new Map(); ring2.forEach(m => { const p = parent.get(m); (kids.get(p) || kids.set(p,[]).get(p)).push(m); });
-  for (const [p, ks] of kids) { const base = ang.has(p) ? ang.get(p) : Math.PI/2; const step = Math.min(.16, 1.2/ks.length);
-    ks.forEach((m,i) => { const a = base + (i-(ks.length-1)/2)*step; const r = R2 + (i%2)*110; m.ia = a; m.ix = n.x + Math.cos(a)*r; m.iy = n.y + Math.sin(a)*r; m.iz = n.z; }); }
+  for (const [p, ks] of kids) { const d0 = dir.get(p) || [0, 1, 0];
+    ks.forEach((m,i) => { const a = i*2.4, sp = .28 + .06*Math.sqrt(i);   // a small cluster on the outer shell, beyond the person it hangs from
+      const t1 = Math.abs(d0[1]) < .9 ? [0,1,0] : [1,0,0];
+      const u = [d0[1]*t1[2]-d0[2]*t1[1], d0[2]*t1[0]-d0[0]*t1[2], d0[0]*t1[1]-d0[1]*t1[0]], ul = Math.hypot(...u) || 1;
+      const v = [d0[1]*u[2]-d0[2]*u[1], d0[2]*u[0]-d0[0]*u[2], d0[0]*u[1]-d0[1]*u[0]];
+      const d = d0.map((c,k) => c + (u[k]/ul*Math.cos(a) + v[k]/ul*Math.sin(a))*sp), dl = Math.hypot(...d);
+      m.ia = 0; m.ix = n.x + d[0]/dl*R2; m.iy = n.y + d[1]/dl*R2; m.iz = n.z + d[2]/dl*R2; }); }
+  // each node unfolds on its own slightly different timing, so the sphere opens organically rather than in one jump
+  [...s].forEach((m,i) => { m._idl = n === m ? 0 : .05 + Math.random()*.35; });
   iso = n; isoSet = s; cutoff = T_MAX; playing = false; isoK = 0; tourCap.classList.remove('show'); setPlayBtn();
   isoEvents = (n.type==='case' ? events.filter(e=>e._c===n.ci) : events.filter(e => (e.persons||[]).some(p=>personKey(p)===personKey(n.full)))).sort((a,b)=>a._t-b._t);
-  const outer = (ring2.length ? R2 + 110 : R1b) + 60;
+  const outer = (ring2.length ? R2 : R1) + 30;
   const mob = innerWidth <= 700;
   const top = new Set(ring1.slice().sort((a,b)=>(b.group==='gov')-(a.group==='gov') || b.deg-a.deg).slice(0, mob ? 10 : 999));
   nodes.forEach(m => m._isoLab = !mob || top.has(m) || ring1.length + ring2.length <= 14);
@@ -715,7 +734,7 @@ function isolate(n){
 }
 const panelW = () => (panel.classList.contains('open') && innerWidth > 700) ? panel.offsetWidth : 0;
 let isoNodeR = 22;
-function unisolate(){ iso = null; isoSet = null; isoEvents = null; selN = null; closePanel();
+function unisolate(){ navStack.length = 0; iso = null; isoSet = null; isoEvents = null; selN = null; closePanel();
   Object.assign(goal, {pitch:-.25, dist:D0(), tx:0,ty:0,tz:0}); renderFocus(); }
 function renderFocus(){
   document.body.classList.toggle('iso', !!iso);
@@ -729,10 +748,10 @@ function renderFocus(){
   const col = isCase ? CATS[iso.cat].col : GROUPS[iso.group]?.col || '#fff';
   const np = [...isoSet].filter(n=>n.type==='person').length;
   focusEl.innerHTML = `<span class="fk" style="background:${col}">${what}</span><b>${esc(iso.full||iso.label)}</b><span class="fm">${np} πρόσωπα · ${isoEvents.length} γεγονότα</span>
-    <button id="fInfo">Λεπτομέρειες</button><button id="fClose" class="on">✕ Κλείσιμο · δείξε όλα</button>`;
+    <button id="fInfo">Λεπτομέρειες</button>${navStack.length ? '<button id="fBack">← Πίσω</button>' : ''}<button id="fClose" class="on">✕ Όλος ο ιστός</button>`;
   bPlay.style.display = 'none';
 }
-focusEl.addEventListener('click', e => { if (e.target.id==='fClose') unisolate(); if (e.target.id==='fInfo' && iso) select(iso, true); });
+focusEl.addEventListener('click', e => { if (e.target.id==='fBack') { goBack(); return; } if (e.target.id==='fClose') unisolate(); if (e.target.id==='fInfo' && iso) select(iso, true); });
 // search suggestions: type a name or a word, pick one, it opens straight away
 const sIn = document.getElementById('search'), sBox = document.getElementById('sugg'); let sList = [], sIdx = 0;
 function suggest(){
@@ -958,10 +977,23 @@ setPlayBtn();
 
 // ================= side panel =================
 const panel = document.getElementById('panel');
-const open = h => { panel.innerHTML = `<button class="x" id="px">Κλείσιμο ✕</button>` + h; panel.classList.add('open'); panel.scrollTop = 0; setLegend(false); };
+// ---- going back step by step: every view (opened case/person + side panel) is remembered ----
+const navStack = []; let navLock = false;
+const snapView = () => ({ iso, sel: selN, html: panel.classList.contains('open') ? panel.dataset.body : null, top: panel.scrollTop });
+function navPush(){ if (navLock) return; const v = snapView(); const t = navStack[navStack.length-1];
+  if (t && t.iso===v.iso && t.html===v.html) return; if (!v.iso && !v.html) { navStack.length = 0; navStack.push(v); return; } navStack.push(v); if (navStack.length > 40) navStack.shift(); }
+function goBack(){ const v = navStack.pop(); if (!v) { unisolate(); return; } navLock = true;
+  if (v.iso && v.iso !== iso) isolate(v.iso); else if (!v.iso && iso) { iso = null; isoSet = null; isoEvents = null; Object.assign(goal, {pitch:-.25, dist:D0(), tx:0,ty:0,tz:0}); renderFocus(); }
+  selN = v.sel; if (v.html) { open(v.html); panel.scrollTop = v.top||0; } else closePanel();
+  navLock = false; renderFocus(); }
+const backBtn = () => navStack.length ? `<button class="x back" id="pBack">← Πίσω</button>` : '';
+const open = h => { navPush(); panel.dataset.body = h; panel.innerHTML = `<button class="x" id="px">Κλείσιμο ✕</button>${backBtn()}` + h; panel.classList.add('open'); panel.scrollTop = 0; setLegend(false); };
 function closePanel(){ panel.classList.remove('open'); }
 const evRow = e => `<div class="row click" data-ev="${events.indexOf(e)}"><span class="tag ${e._tier}">${esc(TIERS[e._tier].n)}</span> <b>${fmt(e.date)}</b>${govTag(e.date)} ${esc(e.title)}</div>`;
 function select(n, forceOpen){
+  navPush(); const lock0 = navLock; navLock = true;
+  try { selectInner(n, forceOpen); } finally { navLock = lock0; renderFocus(); } }
+function selectInner(n, forceOpen){
   selN = n; const mobile = innerWidth <= 700;
   let isolated = false;
   if (n.type==='case' && iso!==n) { isolate(n); isolated = true; }
@@ -1030,13 +1062,13 @@ function caseHTML(ci){
 }
 function personHTML(p){
   const ev = events.filter(e => (e.persons||[]).some(n=>personKey(n)===personKey(p.full)));
-  const po = (window.POTHEN?.persons||[]).find(x => x.name && norm(x.name).split(' ').pop()===norm(p.full).split(' ').pop() && norm(x.name)[0]===norm(p.full)[0]);
+  const po = psOf(p.full);
   const ph = photoOf(p.full);
   return `<div style="overflow:hidden">${ph?`<img class="ph" src="${esc(imgSrc(ph.url))}" alt="" onerror="this.remove()">`:''}<div class="muted">${esc(GROUPS[p.group].n)}</div><h2>${esc(p.full)}</h2>
   <div class="muted">${p.roles.map(esc).join('<br>')}</div>${ph?`<div class="muted" style="font-size:10.5px;clear:both">Φωτ.: ${esc(ph.license)} · ${esc(ph.author||'')}</div>`:''}</div>
   ${sec('Υποθέσεις όπου εμφανίζεται', p.cases.size, [...p.cases.keys()].map(ci=>{ const lk = caseLink(p, ci), lr = LROLE[linkRole(lk, cases[ci])]; return `<div class="row click" data-node="c${ci}" style="border-left:3px solid ${lr.col};padding-left:8px"><b>${esc(cases[ci].title)}</b><br><span style="color:${lr.col};font-weight:700">● ${esc(lr.n)}</span><div><span class="muted">Γιατί είναι εδώ:</span> ${whyOf(lk || {name:p.full}, ci)}</div></div>`; }).join(''), true)}
   ${sec('Σχέσεις', edges.filter(e=>e.status==='rel'&&(e.a===p||e.b===p)).length, relRows(p).replace(/^<h3>.*?<\/h3>/,''), true)}
-  ${po?sec('Πόθεν έσχες', null, pothenPersonHTML(po).replace(/^<h3>.*?<\/h3>/,'')):''}
+  ${po && po.available!==false ? sec('Περιουσία ανά χρονιά (πόθεν έσχες)', null, pothenPersonHTML(po, p), true) : ''}
   ${sec('Γεγονότα όπου κατονομάζεται', ev.length, ev.map(evRow).join(''))}
   <p class="muted" style="font-size:12px">Η εμφάνιση σε υπόθεση δεν είναι ένδειξη ενοχής.</p>`;
 }
@@ -1049,25 +1081,54 @@ function eventHTML(k){
   ${(e.persons||[]).length?`<h3>Πρόσωπα</h3>${e.persons.map(n=>{const pn=byKey.get(personKey(n)); return `<span class="chip" data-node="${pn?.id||''}">${esc(n)}</span>`}).join('')}`:''}
   <h3>Πηγές</h3><div class="src">${(e.sources||[]).map(link).join('<br>')||'<span class="muted">—</span>'}</div>`;
 }
-function pothenPersonHTML(p){
-  return `<h3>Πόθεν έσχες</h3><div class="muted">${esc(p.offices_2019_2026)}</div>
-  ${(p.declared_facts||[]).map(f=>`<div class="row"><b>${esc(f.year)}</b> ${esc(f.fact)}<div class="src">${link(f.source)}</div></div>`).join('')}
-  ${(p.reported_changes||[]).map(f=>`<div class="row"><span class="tag ${esc(f.tier)}">${esc(TIERS[f.tier]?.n||f.tier)}</span> <b>${esc(f.period)}</b> ${esc(f.change)}<br><span class="muted">Εξήγηση που δόθηκε: ${esc(f.explanation_given||'—')}</span><div class="src">${link(f.source)}</div></div>`).join('')}
-  ${p.notes?`<div class="muted">${esc(p.notes)}</div>`:''}`;
+// ===== πόθεν έσχες: profile cards with a chart per person (data: research/pothen_series.json) =====
+const PS = () => (EX.pothen_series && EX.pothen_series.persons) || [];
+const lastN = s => norm(s).split(' ').pop();
+const psOf = full => PS().find(x => x.name && lastN(x.name)===lastN(full) && norm(x.name)[0]===norm(full)[0]);
+const nodeOfPs = x => nodes.find(n => n.type==='person' && lastN(n.full)===lastN(x.name) && norm(n.full)[0]===norm(x.name)[0]);
+const kEur = v => v==null ? '—' : v >= 1e6 ? (v/1e6).toLocaleString('el-GR',{maximumFractionDigits:2})+' εκ.' : v >= 1e3 ? Math.round(v/1e3).toLocaleString('el-GR')+' χιλ.' : Math.round(v)+' €';
+function wealthChart(x, big, evByYear){
+  const Y = (x.years||[]).filter(y => y.deposits_eur!=null || y.securities_eur!=null || y.loans_eur!=null).sort((a,b)=>a.year-b.year);
+  if (!Y.length) return `<div class="muted" style="font-size:12px">Δεν υπάρχουν δημοσιευμένα ποσά.</div>`;
+  const W = 320, H = big ? 190 : 130, top = 18, base = H - (big ? 46 : 30), bw = Math.min(46, (W-20)/Y.length*0.42), gap = (W-20)/Y.length;
+  const tot = y => (y.deposits_eur||0) + (y.securities_eur||0);
+  const mx = Math.max(1, ...Y.map(tot), ...Y.map(y=>y.loans_eur||0));
+  const h = v => (v||0)/mx*(base-top);
+  let g = `<line x1="6" x2="${W-6}" y1="${base}" y2="${base}" stroke="#2c3442"/>`;
+  Y.forEach((y,i) => { const cx = 10 + gap*i + gap/2, x0 = cx - bw/2 - (y.loans_eur?5:0);
+    const hd = h(y.deposits_eur), hs = h(y.securities_eur);
+    g += `<rect x="${x0}" y="${base-hd}" width="${bw}" height="${hd}" fill="#4d96ff" rx="2"><title>Καταθέσεις: ${kEur(y.deposits_eur)}</title></rect>`;
+    g += `<rect x="${x0}" y="${base-hd-hs}" width="${bw}" height="${hs}" fill="#b07cff" rx="2"><title>Μετοχές, ομόλογα, αμοιβαία: ${kEur(y.securities_eur)}</title></rect>`;
+    if (y.loans_eur) g += `<rect x="${x0+bw+3}" y="${base-h(y.loans_eur)}" width="7" height="${h(y.loans_eur)}" fill="#ff5d5d" rx="1.5"><title>Δάνεια: ${kEur(y.loans_eur)}</title></rect>`;
+    g += `<text x="${cx}" y="${base-hd-hs-5}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${kEur(tot(y))}</text>`;
+    g += `<text x="${cx}" y="${base+13}" text-anchor="middle" font-size="11" fill="#c9d1dc">${y.year}</text>`;
+    if (big) { g += `<text x="${cx}" y="${base+26}" text-anchor="middle" font-size="9.5" fill="#8d97a6">έσοδα ${kEur(y.income_total_eur)}${y.real_estate_count!=null?` · ${y.real_estate_count} ακίν.`:''}</text>`;
+      const ev = (evByYear && evByYear[y.year]) || []; if (ev.length) g += `<circle cx="${cx}" cy="${base+37}" r="4" fill="#ffd166"><title>Την ίδια χρονιά στις υποθέσεις: ${esc(ev.slice(0,4).join(' · '))}</title></circle>`; } });
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${g}</svg>
+  <div class="cs" style="font-size:11px"><span style="color:#4d96ff">■</span> καταθέσεις <span style="color:#b07cff">■</span> μετοχές/ομόλογα/αμοιβαία${Y.some(y=>y.loans_eur)?' <span style="color:#ff5d5d">■</span> δάνεια':''}${big?' <span style="color:#ffd166">●</span> γεγονός σε υπόθεση την ίδια χρονιά':''}</div>`;
+}
+function pothenCard(x){
+  const n = nodeOfPs(x), ph = photoOf(n ? n.full : x.name);
+  return `<div class="pcard${n?' click':''}" ${n?`data-node="${n.id}"`:''}>
+    <div class="ph-row">${ph?`<img src="${esc(imgSrc(ph.url))}" alt="" onerror="this.remove()">`:'<span class="noph">👤</span>'}<div><b>${esc(x.name)}</b><div class="muted" style="font-size:11.5px">${esc(x.role_el||'')}</div></div></div>
+    ${x.available===false ? `<div class="muted" style="font-size:12px">Οι δηλώσεις του δεν δημοσιεύονται (δεν είναι βουλευτής ή υπουργός).</div>` : wealthChart(x, false)}</div>`;
+}
+function pothenPersonHTML(x, p){
+  const evByYear = {}; if (p) events.filter(e => (e.persons||[]).some(m=>personKey(m)===personKey(p.full))).forEach(e => { const yr = new Date(e._t).getUTCFullYear(); (evByYear[yr] = evByYear[yr]||[]).push(shortTitle(cases[e._c].title)+': '+e.title); });
+  const Y = (x.years||[]).sort((a,b)=>a.year-b.year), notes = Y.flatMap(y => [y.one_off_eur ? `${y.year}: ${kEur(y.one_off_eur)} από ${y.one_off_note_el||'πώληση, δωρεά ή κληρονομιά'}` : null, ...(y.changes_el||[]).map(c=>`${y.year}: ${c}`)]).filter(Boolean);
+  return wealthChart(x, true, evByYear)
+    + (x.summary_el ? `<p style="font-size:13px;margin:8px 0 4px">${esc(x.summary_el)}</p>` : '')
+    + (notes.length ? `<details class="more"><summary>Τι εξηγεί τις μεγάλες αλλαγές (${notes.length})</summary><ul>${notes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>` : '')
+    + `<p class="muted" style="font-size:11.5px">Ποσά όπως δηλώθηκαν (μαζί με σύζυγο), στο τέλος κάθε χρονιάς. Τα γεγονότα των υποθέσεων μπαίνουν δίπλα μόνο για να βλέπεις τον χρόνο· δεν σημαίνει ότι συνδέονται. Τα ακίνητα δεν έχουν αγοραία αξία στις δηλώσεις, γι' αυτό μετράμε πόσα είναι.</p>`
+    + `<div class="src">${Y.map(y=>y.pdf?`<a href="${esc(y.pdf)}" target="_blank" rel="noopener">δήλωση ${y.year}</a>`:'').filter(Boolean).join(' · ')}</div>`;
 }
 function pothenHTML(){
-  const P = window.POTHEN; if (!P) return '<h2>Πόθεν έσχες</h2><p class="muted">Δεν έχουν φορτωθεί δεδομένα.</p>';
-  const h = P.how_it_works||{}, a = P.data_access||{};
-  return `<div class="muted">Δηλώσεις περιουσιακής κατάστασης</div><h2>Πόθεν έσχες</h2>
-  <h3>Πώς λειτουργεί</h3><div class="row"><b>Νομική βάση:</b> ${esc(h.legal_basis)}</div><div class="row"><b>Ποιοι υποβάλλουν:</b> ${esc(h.who_files)}</div>
-  <div class="row"><b>Συχνότητα:</b> ${esc(h.frequency)}</div><div class="row"><b>Δημοσίευση:</b> ${esc(h.publication)}</div>
-  <div class="row"><b>Τι είναι δημόσιο:</b> ${esc((h.public_fields||[]).join(', '))}</div><div class="row"><b>Τι δεν είναι:</b> ${esc((h.not_public||[]).join(', '))}</div>
-  <h3>Αδυναμίες του συστήματος</h3>${(h.weaknesses||[]).map(w=>`<div class="row">${esc(w.text)}<div class="src">${link(w.source)}</div></div>`).join('')}
-  <h3>Πρόσβαση στα δεδομένα</h3><div class="row">${esc(a.format)}<br>${esc(a.years_available)}<br>${esc(a.how_to_collect)}</div><div class="src">${(a.links||[]).map(link).join('<br>')}</div>
-  <h3>Πρόσωπα</h3>${(P.persons||[]).map(p=>`<div class="row"><b>${esc(p.name)}</b>${pothenPersonHTML(p)}</div>`).join('')}
-  ${(P.published_analyses||[]).length?`<h3>Δημοσιευμένες αναλύσεις</h3>`+P.published_analyses.map(x=>`<div class="row"><b>${esc(x.title)}</b> · ${esc(x.outlet)} ${fmt(x.date)}<br>${esc(x.finding)}<div class="src">${link(x.url)}</div></div>`).join(''):''}
-  <h3>Ανοιχτά ερωτήματα</h3><ul>${(P.open_questions||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
-  <p class="muted" style="font-size:12px">Μια αύξηση περιουσίας δεν αποδεικνύει παρανομία (κληρονομιά, εισόδημα συζύγου, αναπροσαρμογή αξιών). Καταγράφονται οι εξηγήσεις που δόθηκαν.</p>`;
+  const L = PS();
+  if (!L.length) return '<h2>Πόθεν έσχες</h2><p class="muted">Τα ποσά ανά χρονιά δεν έχουν φορτωθεί ακόμη.</p>';
+  return `<div class="muted">Δηλώσεις περιουσίας</div><h2>Πόθεν έσχες</h2>
+  <p style="font-size:13px;margin:4px 0 10px">Καταθέσεις και επενδύσεις κάθε χρονιά, όπως τις δήλωσαν οι ίδιοι στη Βουλή. Πάτα ένα πρόσωπο για το προφίλ του.</p>
+  <div class="pgrid">${L.map(pothenCard).join('')}</div>
+  <p class="muted" style="font-size:11.5px">Η αύξηση περιουσίας δεν αποδεικνύει τίποτα παράνομο: συχνά οφείλεται σε κληρονομιά, πώληση ακινήτου ή μερίσματα. Η Βουλή κρατά online μόνο τα τελευταία χρόνια (από το 2021).</p>`;
 }
 function casesHTML(){
   return `<h2>Όλες οι υποθέσεις (${cases.length})</h2><p class="muted">${events.length} γεγονότα με πηγή · ${nodes.length-1-cases.length} πρόσωπα · ενημέρωση ${esc(window.BUILT||'')}</p>`+
@@ -1076,6 +1137,7 @@ function casesHTML(){
 }
 panel.addEventListener('click', e => {
   if (e.target.id==='px') { closePanel(); selN=null; return; }
+  if (e.target.id==='pBack') { goBack(); return; }
   const nd = e.target.closest('[data-node]'); if (nd && nd.dataset.node) { const n = nodes.find(x=>x.id===nd.dataset.node); if (n) select(n, true); return; }
   const ev = e.target.closest('[data-ev]'); if (ev) open(eventHTML(+ev.dataset.ev));
 });
@@ -1142,7 +1204,7 @@ document.getElementById('bPothen').onclick = () => open(pothenHTML());
 document.getElementById('bHelp').onclick = () => document.getElementById('intro').classList.remove('hide');
 document.getElementById('go').onclick = () => document.getElementById('intro').classList.add('hide');
 addEventListener('keydown', e => { if (e.key==='Escape') { const intro = document.getElementById('intro');
-  if (!intro.classList.contains('hide')) intro.classList.add('hide'); else if (panel.classList.contains('open')) { closePanel(); } else if (iso) unisolate(); } });
+  if (!intro.classList.contains('hide')) intro.classList.add('hide'); else if (navStack.length) goBack(); else if (panel.classList.contains('open')) { closePanel(); } else if (iso) unisolate(); } });
 renderFocus();
 // keep the focus bar below the toolbar, however many rows the toolbar wraps into
 (function(){ const top = document.getElementById('top'), f = document.getElementById('focus');
